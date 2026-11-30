@@ -1,0 +1,90 @@
+{
+  "sections": {
+    "store_locator": {
+      "type": "store-locator",
+      "blocks": {
+        "store_bahadurgarh": {
+          "type": "store",
+          "settings": {
+            "name": "Shudh Native Organics",
+            "store_type": "Organic store",
+            "city": "Bahadurgarh",
+            "address": "Gali No. 2, Jhajjar Rd, near Royal Enfield Showroom, Krishna Colony, Bahadurgarh, Haryana 124507",
+            "phone": "",
+            "map_url": "https://maps.app.goo.gl/2Ffs4jZnQFghJL8N7"
+          }
+        },
+        "store_jammu": {
+          "type": "store",
+          "settings": {
+            "name": "Monika Super Mart",
+            "store_type": "Super mart",
+            "city": "Jammu",
+            "address": "22-23, Gole Market, Gandhi Nagar, Jammu, Jammu and Kashmir 180004",
+            "phone": "0191 245 4612",
+            "map_url": "https://maps.app.goo.gl/7WEqzMtwja2hDKKs8"
+          }
+        },
+        "store_lucknow": {
+          "type": "store",
+          "settings": {
+            "name": "New Lucknow Store",
+            "store_type": "Grocery store",
+            "city": "Lucknow",
+            "address": "Picnic Spot Road, Khurram Nagar Rd, opp. Fatimi Masjid, Sector 8, Vikas Nagar, Lucknow, UP 226022",
+            "phone": "08881999204",
+            "map_url": "https://maps.app.goo.gl/Kn1ppFre2HMo6iV76"
+          }
+        },
+        "store_palampur": {
+          "type": "store",
+          "settings": {
+            "name": "Pooja Tea Boutique",
+            "store_type": "Tea store",
+            "city": "Palampur",
+            "address": "S.S.B Chowk, Bindravan, Sugghar, Khilru, Palampur, Himachal Pradesh 176061",
+            "phone": "08219659297",
+            "map_url": "https://maps.app.goo.gl/dQiFbUp73AYDU62t7"
+          }
+        },
+        "store_secunderabad": {
+          "type": "store",
+          "settings": {
+            "name": "Shree Zaika",
+            "store_type": "Dry fruit store",
+            "city": "Secunderabad",
+            "address": "7-2-964, Sajjanlal Street, Takara Basthi, Monda Market, Shivaji Nagar, Secunderabad, Telangana 500003",
+            "phone": "08309557014",
+            "map_url": "https://maps.app.goo.gl/JPVBK28tupJ55hEP7"
+          }
+        }
+      },
+      "block_order": [
+        "store_bahadurgarh",
+        "store_jammu",
+        "store_lucknow",
+        "store_palampur",
+        "store_secunderabad"
+      ],
+      "settings": {
+        "heading": "Find Our Products Near You",
+        "subheading": "These independent, third-party stores resell My Pahadi Dukan products.",
+        "show_city_strip": true,
+        "note_heading": "These are not My Pahadi Dukan stores",
+        "note_text": "Each store listed here is independently owned and operated. My Pahadi Dukan does not own or run them. Please contact the store to check product availability and price before you visit.",
+        "search_label": "Search by store, city or pincode",
+        "search_placeholder": "Try Jammu or 180004",
+        "show_invite": true,
+        "invite_heading": "Know an independent store that sells our products?",
+        "invite_text": "Tell us and we'll add it here.",
+        "invite_button": "Let us know",
+        "contact_email": "support@mypahadidukan.com",
+        "show_disclaimer": true,
+        "disclaimer_text": "Listed stores are independent third-party resellers, not owned or operated by My Pahadi Dukan."
+      }
+    }
+  },
+  "order": [
+    "store_locator"
+  ]
+}

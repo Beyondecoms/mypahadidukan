@@ -1,0 +1,337 @@
+{%- comment -%}
+  Store locator: independent third-party stores that resell our products.
+  Each store is a "store" block. The city strip and the city filter chips are built
+  from the blocks' city values, in block order. Search and filtering run in
+  assets/store-locator.js; without JS every store stays visible.
+{%- endcomment -%}
+
+{{ 'section-store-locator.css' | asset_url | stylesheet_tag }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Baskervville+SC&display=swap" rel="stylesheet">
+<script src="{{ 'store-locator.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign store_blocks = section.blocks | where: 'type', 'store'
+  assign store_count = store_blocks.size
+
+  assign city_list = ''
+  for block in store_blocks
+    assign city = block.settings.city | strip
+    if city != blank
+      assign city_list = city_list | append: city | append: '||'
+    endif
+  endfor
+  assign cities = city_list | split: '||' | uniq
+
+  assign contact_email = section.settings.contact_email | strip
+-%}
+
+<store-locator class="sl" data-section-id="{{ section.id }}">
+  <div class="sl-hero">
+    <h1 class="sl-hero__title">{{ section.settings.heading | escape }}</h1>
+    {%- if section.settings.subheading != blank -%}
+      <p class="sl-hero__sub">{{ section.settings.subheading | escape }}</p>
+    {%- endif -%}
+  </div>
+
+  {%- if section.settings.show_city_strip and cities.size > 0 -%}
+    <div class="sl-strip">
+      {%- for city in cities -%}
+        <span>{{ city | escape }}</span>
+        {%- unless forloop.last -%}<span aria-hidden="true">&#9830;</span>{%- endunless -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  <div class="sl-main">
+    {%- if section.settings.note_heading != blank or section.settings.note_text != blank -%}
+      <div class="sl-note" role="note">
+        {%- if section.settings.note_heading != blank -%}
+          <h2 class="sl-note__title">{{ section.settings.note_heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.note_text != blank -%}
+          <p class="sl-note__text">{{ section.settings.note_text | escape }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <section class="sl-search" aria-label="Search stores">
+      <div class="sl-search__field">
+        <label class="sl-search__label" for="StoreLocatorSearch-{{ section.id }}">
+          {{- section.settings.search_label | escape -}}
+        </label>
+        <input
+          class="sl-search__input"
+          id="StoreLocatorSearch-{{ section.id }}"
+          type="search"
+          autocomplete="off"
+          placeholder="{{ section.settings.search_placeholder | escape }}"
+          data-sl-search
+        >
+      </div>
+      {%- if cities.size > 1 -%}
+        <div class="sl-chips" role="group" aria-label="Filter by city">
+          <button type="button" class="sl-chip" aria-pressed="true" data-sl-city="">All cities</button>
+          {%- for city in cities -%}
+            <button type="button" class="sl-chip" aria-pressed="false" data-sl-city="{{ city | downcase | escape }}">
+              {{- city | escape -}}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </section>
+
+    <p class="sl-count" aria-live="polite" data-sl-count>
+      {{- store_count }} {% if store_count == 1 %}store{% else %}stores{% endif -%}
+    </p>
+
+    <div class="sl-grid" data-sl-grid{% if store_count == 0 %} hidden{% endif %}>
+      {%- for block in store_blocks -%}
+        {%- liquid
+          assign name = block.settings.name | strip
+          assign city = block.settings.city | strip
+          assign address = block.settings.address | strip
+          assign phone = block.settings.phone | strip
+          assign tel = phone | remove: ' ' | remove: '-'
+          assign search_text = name | append: ' ' | append: city | append: ' ' | append: address | downcase
+        -%}
+        <article
+          class="sl-card"
+          data-sl-store
+          data-city="{{ city | downcase | escape }}"
+          data-search="{{ search_text | newline_to_br | strip_newlines | replace: '<br />', ' ' | escape }}"
+          {{ block.shopify_attributes }}
+        >
+          <div class="sl-card__body">
+            <div class="sl-card__top">
+              {%- if city != blank -%}
+                <span class="sl-card__city">{{ city | escape }}</span>
+              {%- endif -%}
+              {%- if block.settings.store_type != blank -%}
+                <span class="sl-card__type">{{ block.settings.store_type | escape }}</span>
+              {%- endif -%}
+            </div>
+            <h2 class="sl-card__name">{{ name | escape }}</h2>
+            {%- if address != blank -%}
+              <p class="sl-card__address">{{ address | escape | newline_to_br }}</p>
+            {%- endif -%}
+            <p class="sl-card__phone">
+              {%- if phone != blank -%}{{ phone | escape }}{%- else -%}Phone not listed{%- endif -%}
+            </p>
+            {%- if phone != blank -%}
+              <a class="sl-card__call" href="tel:{{ tel | escape }}">Call store</a>
+            {%- endif -%}
+          </div>
+          {%- if block.settings.map_url != blank -%}
+            <a
+              class="sl-card__directions"
+              href="{{ block.settings.map_url }}"
+              target="_blank"
+              rel="noopener"
+              aria-label="Get directions to {{ name | escape }} (opens in a new tab)"
+            >
+              Get directions
+            </a>
+          {%- endif -%}
+        </article>
+      {%- endfor -%}
+
+      {%- if section.settings.show_invite -%}
+        <div class="sl-invite" data-sl-invite>
+          <h2 class="sl-invite__title">{{ section.settings.invite_heading | escape }}</h2>
+          {%- if section.settings.invite_text != blank -%}
+            <p class="sl-invite__text">{{ section.settings.invite_text | escape }}</p>
+          {%- endif -%}
+          {%- if contact_email != blank -%}
+            <a class="sl-invite__button" href="mailto:{{ contact_email | escape }}?subject=Store%20suggestion">
+              {{- section.settings.invite_button | escape -}}
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="sl-empty" data-sl-empty{% if store_count > 0 %} hidden{% endif %}>
+      <p class="sl-empty__text">No stores match your search yet.</p>
+      {%- if store_count > 0 -%}
+        <button type="button" class="sl-empty__button" data-sl-reset>Show all stores</button>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if section.settings.show_disclaimer and section.settings.disclaimer_text != blank -%}
+    <div class="sl-disclaimer">
+      {{ section.settings.disclaimer_text | escape }}
+      {%- if contact_email != blank -%}
+        <br>Questions? <a href="mailto:{{ contact_email | escape }}">{{ contact_email | escape }}</a>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</store-locator>
+
+{% schema %}
+{
+  "name": "Store locator",
+  "tag": "div",
+  "class": "store-locator-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Find Our Products Near You"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "These independent, third-party stores resell My Pahadi Dukan products."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_city_strip",
+      "label": "Show city strip",
+      "info": "Lists every city from the store blocks, in block order.",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Notice"
+    },
+    {
+      "type": "text",
+      "id": "note_heading",
+      "label": "Heading",
+      "default": "These are not My Pahadi Dukan stores"
+    },
+    {
+      "type": "textarea",
+      "id": "note_text",
+      "label": "Text",
+      "default": "Each store listed here is independently owned and operated. My Pahadi Dukan does not own or run them. Please contact the store to check product availability and price before you visit."
+    },
+    {
+      "type": "header",
+      "content": "Search"
+    },
+    {
+      "type": "text",
+      "id": "search_label",
+      "label": "Label",
+      "default": "Search by store, city or pincode"
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Placeholder",
+      "default": "Try Jammu or 180004"
+    },
+    {
+      "type": "header",
+      "content": "Suggest a store card"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_invite",
+      "label": "Show card",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "invite_heading",
+      "label": "Heading",
+      "default": "Know an independent store that sells our products?"
+    },
+    {
+      "type": "text",
+      "id": "invite_text",
+      "label": "Text",
+      "default": "Tell us and we'll add it here."
+    },
+    {
+      "type": "text",
+      "id": "invite_button",
+      "label": "Button label",
+      "default": "Let us know"
+    },
+    {
+      "type": "text",
+      "id": "contact_email",
+      "label": "Contact email",
+      "info": "Used by the card button and the bottom disclaimer.",
+      "default": "support@mypahadidukan.com"
+    },
+    {
+      "type": "header",
+      "content": "Bottom disclaimer"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_disclaimer",
+      "label": "Show disclaimer",
+      "default": true
+    },
+    {
+      "type": "textarea",
+      "id": "disclaimer_text",
+      "label": "Text",
+      "default": "Listed stores are independent third-party resellers, not owned or operated by My Pahadi Dukan."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "store",
+      "name": "Store",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Store name",
+          "default": "Store name"
+        },
+        {
+          "type": "text",
+          "id": "store_type",
+          "label": "Store type",
+          "info": "For example: Grocery store, Tea store",
+          "default": "Grocery store"
+        },
+        {
+          "type": "text",
+          "id": "city",
+          "label": "City",
+          "info": "Stores with the same city are grouped under one filter.",
+          "default": "City"
+        },
+        {
+          "type": "textarea",
+          "id": "address",
+          "label": "Full address",
+          "info": "Include the pincode so customers can search by it."
+        },
+        {
+          "type": "text",
+          "id": "phone",
+          "label": "Phone",
+          "info": "Leave empty to show \"Phone not listed\"."
+        },
+        {
+          "type": "url",
+          "id": "map_url",
+          "label": "Google Maps link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Store locator"
+    }
+  ]
+}
+{% endschema %}
