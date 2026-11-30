@@ -32,7 +32,7 @@
         "custom_text_ktRpfD": {
           "type": "custom-text",
           "settings": {
-            "custom_text_content": "Due high volume of order, dispatch might take 72 hrs.",
+            "custom_text_content": "Due high volume of order, dispatch might take 96 hrs.",
             "notification_url": "",
             "color_custom_text": "#ffffff",
             "color_custom_text_link": "#f11e1e",
