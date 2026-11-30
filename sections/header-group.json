@@ -47,7 +47,7 @@
         "custom_text_xRebGV": {
           "type": "custom-text",
           "settings": {
-            "custom_text_content": "5% extra off above ₹4,999 (auto-applied)",
+            "custom_text_content": "10% Extra Off on Selected Products — Automatically Applied at Checkout!",
             "notification_url": "",
             "color_custom_text": "#ffffff",
             "color_custom_text_link": "#f11e1e",
