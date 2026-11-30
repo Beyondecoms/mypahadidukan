@@ -9,6 +9,7 @@
  */
 {
   "current": {
+    "favicon": "shopify://shop_images/favicon-32x32.png",
     "logo_width": 90,
     "type_header_font": "assistant_n4",
     "heading_scale": 100,
@@ -380,6 +381,7 @@
   },
   "presets": {
     "Dawn": {
+      "favicon": "shopify://shop_images/favicon-32x32.png",
       "logo_width": 90,
       "color_schemes": {
         "scheme-1": {
