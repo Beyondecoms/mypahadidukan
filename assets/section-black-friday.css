@@ -65,6 +65,11 @@
   overflow: hidden;
 }
 
+.bf-hero[data-bf-hero-phase='live'] [data-bf-hero-when='ended'],
+.bf-hero[data-bf-hero-phase='ended'] [data-bf-hero-when='live'] {
+  display: none;
+}
+
 .bf-hero__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -597,7 +602,10 @@
   padding: 0 8px;
 }
 
-.bf-card[data-phase='ended'] .bf-card__btn,
+.bf-card[data-phase='ended'] .bf-card__badge {
+  display: none;
+}
+
 .bf-card.is-soldout .bf-card__btn {
   background: #e7dfcb;
   color: #4a3b30;

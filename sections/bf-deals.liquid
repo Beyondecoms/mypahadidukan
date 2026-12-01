@@ -5,13 +5,12 @@
 {%- capture bf_phase -%}{%- render 'bf-sale-phase' -%}{%- endcapture -%}
 {%- liquid
   assign bf_phase = bf_phase | strip
+  assign btn_label = section.settings.btn_live
   if bf_phase == 'live'
     assign strip = section.settings.strip_live
-    assign btn_label = section.settings.btn_live
     assign count_text = section.settings.count_live
   else
     assign strip = section.settings.strip_ended
-    assign btn_label = section.settings.btn_ended
     assign count_text = section.settings.count_ended
   endif
   assign note_text = section.settings.note_after
@@ -38,7 +37,6 @@
   data-strip-live="{{ section.settings.strip_live | escape }}"
   data-strip-ended="{{ section.settings.strip_ended | escape }}"
   data-btn-live="{{ section.settings.btn_live | escape }}"
-  data-btn-ended="{{ section.settings.btn_ended | escape }}"
   data-btn-soldout="{{ section.settings.btn_soldout | escape }}"
   data-btn-adding="{{ section.settings.btn_adding | escape }}"
   data-count-live="{{ section.settings.count_live | escape }}"
@@ -171,7 +169,7 @@
       {%- endif -%}
 
       {%- if note_text != blank -%}
-        <p class="bf-deals__note">{{ note_text }}</p>
+        <p class="bf-deals__note" data-bf-when="live"{% unless bf_phase == 'live' %} hidden{% endunless %}>{{ note_text }}</p>
       {%- endif -%}
     </div>
   </section>

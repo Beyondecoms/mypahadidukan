@@ -1,7 +1,4 @@
-/* Black Friday landing page.
-   One clock drives every Black Friday section on the page: the hero countdown
-   and the button and label text for each phase (live / ended).
-   The sale end date comes from Theme settings → Black Friday sale. */
+/* The countdown and phased sections use Theme settings → Black Friday sale. */
 (function () {
   'use strict';
 
@@ -45,20 +42,8 @@
 
   /* ── Hero ─────────────────────────────────────────── */
 
-  function applyHero(hero, phase) {
-    var d = hero.dataset;
-    var label = hero.querySelector('[data-bf-label]');
-    var sub = hero.querySelector('[data-bf-sub]');
-    var timer = hero.querySelector('[data-bf-timer]');
-    if (label) label.textContent = d['label' + cap(phase)] || '';
-    if (sub) sub.textContent = d['sub' + cap(phase)] || '';
-    if (timer) timer.setAttribute('aria-label', d['aria' + cap(phase)] || '');
-    showFor(hero, phase);
-  }
-
-  function tickHero(hero, sale, phase, now) {
-    var diff = phase === 'ended' ? 0 : Math.max(0, sale.end - now);
-    var s = Math.floor(diff / 1000);
+  function tickHero(hero, remaining) {
+    var s = Math.ceil(remaining / 1000);
     var parts = {
       dd: pad(Math.floor(s / 86400)),
       hh: pad(Math.floor((s % 86400) / 3600)),
@@ -69,6 +54,53 @@
       var el = hero.querySelector('[data-bf-' + k + ']');
       if (el && el.textContent !== parts[k]) el.textContent = parts[k];
     });
+  }
+
+  var heroTimeout = null;
+
+  function startHeroes() {
+    clearTimeout(heroTimeout);
+    var heroes = Array.from(document.querySelectorAll('[data-bf-hero]')).map(function (hero) {
+      return { element: hero, end: Date.parse(hero.dataset.bfHeroEnd) };
+    }).filter(function (hero) {
+      return Number.isFinite(hero.end);
+    });
+
+    heroes.forEach(function (hero) {
+      var date = hero.element.querySelector('[data-bf-hero-date]');
+      if (date) {
+        var formatted = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Kolkata',
+          weekday: 'long',
+          day: 'numeric',
+          month: 'short',
+          hour: 'numeric',
+          minute: '2-digit',
+          hour12: true
+        }).format(hero.end);
+        date.textContent = formatted.replace(/\b(am|pm)\b/i, function (period) {
+          return period.toUpperCase();
+        }) + ' IST';
+      }
+    });
+
+    function tick() {
+      var now = Date.now();
+      var nextTick = Infinity;
+      heroes.forEach(function (hero) {
+        var remaining = hero.end - now;
+        if (remaining <= 0) {
+          hero.element.dataset.bfHeroPhase = 'ended';
+          return;
+        }
+        tickHero(hero.element, remaining);
+        hero.element.dataset.bfHeroPhase = 'live';
+        nextTick = Math.min(nextTick, remaining % 1000 || 1000);
+      });
+      if (Number.isFinite(nextTick)) heroTimeout = setTimeout(tick, nextTick);
+    }
+
+    tick();
   }
 
   function cap(s) {
@@ -181,15 +213,14 @@
   }
 
   function updateDealButton(card, labels) {
-    var live = card.dataset.phase === 'live';
     var available = card.dataset.available === 'true';
-    card.classList.toggle('is-soldout', live && !available);
+    card.classList.toggle('is-soldout', !available);
 
     var btn = card.querySelector('[data-bf-add]');
     if (!btn || btn.dataset.adding) return;
 
-    btn.textContent = live ? (available ? labels.btnLive : labels.btnSoldout) : labels.btnEnded;
-    btn.disabled = !live || !available;
+    btn.textContent = available ? labels.btnLive : labels.btnSoldout;
+    btn.disabled = !available;
   }
 
   function showCartError(card, message) {
@@ -273,11 +304,11 @@
   var interval = null;
 
   function start() {
+    startHeroes();
     clearInterval(interval);
     var sale = readSale();
     if (!sale) return;
 
-    var heroes = Array.prototype.slice.call(document.querySelectorAll('[data-bf-hero]'));
     var deals = Array.prototype.slice
       .call(document.querySelectorAll('[data-bf-deals]'))
       .map(initDeals)
@@ -290,9 +321,6 @@
       var phase = phaseAt(sale, now);
       if (phase !== current) {
         current = phase;
-        heroes.forEach(function (hero) {
-          applyHero(hero, phase);
-        });
         deals.forEach(function (state) {
           applyDeals(state, phase);
         });
@@ -300,9 +328,6 @@
           showFor(el, phase);
         });
       }
-      heroes.forEach(function (hero) {
-        tickHero(hero, sale, phase, now);
-      });
     }
 
     tick();
@@ -314,4 +339,8 @@
 
   // Theme editor: a section re-renders in place, so pick up its new markup and settings.
   document.addEventListener('shopify:section:load', start);
+  window.addEventListener('pageshow', startHeroes);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) startHeroes();
+  });
 })();

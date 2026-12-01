@@ -180,7 +180,6 @@
         },
         "offer_G48RVH": {
           "type": "offer",
-          "disabled": true,
           "settings": {
             "offer_text": "Get a <span>EXTRA 10% Off</span> on a Cart value of Rs2199",
             "coupon_code": "<span>SUMMER10</span>"
@@ -188,7 +187,6 @@
         },
         "offer_eVncRJ": {
           "type": "offer",
-          "disabled": true,
           "settings": {
             "offer_text": "Buy <span>2</span> Get <span>1 Free</span> on a Seabuckthorn pulp",
             "coupon_code": "<span>BUY310</span>"
@@ -196,7 +194,6 @@
         },
         "offer_e7gK9e": {
           "type": "offer",
-          "disabled": true,
           "settings": {
             "offer_text": "Get a<span> EXTRA 10% Off </span>on a Cart value of Rs2199",
             "coupon_code": "<span>SUMMER10</span>"

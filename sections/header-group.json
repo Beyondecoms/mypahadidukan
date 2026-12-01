@@ -17,7 +17,7 @@
         "custom_text_7FMKRj": {
           "type": "custom-text",
           "settings": {
-            "custom_text_content": "Black Friday sale UPTO 60% off is LIVE!",
+            "custom_text_content": "10% Extra Off on Your Order — Automatically Applied at Checkout!",
             "notification_url": "shopify://pages/black-orange-friday-sale",
             "color_custom_text": "#ffffff",
             "color_custom_text_link": "#000000",
@@ -29,14 +29,14 @@
             "show_mobile_custom_text": true
           }
         },
-        "custom_text_ktRpfD": {
+        "custom_text_KyJKmg": {
           "type": "custom-text",
           "settings": {
-            "custom_text_content": "Due high volume of order, dispatch might take 96 hrs.",
-            "notification_url": "",
+            "custom_text_content": "2.5% extra off above ₹1,999 (auto-applied)",
+            "notification_url": "shopify://pages/black-orange-friday-sale",
             "color_custom_text": "#ffffff",
-            "color_custom_text_link": "#f11e1e",
-            "color_custom_text_link_hover": "#f11e1e",
+            "color_custom_text_link": "#000000",
+            "color_custom_text_link_hover": "#222121",
             "font_size_desktop": 19,
             "text_align": "center",
             "font_size_mobile": 12,
@@ -46,7 +46,6 @@
         },
         "custom_text_xRebGV": {
           "type": "custom-text",
-          "disabled": true,
           "settings": {
             "custom_text_content": "5% extra off above ₹4,999 (auto-applied)",
             "notification_url": "",
@@ -62,7 +61,6 @@
         },
         "custom_text_offer_8_percent": {
           "type": "custom-text",
-          "disabled": true,
           "settings": {
             "custom_text_content": "8% extra off above ₹11,999 (auto-applied)",
             "notification_url": "",
@@ -79,7 +77,7 @@
       },
       "block_order": [
         "custom_text_7FMKRj",
-        "custom_text_ktRpfD",
+        "custom_text_KyJKmg",
         "custom_text_xRebGV",
         "custom_text_offer_8_percent"
       ],

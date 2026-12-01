@@ -129,6 +129,29 @@
     }
     .bwp-header-topbar .notification-item{ display: none; }
     .bwp-header-topbar .notification-item.active{ display: block; }
+    .bwp-header-topbar .topbar-center:has(> .notification-item--centered.active) {
+      align-items: center;
+      margin-top: 0;
+    }
+    .bwp-header-topbar .topbar-center:has(> .notification-item--centered.active) > :is(.notif-prev, .notif-next) {
+      flex-shrink: 0;
+    }
+    .bwp-header-topbar .notification-item--centered {
+      min-width: 0;
+    }
+    .bwp-header-topbar .notification-item--centered .notification-text {
+      display: block;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (min-width: 992px) {
+      .bwp-header-topbar .topbar-center:has(> .notification-item--centered.active) {
+        flex: 0 1 min(740px, 64%);
+        padding-block: 5px;
+      }
+    }
     /* .bwp-header-topbar .notification-text a:hover{ text-decoration: underline; } */
   {%- endstyle -%}
 
@@ -209,7 +232,7 @@ color: white !important;
             </div>
             {%- for block in customBlocks -%}
               {%- assign notif_url = block.settings.notification_url -%}
-              <div class="content-item-custom-text notification-item{% unless block.settings.show_mobile_custom_text %} hide_ipad{% endunless %}{% if forloop.first %} active{% endif %}">
+              <div class="content-item-custom-text notification-item{% if forloop.index <= 2 %} notification-item--centered{% endif %}{% unless block.settings.show_mobile_custom_text %} hide_ipad{% endunless %}{% if forloop.first %} active{% endif %}">
                 {%- if notif_url != blank -%}
                   <a
                     href="{{ notif_url }}"

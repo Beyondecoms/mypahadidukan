@@ -1,11 +1,10 @@
 <!doctype html>
 <html class="js" lang="{{ request.locale.iso_code }}">
-  <head>  
-
+  <head>
     <!-- Gokwik theme code start -->
-      <link rel="dns-prefetch" href="https://pdp.gokwik.co/">
-      <link rel="dns-prefetch" href="https://api.gokwik.co">
-        {% render 'gokwik' %}
+    <link rel="dns-prefetch" href="https://pdp.gokwik.co/">
+    <link rel="dns-prefetch" href="https://api.gokwik.co">
+    {% render 'gokwik' %}
     <!-- Gokwik theme code End -->
     <meta charset="utf-8">
     {%- if template.name == 'article' and article != blank -%}
@@ -71,12 +70,7 @@
       {{ body_font_italic | font_face: font_display: 'swap' }}
       {{ body_font_bold_italic | font_face: font_display: 'swap' }}
       {{ settings.type_header_font | font_face: font_display: 'swap' }}
-.ps-discount-bar,
- .extra-offer,
- .cp-discount-bar{
-    display: none !important;
 
-}
       {% for scheme in settings.color_schemes -%}
         {% assign scheme_classes = scheme_classes | append: ', .color-' | append: scheme.id %}
         {% if forloop.index == 1 -%}
@@ -322,18 +316,31 @@
       }
     </script>
     <!-- Google Tag Manager -->
-        <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-        })(window,document,'script','dataLayer','GTM-NGNL84R');</script>
+    <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', 'GTM-NGNL84R');
+    </script>
     <!-- End Google Tag Manager -->
   </head>
 
   <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
     <!-- Google Tag Manager (noscript) -->
-        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NGNL84R"
-        height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <noscript
+      ><iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-NGNL84R"
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+      ></iframe
+    ></noscript>
     <!-- End Google Tag Manager (noscript) -->
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">
       {{ 'accessibility.skip_to_text' | t }}
@@ -345,7 +352,12 @@
 
     {% sections 'header-group' %}
 
-    <main id="MainContent" class="content-for-layout focus-none{% if request.page_type == 'index' %} home-page-content{% endif %}" role="main" tabindex="-1">
+    <main
+      id="MainContent"
+      class="content-for-layout focus-none{% if request.page_type == 'index' %} home-page-content{% endif %}"
+      role="main"
+      tabindex="-1"
+    >
       {%- if request.page_type == 'index' -%}
         <h1 class="visually-hidden">{{ shop.name | escape }}</h1>
       {%- endif -%}
@@ -412,6 +424,6 @@
     {%- if settings.cart_type == 'drawer' -%}
       <script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
-      {%- render 'structured-data' -%}
+    {%- render 'structured-data' -%}
   </body>
 </html>

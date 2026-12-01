@@ -41,13 +41,9 @@
   endcapture
 
   assign soldout = false
-  if phase == 'live' and variant.available == false
+  if variant.available == false
     assign soldout = true
     assign btn_label = soldout_label
-  endif
-  assign disabled = true
-  if phase == 'live' and variant.available
-    assign disabled = false
   endif
 -%}
 <article
@@ -119,7 +115,7 @@
     class="bf-card__btn"
     data-bf-add
     data-variant-id="{{ variant.id }}"
-    {% if disabled %}
+    {% if soldout %}
       disabled
     {% endif %}
   >

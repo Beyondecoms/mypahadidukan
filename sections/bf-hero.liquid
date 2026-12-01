@@ -2,42 +2,19 @@
 {%- render 'bf-fonts' -%}
 <script src="{{ 'black-friday.js' | asset_url }}" defer="defer"></script>
 
-{%- capture bf_phase -%}{%- render 'bf-sale-phase' -%}{%- endcapture -%}
-{%- assign bf_phase = bf_phase | strip -%}
-
 {%- liquid
   # First paint of the countdown; black-friday.js keeps it ticking.
   assign now_s = 'now' | date: '%s' | plus: 0
   assign end_s = settings.bf_sale_end | date: '%s' | plus: 0
-  case settings.bf_preview_phase
-    when 'live'
-      assign left = 112482
-    when 'ended'
-      assign left = 0
-    else
-      if bf_phase == 'live'
-        assign left = end_s | minus: now_s
-      else
-        assign left = 0
-      endif
-  endcase
-  if left < 0
-    assign left = 0
+  assign left = end_s | minus: now_s | at_least: 0
+  assign hero_phase = 'ended'
+  if left > 0
+    assign hero_phase = 'live'
   endif
   assign dd = left | divided_by: 86400
   assign hh = left | modulo: 86400 | divided_by: 3600
   assign mm = left | modulo: 3600 | divided_by: 60
   assign ss = left | modulo: 60
-
-  if bf_phase == 'live'
-    assign label = section.settings.label_live
-    assign sub = section.settings.sub_live
-    assign aria = 'Time left in the sale'
-  else
-    assign label = section.settings.label_ended
-    assign sub = section.settings.sub_ended
-    assign aria = 'Sale ended'
-  endif
 -%}
 
 <section
@@ -45,16 +22,19 @@
   id="bf-hero"
   style="background: linear-gradient(90deg, {{ section.settings.bg_from }} 0%, {{ section.settings.bg_mid }} 45%, {{ section.settings.bg_to }} 100%);"
   data-bf-hero
+  data-bf-hero-end="{{ settings.bf_sale_end | escape }}"
+  data-bf-hero-phase="{{ hero_phase }}"
   data-bf-sale
   data-end="{{ settings.bf_sale_end | escape }}"
   data-preview="{{ settings.bf_preview_phase | default: 'auto' }}"
-  data-label-live="{{ section.settings.label_live | escape }}"
-  data-sub-live="{{ section.settings.sub_live | escape }}"
-  data-label-ended="{{ section.settings.label_ended | escape }}"
-  data-sub-ended="{{ section.settings.sub_ended | escape }}"
-  data-aria-live="Time left in the sale"
-  data-aria-ended="Sale ended"
 >
+  <script>
+    // Recheck before the hero content renders, including on a cached page.
+    (function (hero) {
+      var end = Date.parse(hero.dataset.bfHeroEnd);
+      if (Number.isFinite(end)) hero.dataset.bfHeroPhase = Date.now() < end ? 'live' : 'ended';
+    })(document.currentScript.parentElement);
+  </script>
   <div class="bf-hero__grid">
     <div class="bf-hero__media">
       <picture>
@@ -89,19 +69,20 @@
 
     <div class="bf-hero__content">
       {%- if section.settings.eyebrow != blank -%}
-        <span class="bf-hero__eyebrow">{{ section.settings.eyebrow }}</span>
+        <span class="bf-hero__eyebrow" data-bf-hero-when="live">{{ section.settings.eyebrow }}</span>
       {%- endif -%}
-      <h1 class="bf-hero__title">{{ section.settings.heading }}</h1>
+      <h1 class="bf-hero__title" data-bf-hero-when="live">{{ section.settings.heading }}</h1>
+      <h1 class="bf-hero__title" data-bf-hero-when="ended">Sale has ended</h1>
       {%- if section.settings.text != blank -%}
-        <p class="bf-hero__text">{{ section.settings.text }}</p>
+        <p class="bf-hero__text" data-bf-hero-when="live">{{ section.settings.text }}</p>
       {%- endif -%}
 
-      <div class="bf-timer">
+      <div class="bf-timer" data-bf-hero-when="live">
         <div class="bf-timer__head">
-          <span class="bf-timer__label" data-bf-label>{{ label }}</span>
-          <span class="bf-timer__sub" data-bf-sub>{{ sub }}</span>
+          <span class="bf-timer__label">{{ section.settings.label_live }}</span>
+          <span class="bf-timer__sub" data-bf-hero-date>{{ section.settings.sub_live }}</span>
         </div>
-        <div class="bf-timer__grid" role="timer" aria-label="{{ aria }}" data-bf-timer>
+        <div class="bf-timer__grid" role="timer" aria-label="Time left in the sale">
           <div class="bf-timer__cell">
             <div class="bf-timer__num" data-bf-dd>{{ dd | prepend: '0' | slice: -2, 2 }}</div>
             <div class="bf-timer__unit">{{ section.settings.unit_days }}</div>
@@ -125,20 +106,9 @@
         <a
           href="{{ section.settings.cta_live_link | default: '#bf-deals' }}"
           class="bf-hero__cta"
-          data-bf-when="live"
-          {% unless bf_phase == 'live' %}hidden{% endunless %}
+          data-bf-hero-when="live"
         >
           {{- section.settings.cta_live_label -}}
-        </a>
-      {%- endif -%}
-      {%- if section.settings.cta_ended_label != blank -%}
-        <a
-          href="{{ section.settings.cta_ended_link | default: '#bf-deals' }}"
-          class="bf-hero__cta bf-hero__cta--ended"
-          data-bf-when="ended"
-          {% unless bf_phase == 'ended' %}hidden{% endunless %}
-        >
-          {{- section.settings.cta_ended_label -}}
         </a>
       {%- endif -%}
     </div>
@@ -153,7 +123,7 @@
   "settings": [
     {
       "type": "paragraph",
-      "content": "The sale end date and the preview switch are in Theme settings → Black Friday sale."
+      "content": "Set the sale end time in Theme settings → Black Friday sale."
     },
     {
       "type": "image_picker",

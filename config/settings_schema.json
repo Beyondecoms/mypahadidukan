@@ -1883,14 +1883,14 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "Used by the Black Friday hero countdown and deals grid. Times are in ISO format with the India offset, e.g. 2026-12-01T00:00:00+05:30."
+        "content": "Used by the Black Friday hero countdown and deals grid. Enter an ISO 8601 timestamp with the India offset (+05:30)."
       },
       {
         "type": "text",
         "id": "bf_sale_end",
         "label": "Sale ends",
-        "default": "2026-12-01T00:00:00+05:30",
-        "info": "The moment the sale is over, e.g. midnight after the last day."
+        "default": "2026-11-30T20:49:38+05:30",
+        "info": "The moment the sale ends."
       },
       {
         "type": "select",

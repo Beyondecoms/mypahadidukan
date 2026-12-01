@@ -9,8 +9,8 @@
  */
 {
   "current": {
-    "favicon": "shopify://shop_images/favicon-32x32.png",
     "logo_width": 90,
+    "favicon": "shopify://shop_images/favicon-32x32.png",
     "type_header_font": "assistant_n4",
     "heading_scale": 100,
     "type_body_font": "assistant_n4",
@@ -309,12 +309,12 @@
       },
       "773175526901516413": {
         "type": "shopify://apps/referrush/blocks/floating-popup/d0408ea5-16e0-40a7-9589-9fa7ddc4f4ce",
-        "disabled": true,
+        "disabled": false,
         "settings": {}
       },
       "12676059360672597252": {
         "type": "shopify://apps/referrush/blocks/contact-form/d0408ea5-16e0-40a7-9589-9fa7ddc4f4ce",
-        "disabled": true,
+        "disabled": false,
         "settings": {
           "y_position": 20,
           "position": "left"
