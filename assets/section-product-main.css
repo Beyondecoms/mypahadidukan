@@ -517,6 +517,14 @@ For breadcrumbs
   text-underline-offset: 4px;
 }
 
+.pm-lab-report-link {
+  margin-bottom: 4px;
+}
+
+.pm-lab-report-link:last-of-type {
+  margin-bottom: 16px;
+}
+
 .pm-research-link svg {
   flex: none;
 }

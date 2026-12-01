@@ -10,6 +10,7 @@
   background-color: #fffbef;
   color: #1c1918;
   overflow: hidden;
+  scroll-margin-top: 90px;
 }
 
 .sb-m8-container {

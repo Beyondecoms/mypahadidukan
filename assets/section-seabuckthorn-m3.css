@@ -40,7 +40,7 @@
 }
 
 .sb-m3-header {
-  margin-bottom: 32px;
+  margin-bottom: 20px;
 }
 
 .sb-m3-subtitle {
@@ -67,8 +67,8 @@
 /* Cards Container Grid */
 .sb-m3-cards-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
 }
 
 /* Card item */
@@ -187,21 +187,31 @@
 /* MOBILE RESPONSIVE STYLES (PLACED AT VERY BOTTOM) */
 @media only screen and (max-width: 749px) {
   .sb-m3-section {
-    padding: 20px 12px !important;
+    padding: 16px 12px !important;
   }
   .sb-m3-header {
-    margin-bottom: 20px !important;
+    margin-bottom: 14px !important;
   }
   .sb-m3-title {
     font-size: var(--font-heading-size-mobile) !important;
     line-height: 1.2 !important;
   }
   .sb-m3-subtitle {
-    font-size: 14px !important;
+    font-size: 13px !important;
   }
   .sb-m3-cards-grid {
-    grid-template-columns: 1fr !important;
-    gap: 16px !important;
+    display: grid !important;
+    grid-template-columns: none !important;
+    grid-auto-flow: column !important;
+    grid-auto-columns: min(62%, 230px) !important;
+    gap: 12px !important;
+    overflow-x: auto !important;
+    padding-bottom: 8px !important;
+    scroll-snap-type: x proximity !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sb-m3-cards-grid > .sb-m3-card {
+    scroll-snap-align: start;
   }
   .sb-m3-card-title {
     font-size: 16px !important;

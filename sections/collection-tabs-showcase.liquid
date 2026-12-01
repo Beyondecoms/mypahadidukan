@@ -113,6 +113,7 @@
                     <div class="product-link">
                       <div class="product-card{% unless card_variant.available %} product-card--sold-out{% endunless %}"
                            data-index="{{ forloop.index }}"
+                           data-variant-card
                            data-available="{{ card_variant.available }}"
                            data-price="{{ card_variant.price | divided_by: 100.0 }}"
                            data-created="{{ product.created_at | date: '%s' }}"
@@ -161,11 +162,6 @@
                         <!-- TITLE (clamped to two lines in CSS) -->
                         <a href="{{ product.url }}" class="product-title">{{ product.title | escape }}</a>
 
-                        <!-- VARIANT: the same pack drives label, price and Add To Cart -->
-                        {%- unless product.has_only_default_variant -%}
-                          <div class="product-variant">{{ card_variant.title | escape }}</div>
-                        {%- endunless -%}
-
                         <!-- RATING (only when the product has review data) -->
                         {%- if card_rating != blank -%}
                         {%- assign ps_rating_float = card_rating | append: '' | plus: 0.0 -%}
@@ -193,29 +189,8 @@
                         </div>
                         {%- endif -%}
 
-                        <!-- PRICE -->
-                        <div class="product-price">
-                          {% if card_variant.compare_at_price > card_variant.price %}
-                            <span class="compare">{{ card_variant.compare_at_price | money }}</span>
-                          {% endif %}
-                          <span class="price">{{ card_variant.price | money }}</span>
-                          {% if card_variant.compare_at_price > card_variant.price %}
-                            <span class="price-off">
-                              {{ card_variant.compare_at_price | minus: card_variant.price | times: 100 | divided_by: card_variant.compare_at_price }}% OFF
-                            </span>
-                          {% endif %}
-                        </div>
-
-                        <!-- ADD TO CART -->
-                        {%- if card_variant.available -%}
-                          <button type="button" class="add-to-cart" data-variant-id="{{ card_variant.id }}">
-                            Add To Cart
-                          </button>
-                        {%- else -%}
-                          <button type="button" class="add-to-cart add-to-cart--oos" disabled>
-                            Out of Stock
-                          </button>
-                        {%- endif -%}
+                        {% render 'product-card-variant-picker', product: product, variant: card_variant, row_class: 'product-price', price_class: 'price', compare_class: 'compare', discount_class: 'price-off', discount_format: '[pct]% OFF' %}
+                        {% render 'product-card-add-button', variant: card_variant, button_class: 'add-to-cart', soldout_class: 'add-to-cart--oos' %}
 
                       </div>
                     </div>
@@ -823,79 +798,6 @@
   applyFilters({ page: readPageFromUrl() });
   syncSheetState();
 })();
-</script>
-
-<script>
-document.querySelectorAll('#current-collection-tab .add-to-cart[data-variant-id]').forEach(btn => {
-    btn.addEventListener('click', async () => {
-      const id = btn.dataset.variantId;
-      btn.textContent = 'Adding...';
-      btn.disabled = true;
-
-      try {
-        const response = await fetch('/cart/add.js', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            id,
-            quantity: 1,
-            sections: ['cart-drawer'],
-            sections_url: window.location.pathname
-          })
-        });
-
-        const addedItem = await response.json();
-
-        if (addedItem.sections?.['cart-drawer']) {
-          const html = new DOMParser().parseFromString(
-            addedItem.sections['cart-drawer'], 'text/html'
-          );
-
-          const newBody = html.querySelector('#nc-body');
-          const oldBody = document.querySelector('#nc-body');
-          if (newBody && oldBody) oldBody.replaceWith(newBody);
-
-          const newBreakdown = html.querySelector('.nc-price-breakdown');
-          if (newBreakdown) {
-            const oldBreakdown = document.querySelector('.nc-price-breakdown');
-            if (oldBreakdown) {
-              oldBreakdown.replaceWith(newBreakdown);
-            } else {
-              const footer = document.querySelector('.cart-drawer__footer');
-              if (footer) footer.insertAdjacentElement('beforebegin', newBreakdown);
-            }
-          }
-
-          const newFooter = html.querySelector('.cart-drawer__footer');
-          const oldFooter = document.querySelector('.cart-drawer__footer');
-          if (newFooter && oldFooter) oldFooter.replaceWith(newFooter);
-        }
-        var drawer = document.getElementById('nc-cart-drawer');
-        if (drawer) {
-          drawer.classList.add('is-open');
-          drawer.setAttribute('aria-hidden', 'false');
-          document.body.style.overflow = 'hidden';
-        }
-        const cartResponse = await fetch('/cart.js', {
-          headers: { 'X-Requested-With': 'XMLHttpRequest' }
-        });
-        const cartData = await cartResponse.json();
-
-        if (typeof publish !== 'undefined' && typeof PUB_SUB_EVENTS !== 'undefined') {
-          publish(PUB_SUB_EVENTS.cartUpdate, { source: 'cart-items', cartData: cartData });
-        }
-
-        if (typeof window.ncUpdatePriceBreakdown === 'function') {
-          window.ncUpdatePriceBreakdown(cartData);
-        }
-      } catch (e) {
-        console.error(e);
-      } finally {
-        btn.textContent = 'Add To Cart';
-        btn.disabled = false;
-      }
-    });
-});
 </script>
 
 {% schema %}

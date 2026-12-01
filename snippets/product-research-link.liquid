@@ -1,3 +1,25 @@
+{%- liquid
+  assign has_lab_report_section = false
+  if product.handle == 'sea-buckthorn-juice'
+    assign has_lab_report_section = true
+  elsif product.metafields.custom.lab_report_links.value != blank or product.metafields.custom.lab_reports.value != blank or product.metafields.custom.lab_report_link.value != blank
+    assign has_lab_report_section = true
+  endif
+-%}
+
+{%- if has_lab_report_section -%}
+  <a
+    class="pm-research-link pm-lab-report-link"
+    href="#lab-report-section"
+    onclick="var el = document.getElementById('lab-report-section'); if (el) { event.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }"
+  >
+    <span class="pm-research-link-label">See Lab-report</span>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M8 3v10M4 9l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+{%- endif -%}
+
 {%- if product.handle == 'sea-buckthorn-juice' -%}
   <a
     class="pm-research-link"

@@ -86,7 +86,7 @@
 -%}
 
 {%- if has_summary or has_details -%}
-  <div class="sb-m8-section" style="background-color: {{ section.settings.bg_color | default: '#fffbef' }};">
+  <div id="lab-report-section" class="sb-m8-section" style="background-color: {{ section.settings.bg_color | default: '#fffbef' }};">
     <div class="sb-m8-container">
       
       <div class="sb-m8-card-wrapper{% if has_summary and has_details %} sb-m8-card-wrapper--split{% endif %}">

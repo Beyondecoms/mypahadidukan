@@ -22,14 +22,24 @@
     if (!container) return;
 
     var numId = prod.id ? prod.id.replace('gid://shopify/Product/', '') : '';
-    var firstVar = (prod.variants && prod.variants.edges && prod.variants.edges[0] && prod.variants.edges[0].node) || {};
-    var variantId = firstVar.id ? firstVar.id.replace('gid://shopify/ProductVariant/', '') : '';
-    var variantTitle = firstVar.title || '';
-
-    var price = parseFloat((firstVar.price && firstVar.price.amount) || (prod.priceRange && prod.priceRange.minVariantPrice && prod.priceRange.minVariantPrice.amount) || 0);
-    var comparePrice = parseFloat((firstVar.compareAtPrice && firstVar.compareAtPrice.amount) || (prod.compareAtPriceRange && prod.compareAtPriceRange.minVariantPrice && prod.compareAtPriceRange.minVariantPrice.amount) || 0);
-    var hasDiscount = comparePrice > price;
-    var discountPct = hasDiscount ? Math.round((comparePrice - price) / comparePrice * 100) : 0;
+    var packs = (prod.variants?.edges || []).map(function (edge) {
+      var variant = edge.node;
+      var price = Number(variant.price.amount);
+      var compare = Number(variant.compareAtPrice?.amount || 0);
+      var format = new Intl.NumberFormat(document.documentElement.lang || 'en-IN', {
+        style: 'currency', currency: variant.price.currencyCode
+      });
+      return {
+        id: variant.id.split('/').pop(),
+        title: variant.title === 'Default Title' ? 'Standard' : variant.title,
+        available: variant.availableForSale,
+        price: format.format(price),
+        compare: compare > price ? format.format(compare) : '',
+        discount: compare > price ? Math.round((compare - price) / compare * 100) + '% off' : ''
+      };
+    });
+    var selected = packs.find(function (pack) { return pack.available; }) || packs[0];
+    if (!selected) return;
 
     var img1 = (prod.featuredImage && prod.featuredImage.url) || (prod.images && prod.images.edges && prod.images.edges[0] && prod.images.edges[0].node && prod.images.edges[0].node.url) || '';
     var img2 = (prod.images && prod.images.edges && prod.images.edges[1] && prod.images.edges[1].node && prod.images.edges[1].node.url) || '';
@@ -37,21 +47,19 @@
     var prodUrl = '/products/' + (prod.handle || '');
     var fullTitle = prod.title || '';
     var shortTitle = fullTitle.length > 35 ? fullTitle.slice(0, 35) + '...' : fullTitle;
-    var isAvailable = typeof prod.availableForSale === 'boolean' ? prod.availableForSale : true;
     var hasSecondary = !!img2;
 
     // Same markup as snippets/product-slider-card.liquid (the homepage card), styled by section-product-slider.css
     var star = '<svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
-    var cardHtml = '<div class="ps-card">' +
-      '<button type="button" aria-label="Add to Wishlist" class="swym-button swym-add-to-wishlist-view-product product_' + numId + '" data-with-epi="true" data-swaction="addToWishlist" data-product-id="' + numId + '" data-variant-id="' + variantId + '" data-product-url="' + window.location.origin + prodUrl + '"></button>' +
+    var cardHtml = '<div class="ps-card" data-variant-card data-card-source="blog-article">' +
+      '<button type="button" aria-label="Add to Wishlist" class="swym-button swym-add-to-wishlist-view-product product_' + numId + '" data-with-epi="true" data-swaction="addToWishlist" data-product-id="' + numId + '" data-variant-id="' + selected.id + '" data-product-url="' + window.location.origin + prodUrl + '"></button>' +
       '<a href="' + prodUrl + '" class="ps-img-wrap' + (hasSecondary ? ' ps-img-wrap--has-secondary' : '') + '">' +
         (img1 ? '<img src="' + img1 + '" alt="' + escapeHtml(fullTitle) + '" class="ps-img ps-img--primary">' : '') +
         (hasSecondary ? '<img src="' + img2 + '" alt="' + escapeHtml(fullTitle) + '" class="ps-img ps-img--secondary" loading="lazy">' : '') +
       '</a>' +
-      (hasDiscount ? '<div class="ps-discount-bar">Extra 10% Discount at Checkout</div>' : '') +
+      (selected.compare ? '<div class="ps-discount-bar">Extra 10% Discount at Checkout</div>' : '') +
       '<div class="ps-info">' +
         '<a href="' + prodUrl + '" class="ps-product-title" title="' + escapeHtml(fullTitle) + '">' + escapeHtml(shortTitle) + '</a>' +
-        (variantTitle && variantTitle !== 'Default Title' ? '<p class="ps-variant">' + escapeHtml(variantTitle) + '</p>' : '') +
         '<div class="ps-stars">' +
           star + star + star + star +
           '<span style="position:relative;display:inline-block;width:16px;height:16px;vertical-align:middle;">' +
@@ -62,19 +70,30 @@
           '</span>' +
           '<span class="ps-rating-score">4.8</span>' +
         '</div>' +
-        '<div class="ps-price-row">' +
-          (hasDiscount ? '<span class="ps-compare">₹' + Math.round(comparePrice) + '</span>' : '') +
-          '<span class="ps-price">₹' + Math.round(price) + '</span>' +
-          (hasDiscount ? '<span class="ps-off">' + discountPct + '% off</span>' : '') +
+        '<label class="card-pack"><span>Choose pack<span class="visually-hidden"> for ' + escapeHtml(fullTitle) + '</span></span>' +
+          '<span class="card-pack__control"><select class="card-pack__select" data-card-pack' + (packs.length === 1 ? ' disabled' : '') + '></select>' +
+          '<span class="card-pack__caret" aria-hidden="true"><svg viewBox="0 0 10 6"><path d="m1 1 4 4 4-4" fill="none" stroke="currentColor"/></svg></span></span></label>' +
+        '<div class="ps-price-row" aria-live="polite" aria-atomic="true">' +
+          '<span class="ps-compare" data-card-compare' + (selected.compare ? '' : ' hidden') + '>' + escapeHtml(selected.compare) + '</span>' +
+          '<span class="ps-price" data-card-price>' + escapeHtml(selected.price) + '</span>' +
+          '<span class="ps-off" data-card-discount' + (selected.discount ? '' : ' hidden') + '>' + escapeHtml(selected.discount) + '</span>' +
         '</div>' +
-        (isAvailable ?
-          '<button type="button" class="ps-atc" data-variant-id="' + variantId + '">Add To Cart</button>' :
-          '<button type="button" class="ps-atc ps-atc--oos" disabled>Out of Stock</button>'
-        ) +
+        '<button type="button" class="ps-atc' + (selected.available ? '' : ' ps-atc--oos') + '" data-card-add data-card-soldout-class="ps-atc--oos" data-variant-id="' + selected.id + '"' +
+          (selected.available ? '' : ' disabled') + '><span data-card-add-label>' + (selected.available ? 'Add To Cart' : 'Out of Stock') + '</span></button>' +
       '</div>' +
     '</div>';
 
     container.innerHTML = cardHtml;
+    var select = container.querySelector('[data-card-pack]');
+    packs.forEach(function (pack) {
+      var label = pack.title + (pack.available ? '' : ' — Out of Stock');
+      var option = new Option(label, pack.id, pack === selected, pack === selected);
+      option.dataset.available = pack.available;
+      option.dataset.price = pack.price;
+      option.dataset.comparePrice = pack.compare;
+      option.dataset.discount = pack.discount;
+      select.add(option);
+    });
   }
 
   function fetchAndRenderProducts() {
@@ -82,7 +101,7 @@
     var batch = productQueue.splice(0, productQueue.length);
     var ids = batch.map(function(item) { return item.id; });
 
-    var query = 'query getProducts($ids: [ID!]!) { nodes(ids: $ids) { ... on Product { id title handle vendor availableForSale featuredImage { url(transform: { maxWidth: 600 }) altText } images(first: 2) { edges { node { url(transform: { maxWidth: 600 }) altText } } } priceRange { minVariantPrice { amount currencyCode } } compareAtPriceRange { minVariantPrice { amount currencyCode } } variants(first: 10) { edges { node { id title availableForSale price { amount } compareAtPrice { amount } } } } } } }';
+    var query = 'query getProducts($ids: [ID!]!) { nodes(ids: $ids) { ... on Product { id title handle featuredImage { url(transform: { maxWidth: 600 }) altText } images(first: 2) { edges { node { url(transform: { maxWidth: 600 }) altText } } } variants(first: 250) { edges { node { id title availableForSale price { amount currencyCode } compareAtPrice { amount } } } } } } }';
 
     var gqlIds = ids.map(function(id) {
       return id.toString().indexOf('gid://') === 0 ? id : 'gid://shopify/Product/' + id;

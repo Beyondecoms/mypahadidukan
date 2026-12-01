@@ -61,7 +61,7 @@
   endif
 -%}
 
-<div class="cp-card{% if show_secondary_image and second_image %} cp-card--has-secondary{% endif %}">
+<div class="cp-card{% if show_secondary_image and second_image %} cp-card--has-secondary{% endif %}" data-variant-card data-card-source="card-product">
 
   <button
     type="button"
@@ -119,10 +119,6 @@
 
     <a href="{{ product.url }}" class="cp-title">{{ product.title }}</a>
 
-    {%- if cp_variant.title != 'Default Title' -%}
-      <p class="cp-variant">{{ cp_variant.title }}</p>
-    {%- endif -%}
-
     {%- if show_rating -%}
               {%- assign ps_rating = product.metafields.reviews.rating.value | default: 4.8 -%}
               {%- assign ps_rating_float = ps_rating | append: '' | plus: 0.0 -%}
@@ -150,139 +146,7 @@
               </div>
     {%- endif -%}
 
-    <div class="cp-price-row">
-      {%- if product.compare_at_price > product.price -%}
-        <span class="cp-compare">₹{{ product.compare_at_price | money_without_currency }}</span>
-      {%- endif -%}
-      <span class="cp-price">₹{{ product.price | money_without_currency }}</span>
-      {%- if product.compare_at_price > product.price -%}
-        {%- assign cp_discount = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price -%}
-        <span class="cp-off">{{ cp_discount }}% off</span>
-      {%- endif -%}
-    </div>
-
-    {%- if product.available -%}
-      <button class="cp-atc" data-variant-id="{{ cp_variant.id }}">
-        Add To Cart
-      </button>
-    {%- else -%}
-      <button class="cp-atc cp-atc--oos" disabled>
-        Out of Stock
-      </button>
-    {%- endif -%}
+    {% render 'product-card-variant-picker', product: product, variant: cp_variant, row_class: 'cp-price-row', price_class: 'cp-price', compare_class: 'cp-compare', discount_class: 'cp-off' %}
+    {% render 'product-card-add-button', variant: cp_variant, button_class: 'cp-atc', soldout_class: 'cp-atc--oos' %}
   </div>
 </div>
-<script>
-document.addEventListener('click', async function (e) {
-  const btn = e.target.closest('.cp-atc');
-
-  if (!btn || btn.disabled) return;
-
-  e.preventDefault();
-
-  const variantId = btn.dataset.variantId;
-
-  if (!variantId) {
-    console.error('Variant ID not found');
-    return;
-  }
-
-  const originalText = btn.textContent;
-
-  btn.disabled = true;
-  btn.textContent = 'Adding...';
-
-  try {
-    const response = await fetch('/cart/add.js', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-Requested-With': 'XMLHttpRequest'
-      },
-      body: JSON.stringify({
-        id: variantId,
-        quantity: 1,
-        sections: ['cart-drawer'],
-        sections_url: window.location.pathname
-      })
-    });
-
-    if (!response.ok) {
-      throw new Error(await response.text());
-    }
-
-    const data = await response.json();
-
-    if (data.sections && data.sections['cart-drawer']) {
-
-      const parser = new DOMParser();
-      const html = parser.parseFromString(
-        data.sections['cart-drawer'],
-        'text/html'
-      );
-
-      // Replace drawer body
-      const newBody = html.querySelector('#nc-body');
-      const oldBody = document.querySelector('#nc-body');
-      if (newBody && oldBody) oldBody.replaceWith(newBody);
-
-      // Replace breakdown
-      const newBreakdown = html.querySelector('.nc-price-breakdown');
-      const oldBreakdown = document.querySelector('.nc-price-breakdown');
-
-      if (newBreakdown) {
-        if (oldBreakdown) {
-          oldBreakdown.replaceWith(newBreakdown);
-        } else {
-          const footer = document.querySelector('.cart-drawer__footer');
-          if (footer) footer.insertAdjacentElement('beforebegin', newBreakdown);
-        }
-      }
-
-      // Replace footer
-      const newFooter = html.querySelector('.cart-drawer__footer');
-      const oldFooter = document.querySelector('.cart-drawer__footer');
-      if (newFooter && oldFooter) oldFooter.replaceWith(newFooter);
-    }
-
-    // Open drawer
-    const drawer = document.querySelector('#nc-cart-drawer');
-
-    if (drawer) {
-      drawer.classList.add('is-open');
-      drawer.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-    }
-
-    // Refresh cart count
-    const cart = await fetch('/cart.js').then(r => r.json());
-
-    if (typeof publish !== 'undefined' && typeof PUB_SUB_EVENTS !== 'undefined') {
-      publish(PUB_SUB_EVENTS.cartUpdate, {
-        source: 'card-product',
-        cartData: cart
-      });
-    }
-
-    if (typeof window.ncUpdatePriceBreakdown === 'function') {
-      window.ncUpdatePriceBreakdown(cart);
-    }
-
-    btn.textContent = 'Added ✓';
-
-    setTimeout(() => {
-      btn.textContent = originalText;
-      btn.disabled = false;
-    }, 1200);
-
-  } catch (err) {
-    console.error(err);
-    btn.textContent = 'Error';
-
-    setTimeout(() => {
-      btn.textContent = originalText;
-      btn.disabled = false;
-    }, 1500);
-  }
-});
-</script>

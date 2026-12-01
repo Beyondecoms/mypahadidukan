@@ -1,0 +1,43 @@
+{%- if variant != blank -%}
+{%- assign discount_format = discount_format | default: '[pct]% off' -%}
+{%- assign current_price = variant.price | money -%}
+{%- assign current_compare = '' -%}
+{%- assign current_discount = '' -%}
+<label class="card-pack">
+  <span>Choose pack<span class="visually-hidden"> for {{ product.title | escape }}</span></span>
+  <span class="card-pack__control">
+    <select class="card-pack__select" data-card-pack{% if product.variants.size == 1 %} disabled{% endif %}>
+      {%- for pack in product.variants -%}
+        {%- liquid
+          assign pack_price = pack.price | money
+          assign pack_compare = ''
+          assign pack_discount = ''
+          if pack.compare_at_price > pack.price
+            assign pack_compare = pack.compare_at_price | money
+            assign percent = pack.compare_at_price | minus: pack.price | times: 100 | divided_by: pack.compare_at_price
+            assign pack_discount = discount_format | replace: '[pct]', percent
+          endif
+          if pack.id == variant.id
+            assign current_price = pack_price
+            assign current_compare = pack_compare
+            assign current_discount = pack_discount
+          endif
+          assign pack_title = pack.title
+          if pack_title == 'Default Title'
+            assign pack_title = 'Standard'
+          endif
+          assign pack_price_text = pack_price | strip_html | replace: '&nbsp;', ' ' | replace: '&#160;', ' '
+          assign pack_compare_text = pack_compare | strip_html | replace: '&nbsp;', ' ' | replace: '&#160;', ' '
+          render 'bf-deal-pack-option', pack: pack, title: pack_title, selected_pack: variant, price: pack_price_text, compare_price: pack_compare_text, discount: pack_discount, soldout_label: 'Out of Stock'
+        -%}
+      {%- endfor -%}
+    </select>
+    <span class="card-pack__caret" aria-hidden="true">{{ 'icon-caret.svg' | inline_asset_content }}</span>
+  </span>
+</label>
+<div class="{{ row_class }}" aria-live="polite" aria-atomic="true">
+  <span class="{{ compare_class }}" data-card-compare{% if current_compare == blank %} hidden{% endif %}>{{ current_compare }}</span>
+  <span class="{{ price_class }}" data-card-price>{{ current_price }}</span>
+  <span class="{{ discount_class }}" data-card-discount{% if current_discount == blank %} hidden{% endif %}>{{ current_discount }}</span>
+</div>
+{%- endif -%}
