@@ -72,6 +72,11 @@
 
   assign cta_url = btn_url
 
+  if is_ladakh_orchards == false and report_count > 0 and m8_heading == blank and m8_description == blank
+    assign m8_heading = 'Every batch tested. Report published.'
+    assign m8_description = 'Every batch is tested at an NABL-accredited lab before it goes on sale - before listing, not after complaints.'
+  endif
+
   assign has_summary = false
   if m8_heading != blank or m8_description != blank
     assign has_summary = true

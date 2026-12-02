@@ -1,13 +1,37 @@
 {%- liquid
-  assign has_lab_report_section = false
-  if product.handle == 'sea-buckthorn-juice'
-    assign has_lab_report_section = true
-  elsif product.metafields.custom.lab_report_links.value != blank or product.metafields.custom.lab_reports.value != blank or product.metafields.custom.lab_report_link.value != blank
-    assign has_lab_report_section = true
+  assign _raw_list = product.metafields.custom.lab_report_links.value
+  if _raw_list == blank
+    assign _raw_list = product.metafields.custom.lab_reports.value
+  endif
+  if _raw_list == blank
+    assign _raw_list = product.metafields.custom.lab_report_link.value
+  endif
+
+  assign has_lab_report_metafield = false
+  if _raw_list != blank
+    for _ci in _raw_list
+      assign _ci_url = _ci.url
+      if _ci_url == blank
+        assign _ci_json = _ci | json
+        if _ci_json contains '"url"'
+          assign _ci_url = _ci_json | split: '"url":"' | last | split: '"' | first
+        endif
+      endif
+      if _ci_url contains 'http'
+        assign has_lab_report_metafield = true
+        break
+      endif
+    endfor
+    unless has_lab_report_metafield
+      assign _raw_str = _raw_list | json
+      if _raw_str contains 'http'
+        assign has_lab_report_metafield = true
+      endif
+    endunless
   endif
 -%}
 
-{%- if has_lab_report_section -%}
+{%- if has_lab_report_metafield -%}
   <a
     class="pm-research-link pm-lab-report-link"
     href="#lab-report-section"
