@@ -1,0 +1,34 @@
+{{ 'sbt-landing.css' | asset_url | stylesheet_tag }}
+<section class="sbt sbt-honest">
+  <div class="sbt-wrap">
+    <div class="sbt-head">
+      {%- if section.settings.kicker != blank -%}<p class="sbt-kicker">{{ section.settings.kicker }}</p>{%- endif -%}
+      <h2 class="sbt-h2">{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}<div class="sbt-body">{{ section.settings.text }}</div>{%- endif -%}
+    </div>
+    <div class="sbt-3col">
+      {%- for block in section.blocks -%}
+        <div class="sbt-honest__card" {{ block.shopify_attributes }}>
+          <div class="sbt-label">{{ block.settings.label }}</div>
+          <blockquote class="sbt-serif">“{{ block.settings.quote }}”</blockquote>
+          <div class="sbt-body" style="font-size:16px">{{ block.settings.text }}</div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "SBT: Honest warning",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "The honest warning" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Let's Be Honest Before You Buy" },
+    { "type": "richtext", "id": "text", "label": "Intro", "default": "<p>Nothing here is sweetened to hide what the berry is. That is the point, and it is also the bit that surprises people.</p>" }
+  ],
+  "blocks": [ { "type": "card", "name": "Card", "limit": 3, "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "The pulp" },
+    { "type": "text", "id": "quote", "label": "Quote", "default": "You might not love the drink right away." },
+    { "type": "richtext", "id": "text", "label": "Text" } ] } ],
+  "presets": [ { "name": "SBT: Honest warning" } ]
+}
+{% endschema %}

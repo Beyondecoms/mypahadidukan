@@ -1,0 +1,38 @@
+{{ 'sbt-landing.css' | asset_url | stylesheet_tag }}
+<section class="sbt sbt-faq" id="sbt-faq">
+  <div class="sbt-wrap">
+    <h2 class="sbt-h2" style="margin-bottom:20px">{{ section.settings.heading }}</h2>
+    {%- for block in section.blocks -%}
+      <details {{ block.shopify_attributes }}{% if forloop.first and section.settings.open_first %} open{% endif %}>
+        <summary>{{ block.settings.question }}</summary>
+        <div class="sbt-body">{{ block.settings.answer }}</div>
+      </details>
+    {%- endfor -%}
+  </div>
+</section>
+{%- if section.blocks.size > 0 -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {%- for block in section.blocks -%}
+    { "@type": "Question", "name": {{ block.settings.question | json }}, "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | strip_html | json }} } }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
+</script>
+{%- endif -%}
+{% schema %}
+{
+  "name": "SBT: FAQ",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Any Last Questions?" },
+    { "type": "checkbox", "id": "open_first", "label": "Open the first question", "default": true }
+  ],
+  "blocks": [ { "type": "question", "name": "Question", "settings": [
+    { "type": "text", "id": "question", "label": "Question", "default": "How do I use the Delhi Food Walks code?" },
+    { "type": "richtext", "id": "answer", "label": "Answer" } ] } ],
+  "presets": [ { "name": "SBT: FAQ" } ]
+}
+{% endschema %}

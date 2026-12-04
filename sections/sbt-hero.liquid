@@ -1,0 +1,169 @@
+{{ 'sbt-landing.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'sbt-landing.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign product = section.settings.product
+  assign rating = product.metafields.reviews.rating.value.rating | default: product.metafields.reviews.rating.value
+  assign rating_count = product.metafields.reviews.rating_count.value | default: 0
+  assign star_width = rating | times: 20
+-%}
+
+<section class="sbt sbt-hero" id="sbt-hero-{{ section.id }}">
+  <div class="sbt-wrap">
+    <div class="sbt-hero__grid">
+
+      <div>
+        {%- assign yt_id = '' -%}
+        {%- if section.settings.youtube_url.type == 'youtube' -%}{%- assign yt_id = section.settings.youtube_url.id -%}{%- endif -%}
+        <div class="sbt-video" data-sbt-video{% if yt_id != blank %} data-youtube="{{ yt_id }}"{% endif %} data-title="{{ section.settings.video_title | escape }}">
+          {%- if section.settings.poster != blank -%}
+            {{ section.settings.poster | image_url: width: 1400 | image_tag: loading: 'eager', sizes: '(min-width: 990px) 58vw, 100vw', widths: '600, 900, 1200, 1400', alt: section.settings.video_title }}
+          {%- elsif section.settings.video != blank -%}
+            {{ section.settings.video.preview_image | image_url: width: 1400 | image_tag: alt: section.settings.video_title }}
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+          {%- if section.settings.video_tag != blank -%}<span class="sbt-video__tag">{{ section.settings.video_tag }}</span>{%- endif -%}
+          {%- if yt_id != blank or section.settings.video != blank -%}
+            <button type="button" class="sbt-video__play" data-sbt-play aria-label="Play: {{ section.settings.video_title | escape }}">
+              <svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><path d="M13 7v26l22-13z" fill="#fff"/></svg>
+            </button>
+          {%- endif -%}
+          {%- if section.settings.video != blank and yt_id == blank -%}
+            <template>{{ section.settings.video | video_tag: controls: true, playsinline: true, image_size: '1400x' }}</template>
+          {%- endif -%}
+        </div>
+        <div class="sbt-video__meta">
+          <span>{{ section.settings.video_caption }}</span>
+          {%- if section.settings.story_link_label != blank -%}<a href="#sbt-story" class="sbt-link">{{ section.settings.story_link_label }}</a>{%- endif -%}
+        </div>
+      </div>
+
+      {%- if product != blank -%}
+      <div class="sbt-buy" data-sbt-card data-sbt-hero>
+        <div class="sbt-chips">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'chip' -%}<span class="sbt-chip" {{ block.shopify_attributes }}>{{ block.settings.text }}</span>{%- endif -%}
+          {%- endfor -%}
+        </div>
+
+        <h1 class="sbt-serif">{{ section.settings.heading }}</h1>
+
+        {%- if rating != blank -%}
+          <a href="#sbt-reviews" class="sbt-rating">
+            <span class="sbt-stars" aria-hidden="true">★★★★★<span style="width:{{ star_width }}%">★★★★★</span></span>
+            <span><b style="color:#231F20">{{ rating | round: 2 }}</b> from {{ rating_count }} reviews</span>
+          </a>
+        {%- endif -%}
+
+        <div style="font-family:Archivo,sans-serif;font-weight:600;font-size:15px">{{ section.settings.pack_label }}</div>
+
+        <label class="sbt-visually-hidden">
+          Choose pack for {{ product.title | escape }}
+          <select data-sbt-select>
+            {%- render 'sbt-variant-options', product: product, discount_pct: section.settings.discount_pct, excluded_ids: section.settings.excluded_variant_ids, units: section.settings.units_per_variant, code: section.settings.code, mode: 'pack' -%}
+          </select>
+        </label>
+
+        {%- assign notes = section.settings.pack_notes | split: ',' -%}
+        {%- assign ex = section.settings.excluded_variant_ids | remove: ' ' | split: ',' -%}
+        {%- assign units = section.settings.units_per_variant | remove: ' ' | split: ',' -%}
+        {%- assign keep = 100 | minus: section.settings.discount_pct -%}
+        <div class="sbt-packs" role="radiogroup" aria-label="{{ section.settings.pack_label | escape }}">
+          {%- for v in product.variants -%}
+            {%- assign vid = v.id | append: '' -%}
+            {%- assign eff = v.price | times: keep | divided_by: 100 -%}
+            {%- if ex contains vid -%}{%- assign eff = v.price -%}{%- endif -%}
+            {%- assign u = units[forloop.index0] | plus: 0 -%}
+            {%- assign cmp = v.compare_at_price | default: 0 -%}
+            <button type="button" class="sbt-pack" role="radio" data-sbt-pack data-value="{{ v.id }}"
+              aria-checked="{% if v.id == product.selected_or_first_available_variant.id %}true{% else %}false{% endif %}"
+              {% unless v.available %}disabled{% endunless %}>
+              {%- if cmp > v.price -%}<span class="sbt-pack__off">{{ cmp | minus: v.price | times: 100 | divided_by: cmp }}% off</span>{%- endif -%}
+              <span class="sbt-pack__label">{{ v.title | split: ' (' | first }}</span>
+              {%- if notes[forloop.index0] != blank -%}<span class="sbt-pack__note">{{ notes[forloop.index0] | strip }}</span>{%- endif -%}
+              {%- if u > 0 -%}<span class="sbt-pack__per">{{ eff | divided_by: u | money }}/bottle</span>{%- endif -%}
+            </button>
+          {%- endfor -%}
+        </div>
+
+        {%- assign v0 = product.selected_or_first_available_variant -%}
+        <div class="sbt-price-row" aria-live="polite">
+          <span class="sbt-price" data-sbt-price><span class="money">{{ v0.price | money }}</span></span>
+          <span class="sbt-compare" data-sbt-compare {% unless v0.compare_at_price > v0.price %}hidden{% endunless %}><span class="money">{{ v0.compare_at_price | money }}</span></span>
+          <span class="sbt-off" data-sbt-discount {% unless v0.compare_at_price > v0.price %}hidden{% endunless %}>{% if v0.compare_at_price > v0.price %}{{ v0.compare_at_price | minus: v0.price | times: 100 | divided_by: v0.compare_at_price }}%off{% endif %}</span>
+          <span style="font-family:Assistant,sans-serif;font-size:13px;color:#888">MRP incl. of all taxes</span>
+        </div>
+        <div class="sbt-after" data-sbt-field="after"></div>
+
+        {%- if section.settings.code != blank -%}
+          <div class="sbt-coupon">
+            <div><b>{{ section.settings.coupon_heading }}</b><br>Code <code>{{ section.settings.code }}</code> · {{ section.settings.coupon_note }}</div>
+            <button type="button" class="sbt-out" data-sbt-copy="{{ section.settings.code | escape }}">Copy</button>
+          </div>
+        {%- endif -%}
+
+        <button type="button" class="sbt-btn" data-sbt-add data-variant-id="{{ v0.id }}" data-sbt-product-title="{{ product.title | escape }}" {% unless v0.available %}disabled{% endunless %}>
+          <span data-sbt-add-label>{% if v0.available %}Add To Cart{% else %}Out of Stock{% endif %}</span>
+          <span aria-hidden="true">·</span>
+          <span data-sbt-field="price">{{ v0.price | money }}</span>
+        </button>
+
+        <div class="sbt-trust">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'trust' -%}<div {{ block.shopify_attributes }}>{{ block.settings.text }}</div>{%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{%- if section.settings.sticky_bar and product != blank -%}
+  <div class="sbt sbt-sticky" data-sbt-sticky>
+    <div class="sbt-sticky__info">
+      <div class="sbt-sticky__variant">{{ section.settings.sticky_label }} · <span data-sbt-field="title">{{ product.selected_or_first_available_variant.title }}</span></div>
+      <div class="sbt-sticky__price" data-sbt-field="price">{{ product.selected_or_first_available_variant.price | money }}</div>
+    </div>
+    <button type="button" class="sbt-out" data-sbt-open-cart {% if cart.item_count == 0 %}hidden{% endif %}>Cart (<span data-sbt-count>{{ cart.item_count }}</span>)</button>
+    <button type="button" class="sbt-btn" data-sbt-add-hero data-href="{{ product.url }}">Add To Cart</button>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "SBT: Hero + buy box",
+  "class": "sbt-section",
+  "settings": [
+    { "type": "header", "content": "Trailer" },
+    { "type": "video_url", "id": "youtube_url", "label": "YouTube URL", "accept": ["youtube"], "info": "Use this or a Shopify-hosted video below" },
+    { "type": "video", "id": "video", "label": "Shopify-hosted video" },
+    { "type": "image_picker", "id": "poster", "label": "Poster image", "info": "A frame from the trailer, 16:9" },
+    { "type": "text", "id": "video_title", "label": "Video title", "default": "[VIDEO TITLE]" },
+    { "type": "text", "id": "video_tag", "label": "Label on video", "default": "Watch: Delhi Food Walks × My Pahadi Dukan" },
+    { "type": "text", "id": "video_caption", "label": "Caption", "default": "[VIDEO TITLE] · Anubhav Sapra, Delhi Food Walks" },
+    { "type": "text", "id": "story_link_label", "label": "Story link label", "default": "Where it comes from ↓" },
+    { "type": "header", "content": "Buy box" },
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "A Different Kind of Gold, from Ladakh" },
+    { "type": "text", "id": "pack_label", "label": "Pack label", "default": "Sea Buckthorn Pulp (Juice) · Select pack" },
+    { "type": "text", "id": "pack_notes", "label": "Pack notes", "info": "Comma-separated, in variant order", "default": "30 Days Pack,2 Months Pack,4 Months Pack,6 Months Pack,12 Months Pack" },
+    { "type": "text", "id": "units_per_variant", "label": "Bottles per variant", "info": "Comma-separated, in variant order. Used for price per bottle.", "default": "1,2,4,6,12" },
+    { "type": "header", "content": "Discount" },
+    { "type": "text", "id": "code", "label": "Discount code", "default": "DFW10" },
+    { "type": "range", "id": "discount_pct", "label": "Discount %", "min": 0, "max": 50, "step": 1, "unit": "%", "default": 10 },
+    { "type": "text", "id": "excluded_variant_ids", "label": "Variant IDs the discount skips", "info": "Comma-separated variant IDs, if any pack should not get the discount. Leave empty to apply it to every pack." },
+    { "type": "text", "id": "coupon_heading", "label": "Coupon heading", "default": "Delhi Food Walks code: 10% off" },
+    { "type": "text", "id": "coupon_note", "label": "Coupon note", "default": "auto-applied from Anubhav's link · stacks with order-value offers" },
+    { "type": "header", "content": "Mobile sticky bar" },
+    { "type": "checkbox", "id": "sticky_bar", "label": "Show sticky Add to Cart bar on mobile", "default": true, "info": "Hides the theme's mobile bottom nav on this page" },
+    { "type": "text", "id": "sticky_label", "label": "Sticky bar label", "default": "Pulp" }
+  ],
+  "blocks": [
+    { "type": "chip", "name": "Chip", "limit": 4, "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "Rich in Vitamin C" } ] },
+    { "type": "trust", "name": "Trust point", "limit": 3, "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "NABL lab-tested" } ] }
+  ],
+  "presets": [ { "name": "SBT: Hero + buy box" } ]
+}
+{% endschema %}

@@ -1,0 +1,84 @@
+{%- comment -%}
+  Renders <option> tags for a product's variants with the data attributes that
+  assets/sbt-landing.js reads:
+  data-available, data-price, data-compare-price, data-discount.
+  Adds sbt-* attributes for the landing page's own fields.
+
+  Accepts:
+  - product: {Object}
+  - discount_pct: {Number} checkout discount in % (e.g. 10)
+  - excluded_ids: {String} comma-separated variant IDs the checkout discount skips
+  - servings: {String} comma-separated servings per variant, same order as variants (optional)
+  - units: {String} comma-separated bottles/units per variant, for "per bottle" (optional)
+  - unit: {String} singular serving word, e.g. glass
+  - units_word: {String} plural serving word, e.g. glasses
+  - code: {String} discount code shown in the "after" line
+  - mode: {String} 'pack' (title only) or 'use' (title · price · per serving · saving)
+{%- endcomment -%}
+{%- assign sbt_ex = excluded_ids | remove: ' ' | split: ',' -%}
+{%- assign sbt_sv = servings | remove: ' ' | split: ',' -%}
+{%- assign sbt_un = units | remove: ' ' | split: ',' -%}
+{%- assign sbt_keep = 100 | minus: discount_pct -%}
+{%- assign sbt_selected = product.selected_or_first_available_variant -%}
+{%- for v in product.variants -%}
+  {%- assign vid = v.id | append: '' -%}
+  {%- assign eligible = true -%}
+  {%- if sbt_ex contains vid -%}{%- assign eligible = false -%}{%- endif -%}
+  {%- if eligible -%}
+    {%- assign eff = v.price | times: sbt_keep | divided_by: 100 -%}
+  {%- else -%}
+    {%- assign eff = v.price -%}
+  {%- endif -%}
+  {%- assign cmp = v.compare_at_price | default: 0 -%}
+  {%- assign off_pct = '' -%}
+  {%- assign save = 0 -%}
+  {%- assign save_pct = 0 -%}
+  {%- if cmp > v.price -%}
+    {%- assign off_pct = cmp | minus: v.price | times: 100 | divided_by: cmp | append: '%off' -%}
+  {%- endif -%}
+  {%- if cmp > eff -%}
+    {%- assign save = cmp | minus: eff -%}
+    {%- assign save_pct = save | times: 100 | divided_by: cmp -%}
+  {%- endif -%}
+  {%- assign idx = forloop.index0 -%}
+  {%- assign n = sbt_sv[idx] | plus: 0 -%}
+  {%- assign u = sbt_un[idx] | plus: 0 -%}
+  {%- assign per_serving = '' -%}
+  {%- if n > 0 -%}
+    {%- assign per_serving_num = eff | times: 1.0 | divided_by: n | divided_by: 100.0 | round: 1 -%}
+    {%- assign per_serving_str = per_serving_num | append: '' | remove: '.0' -%}
+    {%- assign per_serving = '₹ ' | append: per_serving_str -%}
+  {%- endif -%}
+  {%- assign per_unit = '' -%}
+  {%- if u > 0 -%}{%- assign per_unit = eff | divided_by: u | money | strip_html | strip -%}{%- endif -%}
+  {%- assign price_txt = v.price | money | strip_html | strip -%}
+  {%- assign cmp_txt = cmp | money | strip_html | strip -%}
+  {%- assign eff_txt = eff | money | strip_html | strip -%}
+  {%- assign save_txt = save | money | strip_html | strip -%}
+  {%- capture after -%}
+    {%- if eligible -%}{{ eff_txt }} after {{ discount_pct }}% off with {{ code }}{%- else -%}{{ code }} takes {{ discount_pct }}% off the bigger packs{%- endif -%}
+  {%- endcapture -%}
+  {%- capture detail -%}
+    {%- if n > 0 -%}{{ n }} {{ units_word }} · {%- endif %} you save {{ save_txt }} ({{ save_pct }}%){% if eligible %} incl. {{ discount_pct }}% off with {{ code }}{% endif -%}
+  {%- endcapture -%}
+  <option
+    value="{{ v.id }}"
+    data-available="{{ v.available }}"
+    data-price="{{ price_txt }}"
+    data-compare-price="{% if cmp > v.price %}{{ cmp_txt }}{% endif %}"
+    data-discount="{{ off_pct }}"
+    data-sbt-after="{{ after | strip | escape }}"
+    data-sbt-per-unit="{{ per_unit }}"
+    data-sbt-cost="{% if per_serving != '' %}{{ per_serving }} a {{ unit }}{% endif %}"
+    data-sbt-detail="{{ detail | strip | escape }}"
+    data-sbt-title="{{ v.title | escape }}"
+    {% if v.id == sbt_selected.id %}selected{% endif %}
+    {% unless v.available %}disabled{% endunless %}
+  >
+    {%- if mode == 'use' -%}
+      {{ v.title }} · {{ price_txt }}{% if per_serving != '' %} · {{ per_serving }}/{{ unit }}{% endif %}{% if save > 0 %} · save {{ save_txt }}{% endif %}
+    {%- else -%}
+      {{ v.title }}
+    {%- endif -%}
+  </option>
+{%- endfor -%}

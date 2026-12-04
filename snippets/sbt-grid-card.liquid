@@ -1,0 +1,81 @@
+{%- comment -%}
+  Landing-page product card. Same markup and classes as the theme's
+  product-slider-card (.ps-card, styled by section-product-slider.css), plus a
+  variant dropdown and add to cart handled by assets/sbt-landing.js.
+
+  Accepts:
+  - product: {Object}
+  - position: {Number} 1 shows "Recommended", 3 "Trending" when the product has no custom.badge
+  - show_secondary_image: {Boolean}
+  - discount_text: {String}
+{%- endcomment -%}
+{%- assign v0 = product.selected_or_first_available_variant | default: product.variants.first -%}
+<div class="ps-card sbt-card" data-sbt-card>
+  <button type="button" aria-label="Add to Wishlist"
+    class="swym-button swym-add-to-wishlist-view-product product_{{ product.id }}"
+    data-with-epi="true" data-swaction="addToWishlist" data-product-id="{{ product.id }}"
+    data-variant-id="{{ v0.id }}" data-product-url="{{ shop.url | append: product.url }}"></button>
+  {%- if product.metafields.custom.badge != blank -%}
+    <span class="ps-badge">{{ product.metafields.custom.badge }}</span>
+  {%- elsif position == 1 -%}
+    <span class="ps-badge ps-badge--recommended">Recommended</span>
+  {%- elsif position == 3 -%}
+    <span class="ps-badge ps-badge--trending">Trending</span>
+  {%- endif -%}
+
+  {%- assign img2 = product.images[1] -%}
+  <a href="{{ product.url }}" class="ps-img-wrap{% if show_secondary_image and img2 %} ps-img-wrap--has-secondary{% endif %}">
+    {%- if product.featured_image -%}
+      <img src="{{ product.featured_image | image_url: width: 400 }}" alt="{{ product.title | escape }}" class="ps-img ps-img--primary" loading="lazy" width="400" height="400">
+    {%- endif -%}
+    {%- if show_secondary_image and img2 -%}
+      <img src="{{ img2 | image_url: width: 400 }}" alt="" class="ps-img ps-img--secondary" loading="lazy" width="400" height="400">
+    {%- endif -%}
+  </a>
+
+  {%- if product.compare_at_price > product.price and discount_text != blank -%}
+    <div class="ps-discount-bar">{{ discount_text }}</div>
+  {%- endif -%}
+
+  <div class="ps-info">
+    <a href="{{ product.url }}" class="ps-product-title">{{ product.title }}</a>
+
+    {%- assign r = product.metafields.reviews.rating.value.rating | default: product.metafields.reviews.rating.value | default: 4.8 -%}
+    {%- assign r = r | append: '' | plus: 0.0 -%}
+    {%- assign r_int = r | floor -%}
+    {%- assign r_part = r | minus: r_int | times: 100 | round -%}
+    {%- assign r_next = r_int | plus: 1 -%}
+    <div class="ps-stars" role="img" aria-label="Rated {{ r | round: 1 }} out of 5">
+      {%- for i in (1..5) -%}
+        {%- if i <= r_int -%}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        {%- elsif i == r_next and r_part > 0 -%}
+          <span style="position:relative;display:inline-block;width:16px;height:16px;vertical-align:middle" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#d1d5db" style="position:absolute;left:0;top:0;display:block"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span style="position:absolute;left:0;top:0;overflow:hidden;width:{{ r_part }}%;height:100%;display:block"><svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b" style="display:block"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+          </span>
+        {%- else -%}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#d1d5db" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        {%- endif -%}
+      {%- endfor -%}
+      <span class="ps-rating-score">{{ r | round: 1 }}</span>
+    </div>
+
+    <label class="sbt-select sbt-card-select{% if product.has_only_default_variant or product.variants.size == 1 %} sbt-visually-hidden{% endif %}">
+      <span class="sbt-visually-hidden">Choose pack for {{ product.title | escape }}</span>
+      <select data-sbt-select>
+        {%- render 'sbt-variant-options', product: product, discount_pct: 0, excluded_ids: '', code: '', mode: 'pack' -%}
+      </select>
+      <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#048E79" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+    </label>
+
+    <div class="ps-price-row" aria-live="polite">
+      <span class="ps-compare" data-sbt-compare {% unless v0.compare_at_price > v0.price %}hidden{% endunless %}>{{ v0.compare_at_price | money | strip_html }}</span>
+      <span class="ps-price" data-sbt-price>{{ v0.price | money | strip_html }}</span>
+      <span class="ps-off" data-sbt-discount {% unless v0.compare_at_price > v0.price %}hidden{% endunless %}>{% if v0.compare_at_price > v0.price %}{{ v0.compare_at_price | minus: v0.price | times: 100 | divided_by: v0.compare_at_price }}%off{% endif %}</span>
+    </div>
+    <button type="button" class="ps-atc" data-sbt-add data-variant-id="{{ v0.id }}" {% unless v0.available %}disabled{% endunless %}>
+      <span data-sbt-add-label>{% if v0.available %}Add To Cart{% else %}Out of Stock{% endif %}</span>
+    </button>
+  </div>
+</div>

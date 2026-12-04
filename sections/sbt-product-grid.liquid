@@ -1,0 +1,39 @@
+{{ 'sbt-landing.css' | asset_url | stylesheet_tag }}
+{{ 'section-product-slider.css' | asset_url | stylesheet_tag }}
+{{ 'card-product.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'sbt-landing.js' | asset_url }}" defer="defer"></script>
+<section class="sbt sbt-grid-section" id="sbt-shop">
+  <div class="sbt-wrap">
+    <div class="sbt-grid-head">
+      <h2 class="sbt-h2">{{ section.settings.heading }}</h2>
+      <div class="sbt-offers">
+        {%- for block in section.blocks -%}
+          <span {{ block.shopify_attributes }}><b>{{ block.settings.highlight }}</b> {{ block.settings.text }}</span>
+        {%- endfor -%}
+      </div>
+    </div>
+    <div class="sbt-grid">
+      {%- for product in section.settings.collection.products limit: section.settings.limit -%}
+        {%- render 'sbt-grid-card', product: product, position: forloop.index, show_secondary_image: section.settings.show_secondary_image, discount_text: section.settings.discount_text -%}
+      {%- else -%}
+        <p class="sbt-body">Pick the Seabuckthorn collection in the section settings.</p>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "SBT: Product grid",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop the Seabuckthorn Range" },
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Products show in the collection's sort order. Set it to Manual and order: Pulp, Oil, Berries, Bundle…" },
+    { "type": "range", "id": "limit", "label": "Products to show", "min": 2, "max": 16, "step": 1, "default": 8 },
+    { "type": "text", "id": "discount_text", "label": "Card discount bar", "default": "Extra 10% Discount at Checkout" },
+    { "type": "checkbox", "id": "show_secondary_image", "label": "Show second image on hover", "default": true }
+  ],
+  "blocks": [ { "type": "offer", "name": "Offer chip", "limit": 6, "settings": [
+    { "type": "text", "id": "highlight", "label": "Highlight", "default": "DFW10" },
+    { "type": "text", "id": "text", "label": "Text", "default": "10% off on every pack" } ] } ],
+  "presets": [ { "name": "SBT: Product grid" } ]
+}
+{% endschema %}

@@ -1,0 +1,232 @@
+{%- comment -%}
+  Lab reports list: products from the chosen collection that have custom.lab_report_link set.
+  Search filters the list in the browser.
+{%- endcomment -%}
+{%- liquid
+  assign source = section.settings.collection
+  if source == blank
+    assign source = collections['by-my-pahadi-dukan']
+  endif
+  assign vendor = section.settings.vendor | strip
+  assign exclude = section.settings.exclude_keyword | strip | downcase
+  assign suffix = section.settings.title_suffix
+  assign total = 0
+  assign report_total = 0
+-%}
+
+<style>
+  .lab-reports { background: #fffbef; color: #121212; font-family: var(--font-body-family); }
+  .lab-reports__hero { background: #ffeeb7; padding: 64px 20px 80px; position: relative; }
+  .lab-reports__hero-inner { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; }
+  .lab-reports__eyebrow { margin: 0; font-family: var(--font-heading-family), serif; font-size: 1.4rem; letter-spacing: .14em; text-transform: uppercase; color: #b4441b; font-weight: 700; }
+  .lab-reports__heading { margin: 0; font-family: var(--font-heading-family), serif; font-weight: 700; font-size: clamp(3.4rem, 5vw, 5.6rem); line-height: 1.08; text-transform: uppercase; text-wrap: balance; color: #121212; }
+  .lab-reports__sub { margin: 0; font-family: var(--font-heading-family), serif; font-style: italic; font-size: 2rem; color: #b4441b; }
+  .lab-reports__intro { margin: 0; font-size: 1.6rem; line-height: 1.6; max-width: 580px; color: #3a3a3a; }
+  .lab-reports__wave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 24px; display: block; }
+  .lab-reports__body { max-width: 960px; margin: 0 auto; padding: 40px 20px 88px; display: flex; flex-direction: column; gap: 20px; }
+  .lab-reports__toolbar { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+  .lab-reports__search { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #d0d0d0; border-radius: 8px; padding: 0 6px 0 16px; height: 52px; flex: 1 1 420px; box-sizing: border-box; }
+  .lab-reports__search:focus-within { border-color: #048e79; box-shadow: 0 0 0 2px rgba(4,142,121,.2); }
+  .lab-reports__search input { border: 0; outline: 0; background: transparent; font: inherit; font-size: 1.6rem; flex: 1; min-width: 0; color: #121212; box-shadow: none; padding: 0; height: 100%; }
+  .lab-reports__search input::placeholder { color: #6b6b6b; }
+  .lab-reports__search input::-webkit-search-cancel-button { display: none; }
+  .lab-reports__clear { border: 0; background: transparent; cursor: pointer; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #121212; }
+  .lab-reports__clear[hidden] { display: none; }
+  .lab-reports__count { margin: 0; font-size: 1.4rem; color: #3a3a3a; }
+  .lab-reports__table { background: #fff; border: 1px solid #efe4cc; border-radius: 16px; overflow: hidden; }
+  .lab-reports__head { display: flex; gap: 24px; padding: 14px 24px; background: #fff6dc; border-bottom: 1px solid #efe4cc; font-size: 1.2rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: #6d4a2e; }
+  .lab-reports__head span:first-child, .lab-reports__product { flex: 1 1 320px; min-width: 0; }
+  .lab-reports__head span:last-child, .lab-reports__links { flex: 1 1 380px; }
+  .lab-reports__list { list-style: none; margin: 0; padding: 0; }
+  .lab-reports__row { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; padding: 18px 24px; border-bottom: 1px solid #f3eadb; }
+  .lab-reports__row:last-child { border-bottom: 0; }
+  .lab-reports__row:hover { background: #fffbef; }
+  .lab-reports__row[hidden] { display: none; }
+  .lab-reports__product { display: flex; flex-direction: column; gap: 4px; }
+  .lab-reports__name { font-family: var(--font-heading-family), serif; font-variant: small-caps; font-size: 2rem; line-height: 1.3; color: #121212; text-decoration: none; }
+  .lab-reports__name:hover { color: #07584f; text-decoration: underline; text-underline-offset: 3px; }
+  .lab-reports__meta { font-size: 1.3rem; color: #6b6b6b; }
+  .lab-reports__links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .lab-reports__btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid #9fd2c6; border-radius: 6px; background: #f1faf7; color: #07584f; text-decoration: none; font-size: 1.4rem; font-weight: 600; transition: background .15s, color .15s, border-color .15s; }
+  .lab-reports__btn:hover, .lab-reports__btn:focus-visible { background: #048e79; border-color: #048e79; color: #fff; }
+  .lab-reports__btn svg { flex: 0 0 auto; }
+  .lab-reports__empty { padding: 48px 24px; text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+  .lab-reports__empty[hidden] { display: none; }
+  .lab-reports__empty-title { margin: 0; font-family: var(--font-heading-family), serif; font-size: 2rem; }
+  .lab-reports__empty p { margin: 0; font-size: 1.5rem; color: #3a3a3a; }
+  .lab-reports__note { margin: 8px 0 0; font-size: 1.4rem; line-height: 1.6; color: #3a3a3a; text-align: center; }
+  .lab-reports__note a, .lab-reports__empty a { color: #048e79; font-weight: 600; }
+  .lab-reports__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 749px) {
+    .lab-reports__hero { padding: 48px 16px 64px; }
+    .lab-reports__head { display: none; }
+    .lab-reports__row { padding: 16px; }
+  }
+</style>
+
+<div class="lab-reports" id="LabReports-{{ section.id }}">
+  <div class="lab-reports__hero">
+    <div class="lab-reports__hero-inner">
+      {%- if section.settings.eyebrow != blank -%}<p class="lab-reports__eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      {%- if section.settings.heading != blank -%}<h1 class="lab-reports__heading">{{ section.settings.heading }}</h1>{%- endif -%}
+      {%- if section.settings.subheading != blank -%}<p class="lab-reports__sub">{{ section.settings.subheading }}</p>{%- endif -%}
+      {%- if section.settings.intro != blank -%}<p class="lab-reports__intro">{{ section.settings.intro }}</p>{%- endif -%}
+    </div>
+    <svg class="lab-reports__wave" aria-hidden="true" viewBox="0 0 1440 24" preserveAspectRatio="none"><path d="M0 24 Q30 0 60 24 T120 24 T180 24 T240 24 T300 24 T360 24 T420 24 T480 24 T540 24 T600 24 T660 24 T720 24 T780 24 T840 24 T900 24 T960 24 T1020 24 T1080 24 T1140 24 T1200 24 T1260 24 T1320 24 T1380 24 T1440 24 Z" fill="#fffbef"/></svg>
+  </div>
+
+  <div class="lab-reports__body">
+    <div class="lab-reports__toolbar">
+      <label class="lab-reports__search">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="lab-reports__sr">{{ section.settings.search_label }}</span>
+        <input type="search" data-lab-search placeholder="{{ section.settings.search_placeholder | escape }}" autocomplete="off">
+        <button type="button" class="lab-reports__clear" data-lab-clear aria-label="{{ section.settings.clear_label | escape }}" hidden>
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </label>
+      <p class="lab-reports__count" aria-live="polite" data-lab-count></p>
+    </div>
+
+    <div class="lab-reports__table">
+      <div class="lab-reports__head" aria-hidden="true">
+        <span>{{ section.settings.column_product }}</span>
+        <span>{{ section.settings.column_reports }}</span>
+      </div>
+      <ul class="lab-reports__list" role="list">
+        {%- if source != blank -%}
+          {%- paginate source.products by 250 -%}
+            {%- assign sorted = source.products | sort_natural: 'title' -%}
+            {%- for product in sorted -%}
+              {%- liquid
+                assign links = product.metafields.custom.lab_report_link.value
+                if links == blank
+                  continue
+                endif
+                if vendor != blank and product.vendor != vendor
+                  continue
+                endif
+                if exclude != blank and product.handle contains exclude
+                  continue
+                endif
+                assign name = product.title
+                if suffix != blank
+                  assign name = product.title | remove: suffix | strip
+                endif
+                assign count = links.size
+                assign total = total | plus: 1
+                assign report_total = report_total | plus: count
+                capture labels
+                  for link in links
+                    echo link.text
+                    echo ' '
+                  endfor
+                endcapture
+                assign tag_text = product.tags | join: ' '
+                assign hay = name | append: ' ' | append: labels | append: ' ' | append: tag_text | downcase | strip_newlines | escape
+              -%}
+              <li class="lab-reports__row" data-lab-row data-search="{{ hay }}">
+                <div class="lab-reports__product">
+                  <a class="lab-reports__name" href="{{ product.url }}">{{ name }}</a>
+                  <span class="lab-reports__meta">{{ count }} {% if count == 1 %}{{ section.settings.report_singular }}{% else %}{{ section.settings.report_plural }}{% endif %}</span>
+                </div>
+                <div class="lab-reports__links">
+                  {%- for link in links -%}
+                    <a class="lab-reports__btn" href="{{ link.url }}" target="_blank" rel="noopener">
+                      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg>
+                      <span>{{ link.text | default: section.settings.fallback_label }}</span>
+                      <span class="lab-reports__sr">({{ name }}, PDF, {{ section.settings.new_tab_label }})</span>
+                      <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#c4553c" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                    </a>
+                  {%- endfor -%}
+                </div>
+              </li>
+            {%- endfor -%}
+          {%- endpaginate -%}
+        {%- endif -%}
+      </ul>
+      <div class="lab-reports__empty" data-lab-empty {% if total > 0 %}hidden{% endif %}>
+        <p class="lab-reports__empty-title" data-lab-empty-title>{{ section.settings.empty_title }}</p>
+        <p>{{ section.settings.empty_text }} {% if section.settings.contact_email != blank %}<a href="mailto:{{ section.settings.contact_email }}">{{ section.settings.contact_email }}</a>{% endif %}</p>
+      </div>
+    </div>
+
+    {%- if section.settings.note != blank or section.settings.contact_email != blank -%}
+      <p class="lab-reports__note">
+        {{ section.settings.note }}
+        {% if section.settings.contact_email != blank %}<a href="mailto:{{ section.settings.contact_email }}">{{ section.settings.contact_label }}</a>{% endif %}
+      </p>
+    {%- endif -%}
+  </div>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById('LabReports-{{ section.id }}');
+    if (!root) return;
+    var input = root.querySelector('[data-lab-search]');
+    var clear = root.querySelector('[data-lab-clear]');
+    var countEl = root.querySelector('[data-lab-count]');
+    var empty = root.querySelector('[data-lab-empty]');
+    var rows = Array.prototype.slice.call(root.querySelectorAll('[data-lab-row]'));
+    var total = rows.length;
+    var reports = {{ report_total }};
+    var countTpl = {{ section.settings.count_text | json }};
+    var allTpl = {{ section.settings.count_all_text | json }};
+    function update() {
+      var q = input.value.trim().toLowerCase();
+      var shown = 0;
+      rows.forEach(function (row) {
+        var match = !q || row.getAttribute('data-search').indexOf(q) !== -1;
+        row.hidden = !match;
+        if (match) shown++;
+      });
+      clear.hidden = !input.value;
+      empty.hidden = shown !== 0;
+      var tpl = q ? countTpl : allTpl;
+      countEl.textContent = tpl.replace('[shown]', shown).replace('[total]', total).replace('[reports]', reports);
+    }
+    input.addEventListener('input', update);
+    clear.addEventListener('click', function () { input.value = ''; update(); input.focus(); });
+    update();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Lab reports list",
+  "tag": "section",
+  "class": "section-lab-reports",
+  "settings": [
+    { "type": "header", "content": "Hero" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Lab reports" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Lab tested. Report published." },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Don't take our word for it. Read the lab's." },
+    { "type": "textarea", "id": "intro", "label": "Intro", "default": "Every lab report for our own products, in one place. Find your product and open the PDF." },
+    { "type": "header", "content": "Products" },
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Products in this collection with a Lab report link metafield are listed. Defaults to By My Pahadi Dukan." },
+    { "type": "text", "id": "vendor", "label": "Only show this vendor", "default": "My Pahadi Dukan" },
+    { "type": "text", "id": "exclude_keyword", "label": "Hide products whose handle contains", "default": "combo", "info": "Used to leave combo packs off the list. Leave empty to show everything." },
+    { "type": "text", "id": "title_suffix", "label": "Remove from product titles", "default": " | My Pahadi Dukan" },
+    { "type": "header", "content": "List text" },
+    { "type": "text", "id": "search_label", "label": "Search label (screen readers)", "default": "Search lab reports" },
+    { "type": "text", "id": "search_placeholder", "label": "Search placeholder", "default": "Search by product, e.g. Shilajit, Ghee, Saffron" },
+    { "type": "text", "id": "clear_label", "label": "Clear button label (screen readers)", "default": "Clear search" },
+    { "type": "text", "id": "count_all_text", "label": "Count text", "default": "[total] products · [reports] reports", "info": "Use [total] and [reports]." },
+    { "type": "text", "id": "count_text", "label": "Count text while searching", "default": "Showing [shown] of [total] products", "info": "Use [shown] and [total]." },
+    { "type": "text", "id": "column_product", "label": "Product column heading", "default": "Product" },
+    { "type": "text", "id": "column_reports", "label": "Reports column heading", "default": "Lab reports" },
+    { "type": "text", "id": "report_singular", "label": "Report (singular)", "default": "report" },
+    { "type": "text", "id": "report_plural", "label": "Reports (plural)", "default": "reports" },
+    { "type": "text", "id": "fallback_label", "label": "Button text when a link has no title", "default": "Lab report" },
+    { "type": "text", "id": "new_tab_label", "label": "Opens in new tab (screen readers)", "default": "opens in a new tab" },
+    { "type": "text", "id": "empty_title", "label": "No results heading", "default": "No report found" },
+    { "type": "text", "id": "empty_text", "label": "No results text", "default": "Check the spelling, or write to us and we'll send you what we have:" },
+    { "type": "header", "content": "Contact" },
+    { "type": "text", "id": "note", "label": "Note", "default": "Reports are issued by independent labs. Questions about a report?" },
+    { "type": "text", "id": "contact_label", "label": "Link text", "default": "Write to us" },
+    { "type": "text", "id": "contact_email", "label": "Email", "default": "support@mypahadidukan.com" }
+  ],
+  "presets": [{ "name": "Lab reports list" }]
+}
+{% endschema %}

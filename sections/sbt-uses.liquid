@@ -1,0 +1,58 @@
+{{ 'sbt-landing.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'sbt-landing.js' | asset_url }}" defer="defer"></script>
+<section class="sbt sbt-uses">
+  <div class="sbt-wrap">
+    <div class="sbt-head">
+      {%- if section.settings.kicker != blank -%}<p class="sbt-kicker">{{ section.settings.kicker }}</p>{%- endif -%}
+      <h2 class="sbt-h2">{{ section.settings.heading }}</h2>
+    </div>
+    <div class="sbt-3col">
+      {%- for block in section.blocks -%}
+        {%- assign product = block.settings.product -%}
+        {%- if product == blank -%}{%- continue -%}{%- endif -%}
+        {%- assign v0 = product.selected_or_first_available_variant -%}
+        <div class="sbt-card-soft sbt-use" data-sbt-card {{ block.shopify_attributes }}>
+          <div class="sbt-use__top">
+            <div class="sbt-use__title sbt-serif">{{ block.settings.title }}</div>
+            <div class="sbt-use__cost" data-sbt-field="cost"></div>
+          </div>
+          <div class="sbt-body" style="font-size:16px;flex:1">{{ block.settings.text }}</div>
+          <div>
+            <label class="sbt-select">
+              <span class="sbt-visually-hidden">Choose size for {{ product.title | escape }}</span>
+              <select data-sbt-select>
+                {%- render 'sbt-variant-options', product: product, discount_pct: section.settings.discount_pct, excluded_ids: section.settings.excluded_variant_ids, servings: block.settings.servings, unit: block.settings.unit, units_word: block.settings.units_word, code: section.settings.code, mode: 'use' -%}
+              </select>
+              <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#048E79" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+            </label>
+            <div class="sbt-use__detail" data-sbt-field="detail" style="margin-top:4px"></div>
+          </div>
+          <button type="button" class="sbt-out" data-sbt-add data-variant-id="{{ v0.id }}" data-sbt-product-title="{{ product.title | escape }}" {% unless v0.available %}disabled{% endunless %}>
+            <span data-sbt-add-label>{% if v0.available %}Add To Cart{% else %}Out of Stock{% endif %}</span>
+            <span aria-hidden="true">&nbsp;·&nbsp;</span><span data-sbt-field="price">{{ v0.price | money }}</span>
+          </button>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "SBT: How to use + cost",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "How to use it, and what it costs" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "A Spoon, a Drop or a Handful" },
+    { "type": "text", "id": "code", "label": "Discount code", "default": "DFW10" },
+    { "type": "range", "id": "discount_pct", "label": "Discount %", "min": 0, "max": 50, "step": 1, "unit": "%", "default": 10 },
+    { "type": "text", "id": "excluded_variant_ids", "label": "Variant IDs the discount skips", "info": "Comma-separated variant IDs, if any pack should not get the discount. Leave empty to apply it to every pack." }
+  ],
+  "blocks": [ { "type": "use", "name": "Product", "limit": 3, "settings": [
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "text", "id": "title", "label": "Title", "default": "The pulp" },
+    { "type": "richtext", "id": "text", "label": "How to use" },
+    { "type": "text", "id": "servings", "label": "Servings per variant", "info": "Comma-separated, in variant order", "default": "30,60,120,180,360" },
+    { "type": "text", "id": "unit", "label": "Serving word", "default": "glass" },
+    { "type": "text", "id": "units_word", "label": "Serving word (plural)", "default": "glasses" } ] } ],
+  "presets": [ { "name": "SBT: How to use + cost" } ]
+}
+{% endschema %}

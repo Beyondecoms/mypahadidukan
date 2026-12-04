@@ -1,0 +1,537 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "sbt-hero",
+      "blocks": {
+        "chip_1": {
+          "type": "chip",
+          "settings": {
+            "text": "Rich in Vitamin C"
+          }
+        },
+        "chip_2": {
+          "type": "chip",
+          "settings": {
+            "text": "Rare Omega-7"
+          }
+        },
+        "chip_3": {
+          "type": "chip",
+          "settings": {
+            "text": "No added sugar"
+          }
+        },
+        "trust_1": {
+          "type": "trust",
+          "settings": {
+            "text": "No added sugar"
+          }
+        },
+        "trust_2": {
+          "type": "trust",
+          "settings": {
+            "text": "NABL lab-tested"
+          }
+        },
+        "trust_3": {
+          "type": "trust",
+          "settings": {
+            "text": "GI-tagged origin"
+          }
+        }
+      },
+      "block_order": [
+        "chip_1",
+        "chip_2",
+        "chip_3",
+        "trust_1",
+        "trust_2",
+        "trust_3"
+      ],
+      "settings": {
+        "youtube_url": "",
+        "video": "shopify://files/videos/MPD X DFW Teaser.mp4",
+        "poster": "shopify://shop_images/Screenshot_2026-12-03_142517.png",
+        "video_title": "[VIDEO TITLE]",
+        "video_tag": "Watch: Delhi Food Walks × My Pahadi Dukan",
+        "video_caption": "[VIDEO TITLE] · Anubhav Sapra, Delhi Food Walks",
+        "story_link_label": "Where it comes from ↓",
+        "product": "sea-buckthorn-juice",
+        "heading": "A Different Kind of Gold, from Ladakh",
+        "pack_label": "Sea Buckthorn Pulp (Juice) · Select pack",
+        "pack_notes": "30 Days Pack,2 Months Pack,4 Months Pack,6 Months Pack,12 Months Pack",
+        "units_per_variant": "1,2,4,6,12",
+        "code": "DFW10",
+        "discount_pct": 10,
+        "excluded_variant_ids": "",
+        "coupon_heading": "Delhi Food Walks code: 10% off",
+        "coupon_note": "auto-applied from Anubhav's link · stacks with order-value offers",
+        "sticky_bar": true,
+        "sticky_label": "Pulp"
+      }
+    },
+    "marquee": {
+      "type": "sbt-marquee",
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "text": "No sugar"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "text": "No water"
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "text": "No colour"
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "text": "No added flavour"
+          }
+        },
+        "item_5": {
+          "type": "item",
+          "settings": {
+            "text": "No “Himalayan” that isn't"
+          }
+        },
+        "item_6": {
+          "type": "item",
+          "settings": {
+            "text": "Wild-picked in Ladakh"
+          }
+        },
+        "item_7": {
+          "type": "item",
+          "settings": {
+            "text": "Every batch lab-tested"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4",
+        "item_5",
+        "item_6",
+        "item_7"
+      ],
+      "settings": {
+        "label": "What's not in the bottle"
+      }
+    },
+    "grid": {
+      "type": "sbt-product-grid",
+      "blocks": {
+        "offer_1": {
+          "type": "offer",
+          "settings": {
+            "highlight": "DFW10",
+            "text": "10% off on every pack"
+          }
+        },
+        "offer_2": {
+          "type": "offer",
+          "settings": {
+            "highlight": "+ 2.5%",
+            "text": "above ₹1,999"
+          }
+        },
+        "offer_3": {
+          "type": "offer",
+          "settings": {
+            "highlight": "+ 5%",
+            "text": "above ₹4,999"
+          }
+        },
+        "offer_4": {
+          "type": "offer",
+          "settings": {
+            "highlight": "+ 8%",
+            "text": "above ₹11,999"
+          }
+        }
+      },
+      "block_order": [
+        "offer_1",
+        "offer_2",
+        "offer_3",
+        "offer_4"
+      ],
+      "settings": {
+        "heading": "Shop the Seabuckthorn Range",
+        "collection": "seabuckthorn-by-mpd",
+        "limit": 8,
+        "discount_text": "Extra 10% Discount at Checkout",
+        "show_secondary_image": true
+      }
+    },
+    "honest": {
+      "type": "sbt-honest",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "label": "The pulp",
+            "quote": "You might not love the drink right away.",
+            "text": "<p>It is properly sour, nearer to unripe citrus than to juice. One tablespoon in warm water is how most people take it. Add honey if you like. We won't be offended.</p>"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "label": "The oil",
+            "quote": "This one can go wrong in the sun.",
+            "text": "<p>Vitamin C and daylight don't mix, so it is a night oil. If you wear it by day, sunscreen goes over it. And it is orange, from carotenoids: use an old pillowcase.</p>"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "label": "The berries",
+            "quote": "Tart, and not tangy-but-sweet tart.",
+            "text": "<p>Closer to a sour candy without the sugar. Start with a small handful, or soak a few in warm water. The tiny seeds stay in, and they are soft enough to eat.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3"
+      ],
+      "settings": {
+        "kicker": "The honest warning",
+        "heading": "Let's Be Honest Before You Buy",
+        "text": "<p>Nothing here is sweetened to hide what the berry is. That is the point, and it is also the bit that surprises people.</p>"
+      }
+    },
+    "story": {
+      "type": "sbt-story",
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "value": "3 weeks",
+            "text": "The whole harvest, every September"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "value": "322 mg",
+            "text": "Vitamin C per 100 ml of pulp, tested"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "value": "GI tag",
+            "text": "Ladakh sea buckthorn's origin, confirmed by the government in 2023"
+          }
+        },
+        "fact_4": {
+          "type": "fact",
+          "settings": {
+            "value": "99.9%",
+            "text": "Pulp in the bottle. The rest is 0.01% permitted preservative"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3",
+        "fact_4"
+      ],
+      "settings": {
+        "kicker": "Where it comes from",
+        "heading": "Picked with a Stick, off a Thorn Bush",
+        "text": "<p>Nobody planted sea buckthorn in Ladakh. It came up on its own along the riverbeds, and Ladakh now has about 9 of every 10 sea buckthorn berries in India.</p><p>The bush is armed with long, close-set thorns, so nobody reaches in. A cloth goes on the ground, a stick goes to the branches, and the berries come down. They bruise within hours, so the morning's harvest is pressed by evening. September is the whole season.</p><p>Our dried berries come from wild shrubs near 12,000 ft in Spiti. We buy directly from the communities who pick them.</p>"
+      }
+    },
+    "uses": {
+      "type": "sbt-uses",
+      "blocks": {
+        "use_1": {
+          "type": "use",
+          "settings": {
+            "product": "sea-buckthorn-juice",
+            "title": "The pulp",
+            "text": "<p>1 tablespoon (10 ml) in a glass of warm water. Add honey the first few times.</p>",
+            "servings": "30,60,120,180,360",
+            "unit": "glass",
+            "units_word": "glasses"
+          }
+        },
+        "use_2": {
+          "type": "use",
+          "settings": {
+            "product": "seabuckthorn-oil-vitamin-c-serum",
+            "title": "The oil",
+            "text": "<p>1–2 drops on clean skin at night. It is orange, so use an old pillowcase. By day, sunscreen goes on top.</p>",
+            "servings": "60,180",
+            "unit": "night",
+            "units_word": "nights"
+          }
+        },
+        "use_3": {
+          "type": "use",
+          "settings": {
+            "product": "sea-buckthorn-berries",
+            "title": "The berries",
+            "text": "<p>A small handful as a snack, soaked in warm water first if you like, or tossed into chutneys.</p>",
+            "servings": "16,32,50",
+            "unit": "serving",
+            "units_word": "servings"
+          }
+        }
+      },
+      "block_order": [
+        "use_1",
+        "use_2",
+        "use_3"
+      ],
+      "settings": {
+        "kicker": "How to use it, and what it costs",
+        "heading": "A Spoon, a Drop or a Handful",
+        "code": "DFW10",
+        "discount_pct": 10,
+        "excluded_variant_ids": ""
+      }
+    },
+    "lab": {
+      "type": "sbt-lab",
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "icon": "flask",
+            "title": "NABL lab",
+            "text": "Tested before it is listed, not after complaints"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "icon": "drop",
+            "title": "No dilution",
+            "text": "No water in the pulp, no carrier oil in the oil"
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "icon": "berries",
+            "title": "No added sugar",
+            "text": "No syrup or sulphur on the berries either"
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "icon": "shield",
+            "title": "No contamination",
+            "text": "Checked batch by batch, report on each product"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4"
+      ],
+      "settings": {
+        "kicker": "Every batch tested. Report published.",
+        "heading": "Purity You Can Check",
+        "link": "",
+        "link_label": "Read the latest batch reports →"
+      }
+    },
+    "reviews": {
+      "type": "sbt-reviews",
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "A Little Bottle of Sunshine",
+            "quote": "I’ve been loving this little daily ritual lately. The Pahadi Dukan seabuckthorn juice feels fresh, refreshing and just so good to have as part of my day.",
+            "name": "Sayzal Sood",
+            "verified": true,
+            "product_label": "Sea Buckthorn Pulp"
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Excellent Quality – Highly Recommended!",
+            "quote": "The dried Sea Buckthorn berries are of excellent quality, with a natural tangy taste and good freshness. … Perfect for adding to herbal tea and smoothies.",
+            "name": "Dipak Lakhamsi Patel",
+            "verified": true,
+            "product_label": "Sea Buckthorn Berries"
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "It's light weight and non greasy",
+            "quote": "It's light weight and non greasy. Easily absorbed … so ideal to use it in the night. … Very light, pure and fresh",
+            "name": "Shruthi Bharadwaj",
+            "verified": false,
+            "product_label": "Sea Buckthorn Oil"
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3"
+      ],
+      "settings": {
+        "heading": "Testimonials",
+        "subheading": "4.74 from 2,132 reviews of the pulp · verified by Judge.me"
+      }
+    },
+    "faq": {
+      "type": "sbt-faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "How do I use the Delhi Food Walks code?",
+            "answer": "<p>Enter DFW10 at checkout for 10% off. If you came through the link in Anubhav's video description, it is applied for you automatically. It covers every pack on this page, and it replaces the site's usual 10% checkout offer rather than adding to it. The order-value offers (2.5% above ₹1,999, 5% above ₹4,999, 8% above ₹11,999) still apply on top.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Why is the pulp so sour? Is my bottle off?",
+            "answer": "<p>It is meant to taste like that. Sea buckthorn is a sharp, tart berry and there is no sugar in the bottle to round it off. Most people mix a spoon into warm water and add a little honey the first few times.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Is it a juice I can drink straight?",
+            "answer": "<p>No, it is thick pulp. One tablespoon (10 ml) goes into a glass of water, so a 300 ml bottle makes about 30 glasses.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "There is stuff settled at the bottom. Is that normal?",
+            "answer": "<p>Completely. Whole pressed berry separates when it sits, and you may find a fragment of seed. Shake before you pour.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "Why is there a preservative if it is pure?",
+            "answer": "<p>Pressed berry with nothing in it keeps for about a week. The bottle is 99.99% sea buckthorn pulp and 0.01% E211, a permitted Class 2 preservative. That is the whole ingredient list.</p>"
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "How do I know it is really from Ladakh?",
+            "answer": "<p>Ladakh sea buckthorn has its own GI tag, granted in 2023: a government confirmation of origin. Every batch is tested at an NABL-accredited lab and the report is published.</p>"
+          }
+        },
+        "question_7": {
+          "type": "question",
+          "settings": {
+            "question": "Why did the oil darken my skin?",
+            "answer": "<p>Almost always because it was worn into sunlight without sunscreen. Vitamin C reacts to UV. Use it at night, which is what it is for.</p>"
+          }
+        },
+        "question_8": {
+          "type": "question",
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": "<p>Generally takes 2–5 days to deliver. However, during high demand it might take up to 72 hours to dispatch. Every order gets a tracking link, and you can use Track Order at the top of the page.</p>"
+          }
+        },
+        "question_9": {
+          "type": "question",
+          "settings": {
+            "question": "Who should not take it?",
+            "answer": "<p>The pulp is a food supplement, not a treatment. Skip it if you have a vitamin C allergy, vitamin K deficiency or low blood pressure, and if you are pregnant or breastfeeding. On medication? Ask your doctor first. The oil is for external use only: patch test first.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6",
+        "question_7",
+        "question_8",
+        "question_9"
+      ],
+      "settings": {
+        "heading": "Any Last Questions?",
+        "open_first": true
+      }
+    },
+    "cta": {
+      "type": "sbt-cta",
+      "settings": {
+        "heading": "Start with One Bottle",
+        "text": "₹675 for about 30 glasses · 10% off with DFW10",
+        "button_label": "Add Pulp to Cart"
+      }
+    },
+    "video_pbeYrc": {
+      "type": "video",
+      "name": "t:sections.video.presets.name",
+      "settings": {
+        "heading": "Video",
+        "heading_size": "h1",
+        "enable_video_looping": true,
+        "video": "shopify://files/videos/MPD X DFW Teaser.mp4",
+        "video_url": "",
+        "description": "",
+        "full_width": false,
+        "color_scheme": "",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "marquee",
+    "grid",
+    "honest",
+    "story",
+    "uses",
+    "lab",
+    "reviews",
+    "faq",
+    "cta",
+    "video_pbeYrc"
+  ]
+}

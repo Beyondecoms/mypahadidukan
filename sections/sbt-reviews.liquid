@@ -1,0 +1,46 @@
+{{ 'sbt-landing.css' | asset_url | stylesheet_tag }}
+<section class="sbt sbt-reviews" id="sbt-reviews">
+  <div class="sbt-wrap">
+    <div class="sbt-reviews__head">
+      <h2 class="sbt-h2">{{ section.settings.heading }}</h2>
+      {%- if section.settings.subheading != blank -%}<div style="font-family:Archivo,sans-serif;font-size:15px;color:#5A4E45"><span style="color:#F2A93B;letter-spacing:2px" aria-hidden="true">★★★★★</span> {{ section.settings.subheading }}</div>{%- endif -%}
+    </div>
+    <div class="sbt-3col">
+      {%- for block in section.blocks -%}
+        <figure class="sbt-review" {{ block.shopify_attributes }}>
+          <div class="sbt-review__stars" role="img" aria-label="{{ block.settings.stars }} out of 5 stars">{% for i in (1..block.settings.stars) %}★{% endfor %}</div>
+          <div class="sbt-review__quote-mark" aria-hidden="true">“</div>
+          <div class="sbt-review__title">{{ block.settings.title }}</div>
+          <blockquote>{{ block.settings.quote }}</blockquote>
+          <figcaption>
+            <div class="sbt-review__who">
+              <span class="sbt-review__avatar" aria-hidden="true">{{ block.settings.name | slice: 0 | upcase }}</span>
+              <span style="line-height:1.25;min-width:0">
+                <span class="sbt-review__name">{{ block.settings.name }}</span>
+                {%- if block.settings.verified -%}<span class="sbt-review__verified">● Verified buyer</span>{%- else -%}<span class="sbt-review__verified sbt-review__verified--no">Judge.me review</span>{%- endif -%}
+              </span>
+            </div>
+            {%- if block.settings.product_label != blank -%}<span class="sbt-review__product">{{ block.settings.product_label }}</span>{%- endif -%}
+          </figcaption>
+        </figure>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "SBT: Testimonials",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Testimonials" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "4.74 from 2,132 reviews of the pulp · verified by Judge.me" }
+  ],
+  "blocks": [ { "type": "review", "name": "Review", "limit": 6, "settings": [
+    { "type": "range", "id": "stars", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 },
+    { "type": "text", "id": "title", "label": "Review title" },
+    { "type": "textarea", "id": "quote", "label": "Review text", "info": "Quote the customer word for word. Use … for skipped text." },
+    { "type": "text", "id": "name", "label": "Reviewer name" },
+    { "type": "checkbox", "id": "verified", "label": "Verified buyer on Judge.me", "default": true },
+    { "type": "text", "id": "product_label", "label": "Product", "default": "Sea Buckthorn Pulp" } ] } ],
+  "presets": [ { "name": "SBT: Testimonials" } ]
+}
+{% endschema %}
