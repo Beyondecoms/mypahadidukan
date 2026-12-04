@@ -1245,7 +1245,9 @@
         if (drawer) {
           drawer.classList.add('is-open');
           drawer.setAttribute('aria-hidden', 'false');
-          document.body.style.overflow = 'hidden';
+          if (window.getComputedStyle(drawer).display !== 'none') {
+            document.documentElement.style.overflow = 'hidden';
+          }
         }
 
         // Refresh cart count & pubsub

@@ -407,11 +407,14 @@
   function openDrawer() {
     drawer.classList.add('is-open');
     drawer.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
+    if (window.getComputedStyle(drawer).display !== 'none') {
+      document.documentElement.style.overflow = 'hidden';
+    }
   }
   function closeDrawer() {
     drawer.classList.remove('is-open');
     drawer.setAttribute('aria-hidden', 'true');
+    document.documentElement.style.overflow = '';
     document.body.style.overflow = '';
   }
 
