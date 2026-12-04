@@ -30,7 +30,7 @@
             </button>
           {%- endif -%}
           {%- if section.settings.video != blank and yt_id == blank -%}
-            <template>{{ section.settings.video | video_tag: controls: true, playsinline: true, image_size: '1400x' }}</template>
+            <template>{{ section.settings.video | video_tag: controls: true, loop: true, muted: true, playsinline: true, image_size: '1400x' }}</template>
           {%- endif -%}
         </div>
         <div class="sbt-video__meta">

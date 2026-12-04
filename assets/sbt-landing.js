@@ -148,7 +148,7 @@
     const file = box.querySelector('template');
     if (youtube) {
       const iframe = document.createElement('iframe');
-      iframe.src = `https://www.youtube-nocookie.com/embed/${youtube}?autoplay=1&rel=0&playsinline=1`;
+      iframe.src = `https://www.youtube-nocookie.com/embed/${youtube}?autoplay=1&mute=1&loop=1&playlist=${youtube}&rel=0&playsinline=1`;
       iframe.title = box.dataset.title || 'Video';
       iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       iframe.allowFullscreen = true;
@@ -156,7 +156,12 @@
     } else if (file) {
       box.replaceChildren(file.content.cloneNode(true));
       const video = box.querySelector('video');
-      if (video) video.play().catch(() => {});
+      if (video) {
+        video.loop = true;
+        video.muted = true;
+        video.defaultMuted = true;
+        video.play().catch(() => {});
+      }
     }
   });
 
