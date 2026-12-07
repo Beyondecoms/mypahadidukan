@@ -45,6 +45,10 @@
             "show_gift_card_recipient": true
           }
         },
+        "notify_back_in_stock_preorder_preorder_selling_plan_LHMM7z": {
+          "type": "shopify://apps/notify-back-in-stock-preorder/blocks/preorder-selling-plan/b399b727-6c85-44fc-9e21-63114bd72054",
+          "settings": {}
+        },
         "description": {
           "type": "description",
           "disabled": true,
@@ -64,6 +68,7 @@
         "variant_picker",
         "quantity_selector",
         "buy_buttons",
+        "notify_back_in_stock_preorder_preorder_selling_plan_LHMM7z",
         "description",
         "share"
       ],
