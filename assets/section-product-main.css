@@ -397,6 +397,21 @@ For breadcrumbs
 .out-to-notify button:disabled{
   background-color: #13bba2;
 }
+/* Sold-out pack: still selectable to see its price, but cannot be bought */
+.pm-variant-card.is-sold-out { opacity: .55; }
+.pm-best-seller-tag.pm-best-seller-tag--soldout {
+  background: #fdecea;
+  color: #c0392b;
+}
+.pm-atc-btn:disabled,
+.pm-buy-btn:disabled { opacity: .5; cursor: not-allowed; }
+.pm-atc-btn:disabled:hover { background: transparent; color: var(--primary-web-color); }
+.pm-buy-btn:disabled:hover { background: var(--primary-web-color); }
+.pm-atc-error {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #c0392b;
+}
 /* ── ATC ROW ── */
 .pm-atc-row {
   display: flex;

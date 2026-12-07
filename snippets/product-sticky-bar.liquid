@@ -307,13 +307,7 @@
         <div class="psb-info">
           <p class="psb-title">{{ product.title }}</p>
           {%- unless product.has_only_default_variant -%}
-          <select class="psb-variant-select">
-          {% for variant in product.variants %}
-              <option value="{{ variant.id }}">
-              {{ variant.title }}
-              </option>
-          {% endfor %}
-          </select>
+          {%- render 'product-sticky-bar-options', product: product, current_variant: current_variant -%}
           {%- endunless -%}
           <div class="psb-price-row">
             {%- if current_variant.compare_at_price > current_variant.price -%}
@@ -329,8 +323,8 @@
       </div>
       <!-- Add to Cart Button -->
       {%- if product.available -%}
-        <button class="psb-atc-btn" id="psb-atc-btn">
-          Add to Cart
+        <button class="psb-atc-btn" id="psb-atc-btn"{% unless current_variant.available %} disabled{% endunless %}>
+          {%- if current_variant.available -%}Add to Cart{%- else -%}Out of Stock{%- endif -%}
         </button>
       {%- else -%}
         <button class="psb-notify-btn" id="psb-notify-btn">
@@ -357,17 +351,11 @@
               <div class="atc-select">
                 {%- comment -%} Single-variant products only have Shopify's "Default Title" placeholder. {%- endcomment -%}
                 {%- unless product.has_only_default_variant -%}
-                <select class="psb-variant-select">
-                {% for variant in product.variants %}
-                    <option value="{{ variant.id }}">
-                    {{ variant.title }}
-                    </option>
-                {% endfor %}
-                </select>
+                {%- render 'product-sticky-bar-options', product: product, current_variant: current_variant -%}
                 {%- endunless -%}
                 {%- if product.available -%}
-                  <button class="psb-atc-btn" id="psb-atc-btn-mobile">
-                    Add to Cart
+                  <button class="psb-atc-btn" id="psb-atc-btn-mobile"{% unless current_variant.available %} disabled{% endunless %}>
+                    {%- if current_variant.available -%}Add to Cart{%- else -%}Out of Stock{%- endif -%}
                   </button>
                 {%- else -%}
                   <button class="psb-notify-btn" id="psb-notify-btn-mobile">
@@ -432,21 +420,51 @@ function checkVisibility() {
   window.addEventListener('resize', checkVisibility, { passive: true });
   checkVisibility();
 
+  // Shopify's cart accepts sold-out variants on this store, so the sticky bar has to stop them.
+  var variantAvailable = {
+    {%- for variant in product.variants -%}
+      "{{ variant.id }}": {{ variant.available }}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  };
+
+  // Desktop follows the selected pack card; mobile follows the sticky bar's own dropdown.
+  function desktopVariantId() {
+    var activeCard = document.querySelector('.pm-variant-card.active');
+    return activeCard ? parseInt(activeCard.dataset.variantId, 10) : {{ current_variant.id }};
+  }
+
+  function mobileVariantId() {
+    var select = document.querySelector('.psb-bar-mobile .psb-variant-select');
+    return select ? parseInt(select.value, 10) : {{ current_variant.id }};
+  }
+
+  function setButtonState(btn, variantId) {
+    if (!btn) return;
+    var available = variantAvailable[variantId] === true;
+    btn.disabled = !available;
+    btn.textContent = available ? 'Add to Cart' : 'Out of Stock';
+  }
+
+  function refreshButtons() {
+    setButtonState(psbBtn, desktopVariantId());
+    setButtonState(psbBtnMobile, mobileVariantId());
+  }
+
+  document.querySelectorAll('.psb-variant-select').forEach(function (select) {
+    select.addEventListener('change', refreshButtons);
+  });
+
   // ── SHARED ADD TO CART HANDLER (sticky bar buttons) ──
   function handleAddToCart(btn) {
     btn.addEventListener('click', async function () {
+      var variantId = window.innerWidth <= 768 ? mobileVariantId() : desktopVariantId();
+      if (variantAvailable[variantId] !== true) {
+        refreshButtons();
+        return;
+      }
+
       btn.textContent = 'Adding...';
       btn.disabled = true;
-
-      var variantId;
-
-      if (window.innerWidth <= 768) {
-        var select = document.querySelector('.psb-bar-mobile .psb-variant-select');
-        variantId = select ? parseInt(select.value) : {{ current_variant.id }};
-      } else {
-        var activeCard = document.querySelector('.pm-variant-card.active');
-        variantId = activeCard ? parseInt(activeCard.dataset.variantId) : {{ current_variant.id }};
-      }
 
       // Read qty from whichever qty display is currently rendered
       var qtyEl = document.getElementById('pm-qty-val') || document.getElementById('pm-qty-val-m');
@@ -465,6 +483,10 @@ function checkVisibility() {
         });
 
         const addedItem = await response.json();
+
+        if (!response.ok) {
+          throw new Error(addedItem.description || 'Could not add this item to your cart.');
+        }
 
         if (addedItem.sections?.['cart-drawer']) {
           const html = new DOMParser().parseFromString(
@@ -514,8 +536,7 @@ function checkVisibility() {
       } catch (e) {
         console.error(e);
       } finally {
-        btn.textContent = 'Add to Cart';
-        btn.disabled = false;
+        refreshButtons();
       }
     });
   }
@@ -523,10 +544,17 @@ function checkVisibility() {
   if (psbBtn) handleAddToCart(psbBtn);
   if (psbBtnMobile) handleAddToCart(psbBtnMobile);
 
-  // Keep sticky-bar price in sync when a variant is selected (desktop)
-  var observer = new MutationObserver(function () {
-    var activeCard = document.querySelector('.pm-variant-card.active');
+  // Keep the sticky bar (price, dropdown, button) in sync when a pack card is selected,
+  // on desktop and on mobile.
+  var observer = new MutationObserver(function (mutations) {
+    var grid = mutations[0].target.closest('.pm-variants-grid');
+    var activeCard = grid && grid.querySelector('.pm-variant-card.active');
     if (!activeCard) return;
+
+    bar.querySelectorAll('.psb-variant-select').forEach(function (select) {
+      select.value = activeCard.dataset.variantId;
+    });
+    refreshButtons();
 
     var price   = parseInt(activeCard.dataset.price) / 100;
     var compare = parseInt(activeCard.dataset.compare) / 100;
@@ -546,10 +574,9 @@ function checkVisibility() {
     }
   });
 
-  var variantsGrid = document.querySelector('.pm-variants-grid');
-  if (variantsGrid) {
+  document.querySelectorAll('.pm-variants-grid').forEach(function (variantsGrid) {
     observer.observe(variantsGrid, { attributes: true, subtree: true, attributeFilter: ['class'] });
-  }
+  });
 
 })();
 </script>

@@ -1,0 +1,8 @@
+{%- comment -%}
+  Prints how many units of `variant` can be bought: its stock, when Shopify tracks it and stops selling at zero.
+  Prints nothing when stock is not tracked or the variant keeps selling when out of stock.
+  Shopify's cart accepts sold-out variants on this store, so the theme enforces this limit itself.
+{%- endcomment -%}
+{%- if variant.inventory_management == 'shopify' and variant.inventory_policy == 'deny' -%}
+  {{- variant.inventory_quantity -}}
+{%- endif -%}
