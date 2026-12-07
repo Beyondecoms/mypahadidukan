@@ -12,10 +12,6 @@
     "main": {
       "type": "main-product",
       "blocks": {
-        "ordersify_restocked_alerts_bis_inline_button_cTUkfm": {
-          "type": "shopify://apps/ordersify-restocked-alerts/blocks/bis-inline-button/903b5cdc-6e3f-4b2d-a8ea-d1ade7f41610",
-          "settings": {}
-        },
         "vendor": {
           "type": "text",
           "settings": {
@@ -78,8 +74,16 @@
             "custom_css": ""
           }
         },
+        "ordersify_restocked_alerts_bis_inline_button_cTUkfm": {
+          "type": "shopify://apps/ordersify-restocked-alerts/blocks/bis-inline-button/903b5cdc-6e3f-4b2d-a8ea-d1ade7f41610",
+          "settings": {}
+        },
         "notify_back_in_stock_preorder_preorder_selling_plan_LHMM7z": {
           "type": "shopify://apps/notify-back-in-stock-preorder/blocks/preorder-selling-plan/b399b727-6c85-44fc-9e21-63114bd72054",
+          "settings": {}
+        },
+        "ordersify_restocked_alerts_bis_inline_form_bqreUb": {
+          "type": "shopify://apps/ordersify-restocked-alerts/blocks/bis-inline-form/903b5cdc-6e3f-4b2d-a8ea-d1ade7f41610",
           "settings": {}
         },
         "description": {
@@ -95,7 +99,6 @@
         }
       },
       "block_order": [
-        "ordersify_restocked_alerts_bis_inline_button_cTUkfm",
         "vendor",
         "title",
         "price",
@@ -103,7 +106,9 @@
         "quantity_selector",
         "buy_buttons",
         "seguno_email_back_in_stock_En6RnC",
+        "ordersify_restocked_alerts_bis_inline_button_cTUkfm",
         "notify_back_in_stock_preorder_preorder_selling_plan_LHMM7z",
+        "ordersify_restocked_alerts_bis_inline_form_bqreUb",
         "description",
         "share"
       ],
