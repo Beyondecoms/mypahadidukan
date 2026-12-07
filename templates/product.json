@@ -12,6 +12,10 @@
     "main": {
       "type": "main-product",
       "blocks": {
+        "ordersify_restocked_alerts_bis_inline_button_cTUkfm": {
+          "type": "shopify://apps/ordersify-restocked-alerts/blocks/bis-inline-button/903b5cdc-6e3f-4b2d-a8ea-d1ade7f41610",
+          "settings": {}
+        },
         "vendor": {
           "type": "text",
           "settings": {
@@ -45,6 +49,35 @@
             "show_gift_card_recipient": true
           }
         },
+        "seguno_email_back_in_stock_En6RnC": {
+          "type": "shopify://apps/seguno-email/blocks/back_in_stock/db65571f-fa4d-473d-baa2-283a96dc76bc",
+          "settings": {
+            "heading": "<h3>Get notified when this is back in stock</h3>",
+            "label_email": "Email",
+            "placeholder_email": "",
+            "show_permission_checkbox": true,
+            "label_permission": "<p>Also, sign up to receive newsletters</p>",
+            "label_notify": "Notify me",
+            "label_success": "<p>Thanks! You will be notified once the product is back in stock.</p>",
+            "product_exclusion_tag": "back-in-stock-excluded",
+            "default_variant": "available",
+            "padding": 0,
+            "form_gap": 16,
+            "button_alignment": "stretch",
+            "font_size": 16,
+            "input_font_size": 16,
+            "button_font_size": 16,
+            "background_color": "#ffffff",
+            "text_color": "#121212",
+            "button_background_color": "#121212",
+            "button_border_color": "#121212",
+            "button_text_color": "#ffffff",
+            "input_background_color": "#ffffff",
+            "input_border_color": "#121212",
+            "input_text_color": "#121212",
+            "custom_css": ""
+          }
+        },
         "notify_back_in_stock_preorder_preorder_selling_plan_LHMM7z": {
           "type": "shopify://apps/notify-back-in-stock-preorder/blocks/preorder-selling-plan/b399b727-6c85-44fc-9e21-63114bd72054",
           "settings": {}
@@ -62,12 +95,14 @@
         }
       },
       "block_order": [
+        "ordersify_restocked_alerts_bis_inline_button_cTUkfm",
         "vendor",
         "title",
         "price",
         "variant_picker",
         "quantity_selector",
         "buy_buttons",
+        "seguno_email_back_in_stock_En6RnC",
         "notify_back_in_stock_preorder_preorder_selling_plan_LHMM7z",
         "description",
         "share"
