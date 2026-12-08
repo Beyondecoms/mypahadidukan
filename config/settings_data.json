@@ -292,11 +292,6 @@
         "disabled": false,
         "settings": {}
       },
-      "8764476057892802672": {
-        "type": "shopify://apps/stoq/blocks/main/4bb73be2-b7c2-4870-949f-c528145452a3",
-        "disabled": false,
-        "settings": {}
-      },
       "5530246297231961265": {
         "type": "shopify://apps/yourtoken-loyalty/blocks/app-embed/019b3be8-f559-70af-9e2e-d3b502d6f55f",
         "disabled": false,
@@ -319,6 +314,11 @@
           "y_position": 20,
           "position": "left"
         }
+      },
+      "8764476057892802672": {
+        "type": "shopify://apps/stoq/blocks/main/4bb73be2-b7c2-4870-949f-c528145452a3",
+        "disabled": true,
+        "settings": {}
       }
     },
     "color_schemes": {
