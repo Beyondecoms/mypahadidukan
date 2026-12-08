@@ -4,10 +4,9 @@
   assign current_variant = product.selected_or_first_available_variant
   assign capsule_features = product.metafields.custom.product_capsule_features.value
   assign trusted_count = product.metafields.custom.trusted_customers.value | default: '1M+'
-  if product.handle == 'sea-buckthorn-juice' or product.handle == 'buy-shilajit-online'
-    assign disclaimer = product.metafields.custom.disclaimer.value | remove: '(meta)' | strip
-  elsif product.handle == 'seabuckthorn-oil-vitamin-c-serum'
-    assign disclaimer = product.metafields.custom.important_information.value | strip
+  assign disclaimer = product.metafields.custom.disclaimer.value | default: product.metafields.custom.disclaimer | remove: '(meta)' | strip
+  if disclaimer == blank and product.handle == 'seabuckthorn-oil-vitamin-c-serum'
+    assign disclaimer = product.metafields.custom.important_information.value | default: product.metafields.custom.important_information | strip
   endif
   assign fresh_batch_text = product.metafields.custom.fresh_batch_text.value | default:'Fresh Batch  Under Process'
   assign fresh_batch_dates = product.metafields.custom.fresh_batch_dates.value | default:'Orders placed between Thursday, 23rd April and Wednesday, 29th April will be shipped 30th April onwards'
