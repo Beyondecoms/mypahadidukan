@@ -212,6 +212,10 @@
                 </button>
               </div>
 
+          {%- if product.available -%}
+            {% render 'delivery-pincode-check', placement: 'mobile' %}
+          {%- endif -%}
+
           {% render 'product-research-link', product: product %}
 
           <!-- Trust Icons -->
@@ -229,17 +233,6 @@
               {%- endif -%}
             {%- endfor -%}
           </div>
-        <!-- Check Delivery -->
-        {% comment %} <div class="pm-delivery-section">
-          <p class="pm-delivery-title">Check Delivery</p>
-          <div class="promise-product-page">
-            <div class="sr-promise-pdp-page" id="PromiseEddSection"></div>
-          </div>
-        </div> {% endcomment %}
-  
-        
-          <!-- Check Delivery -->
-          {% comment %} <div class="pm-mobile-delivery-placeholder"></div> {% endcomment %}
           <!-- Fresh Batch Banner -->
           {% comment %} {%- if fresh_batch_text != blank -%}
             <div class="pm-fresh-batch">
@@ -554,19 +547,6 @@ if (buyBtn) buyBtn.addEventListener('click', function() {
   window.location.href = '/checkout?variant=' + selectedVariantId + '&quantity=' + qty;
 });
 
-
-  // ── PINCODE ──
-  {% comment %} document.getElementById('pm-pincode-btn-m').addEventListener('click', function() {
-    var pin    = document.getElementById('pm-pincode-m').value;
-    var result = document.getElementById('pm-delivery-result-m');
-    if (pin.length === 6) {
-      var date = new Date();
-      date.setDate(date.getDate() + 5);
-      result.textContent = 'Get it by ' + date.toLocaleDateString('en-IN', { weekday:'long', day:'numeric', month:'short', year:'numeric' });
-    } else {
-      result.textContent = 'Please enter a valid 6-digit pincode';
-    }
-  }); {% endcomment %}
 
   // ── ACCORDIONS ──
   sectionEl.querySelectorAll('.pm-accordion-btn').forEach(function(btn) {

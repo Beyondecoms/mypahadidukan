@@ -1,0 +1,35 @@
+{%- comment -%}
+  Pincode delivery check, shown under Buy It Now on the product page.
+  Shows "Delivers to <pincode> in 5–7 days" only for pincodes on our delivery
+  list (assets/delivery-pincodes.json). Any other pincode is told we don't
+  deliver there, so a mistyped pincode never gets a delivery time.
+
+  Script: assets/delivery-pincode-check.js, loaded once by sections/product-main.liquid.
+
+  Accepts:
+  - placement: 'desktop' or 'mobile'. Keeps the input id unique, since both
+    layouts are on the page.
+{%- endcomment -%}
+<div
+  class="pm-delivery-section"
+  data-pincode-check
+  data-pincodes-url="{{ 'delivery-pincodes.json' | asset_url }}"
+>
+  <form class="pm-delivery-form" novalidate>
+    <label class="pm-delivery-title" for="pm-pincode-{{ placement }}">Check delivery</label>
+    <div class="pm-delivery-row">
+      <input
+        type="text"
+        id="pm-pincode-{{ placement }}"
+        class="pm-pincode-input"
+        name="pincode"
+        inputmode="numeric"
+        autocomplete="postal-code"
+        maxlength="6"
+        placeholder="Enter pincode"
+      >
+      <button type="submit" class="pm-pincode-check">Check</button>
+    </div>
+  </form>
+  <p class="pm-delivery-estimate" data-pincode-result role="status" hidden></p>
+</div>
