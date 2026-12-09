@@ -968,7 +968,7 @@ For breadcrumbs
 
 .pm-delivery-estimate {
   font-size: 14px;
-  color: #1a6b4a;
+  color: var(--primary-web-color, #048E79);
   margin: 8px 0 0;
   font-weight: 500;
 }
@@ -980,6 +980,11 @@ For breadcrumbs
    buy buttons. On mobile the button's own 10px bottom margin is dropped here. */
 .pm-buy-row:has(+ .pm-delivery-section) { margin-bottom: 16px; }
 .pm-buy-row:has(+ .pm-delivery-section) .pm-buy-btn { margin-bottom: 0; }
+
+/* Mobile buy buttons are 48px tall; match them. */
+@media (max-width: 768px) {
+  .pm-delivery-row { min-height: 48px; }
+}
 
 /* ── FRESH BATCH ── */
 .pm-fresh-batch {
