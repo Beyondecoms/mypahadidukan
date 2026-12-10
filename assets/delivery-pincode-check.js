@@ -14,7 +14,7 @@
   Rebuild the file with scripts/build-delivery-pincodes.js.
 */
 (function () {
-  var DELIVERY_TIME = '5–7 days';
+  var DELIVERY_TIME = '7–9 days';
   var pincodesPromise = null;
 
   function loadPincodes(url) {
