@@ -16,6 +16,12 @@
 {%- endfor -%}
 {%- assign total_discount = total_original | minus: cart.total_price -%}
 
+{%- comment -%}
+  Shopify's cart accepts sold-out variants on this store, and GoKwik takes them to payment.
+  The item loop flags lines that ask for more than is in stock, and the footer says so.
+{%- endcomment -%}
+{%- assign cart_has_stock_issue = false -%}
+
 <div class="nc-drawer" id="nc-cart-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Shopping cart">
 
   <div class="nc-overlay" id="nc-overlay"></div>
@@ -79,7 +85,19 @@
                     {%- assign discount_pct = item.variant.compare_at_price | minus: item.final_price | times: 100 | divided_by: item.variant.compare_at_price | round -%}
                   {%- endif -%}
 
-                  <div class="nc-item" id="CartDrawer-Item-{{ forloop.index }}">
+                  {%- capture item_stock_max -%}{% render 'variant-stock-max', variant: item.variant %}{%- endcapture -%}
+                  {%- assign item_stock_issue = '' -%}
+                  {%- if item_stock_max != blank -%}
+                    {%- assign item_stock_max = item_stock_max | plus: 0 -%}
+                    {%- if item_stock_max < 1 -%}
+                      {%- assign item_stock_issue = 'Out of stock. Remove this item to check out.' -%}
+                    {%- elsif item.quantity > item_stock_max -%}
+                      {%- capture item_stock_issue -%}Only {{ item_stock_max }} left. Reduce the quantity to check out.{%- endcapture -%}
+                    {%- endif -%}
+                  {%- endif -%}
+                  {%- if item_stock_issue != blank -%}{%- assign cart_has_stock_issue = true -%}{%- endif -%}
+
+                  <div class="nc-item{% if item_stock_issue != blank %} nc-item--stock-issue{% endif %}" id="CartDrawer-Item-{{ forloop.index }}">
 
                     <div class="nc-item__img-wrap">
                       <a href="{{ item.url }}">
@@ -164,6 +182,7 @@
                                 step="1"
                                 data-min="1"
                                 data-max="{{ item.variant.inventory_quantity }}"
+                                data-stock-max="{% render 'variant-stock-max', variant: item.variant %}"
                                 data-index="{{ forloop.index }}"
                                 name="updates[]"
                                 data-quantity-variant-id="{{ item.variant.id }}"
@@ -174,7 +193,14 @@
                                     data-index="{{ forloop.index }}"
                                     onclick="(function(btn){
                                       var inp = document.getElementById('Drawer-quantity-' + btn.dataset.index);
-                                      inp.value = parseInt(inp.value || 0) + 1;
+                                      var next = parseInt(inp.value || 0) + 1;
+                                      var cap = parseInt(inp.dataset.stockMax, 10);
+                                      if (!isNaN(cap) && next > cap) {
+                                        var err = document.querySelector('#CartDrawer-LineItemError-' + btn.dataset.index + ' .cart-item__error-text');
+                                        if (err) err.textContent = cap > 0 ? 'Only ' + cap + ' left in stock.' : 'Out of stock.';
+                                        return;
+                                      }
+                                      inp.value = next;
                                       inp.dispatchEvent(new Event('change', {bubbles: true}));
                                     })(this)">
                               <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -190,7 +216,7 @@
                       <p id="CartDrawer-LineItemError-{{ forloop.index }}"
                          class="cart-item__error" role="alert"
                          style="font-size:12px;color:#c0392b;margin-top:4px;min-height:0;">
-                        <span class="cart-item__error-text"></span>
+                        <span class="cart-item__error-text">{{ item_stock_issue }}</span>
                       </p>
 
                     </div>
@@ -220,7 +246,7 @@
                     {%- for ci in cart.items -%}
                       {%- if ci.product_id == product.id -%}{%- assign in_cart = true -%}{%- endif -%}
                     {%- endfor -%}
-                    {%- unless in_cart -%}
+                    {%- unless in_cart or variant.available == false -%}
                       <div class="nc-fbt__card">
                         <img class="nc-fbt__card-img"
                              src="{{ product.featured_image | img_url: '120x' }}"
@@ -284,6 +310,9 @@
         {%- endcomment -%}
         <div class="cart-drawer__footer" id="nc-footer">
           {%- if cart != empty -%}
+            {%- if cart_has_stock_issue -%}
+              <p class="nc-stock-notice" role="alert">Some items are out of stock. Remove them or reduce the quantity to check out.</p>
+            {%- endif -%}
             <div class="nc-footer__summary">
               <span class="nc-footer__summary-label">
                 Price (<span id="nc-summary-toggle">Summary</span>)

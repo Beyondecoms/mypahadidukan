@@ -5,7 +5,8 @@
   {%- assign fbt_product = all_products[section.settings.product] -%}
 {%- endif -%}
 
-{%- if fbt_product != blank -%}
+{%- comment -%} Shopify's cart accepts sold-out variants on this store, so skip a sold-out pairing. {%- endcomment -%}
+{%- if fbt_product != blank and fbt_product.available -%}
   {%- assign fbt_variant = fbt_product.selected_or_first_available_variant -%}
 
   <style>

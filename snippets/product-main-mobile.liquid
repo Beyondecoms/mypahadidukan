@@ -120,11 +120,13 @@
                 {%- for variant in product.variants -%}
                   {%- assign v_disc = variant.compare_at_price | minus: variant.price | times: 100 | divided_by: variant.compare_at_price -%}
                   <div
-                    class="pm-variant-card {% if variant.id == current_variant.id %}active{% endif %} {% if variant.metafields.custom.best_seller.value %}best-seller{% endif %}"
+                    class="pm-variant-card {% if variant.id == current_variant.id %}active{% endif %} {% if variant.metafields.custom.best_seller.value %}best-seller{% endif %}{% unless variant.available %} is-sold-out{% endunless %}"
                     data-variant-id="{{ variant.id }}"
                     data-price="{{ variant.price }}"
                     data-compare="{{ variant.compare_at_price }}"
                     data-stock-text="{% render 'product-main-stock-text', variant: variant %}"
+                    data-available="{{ variant.available }}"
+                    data-stock-max="{% render 'variant-stock-max', variant: variant %}"
                   >
                     {%- if variant.compare_at_price > variant.price -%}
                       <div style="justify-content: space-between; display: flex; align-items: center;">
@@ -158,7 +160,9 @@
                     {%- if variant.metafields.custom.per_bottle_price.value != blank -%}
                       <div class="pm-variant-per">₹{{ variant.metafields.custom.per_bottle_price.value }} per bottle</div>
                     {%- endif -%}
-                    {%- if variant.metafields.custom.tag -%}
+                    {%- if variant.available == false -%}
+                      <div class="pm-best-seller-tag pm-best-seller-tag--soldout">Sold out</div>
+                    {%- elsif variant.metafields.custom.tag -%}
                       <div class="pm-best-seller-tag">{{ variant.metafields.custom.tag }}</div>
                     {%- endif -%}
                   </div>
@@ -185,7 +189,10 @@
               <button class="pm-qty-btn" id="pm-qty-plus-m">+</button>
             </div>
           </div>
-          <button class="pm-atc-btn" id="pm-atc-btn-m">Add to Cart</button>
+          <button class="pm-atc-btn" id="pm-atc-btn-m"{% unless current_variant.available %} disabled{% endunless %}>
+            {%- if current_variant.available -%}Add to Cart{%- else -%}Out of Stock{%- endif -%}
+          </button>
+          <p class="pm-atc-error" id="pm-atc-error-m" role="alert" hidden></p>
           <!-- Buy It Now -->
               <div class="pm-buy-row">
                 {%- form 'product', product, id: 'pm-gokwik-form', style: 'display:none' -%}
@@ -198,6 +205,7 @@
                   class="pm-buy-btn" 
                   id="pm-buy-btn"
                   onclick="onBuyNowClick(this,'#pm-gokwik-form')"
+                  {% unless current_variant.available %} disabled{% endunless %}
                   {% if settings.hideFlow %} style="display:none !important;" {% endif %}
                 >
                   Buy It Now
@@ -354,13 +362,54 @@ function handleSwipe() {
   // ── VARIANT SELECTOR ──
   var variantCards = Array.from(sectionEl.querySelectorAll('.pm-variant-card'));
   var selectedVariantId = {{ current_variant.id }};
+  // Shopify's cart accepts sold-out variants on this store, so the page has to stop them.
+  var selectedAvailable = {{ current_variant.available | json }};
+  var selectedStockMax = parseStockMax('{% render 'variant-stock-max', variant: current_variant %}');
   var stockEl = sectionEl.querySelector('.pm-stock');
+  var atcBtn = document.getElementById('pm-atc-btn-m');
+  // The desktop section also has id="pm-buy-btn", so look it up inside this section.
+  var buyBtn = sectionEl.querySelector('.pm-buy-btn');
+  var atcError = document.getElementById('pm-atc-error-m');
+
+  function parseStockMax(value) {
+    var n = parseInt(value, 10);
+    return isNaN(n) ? null : n;
+  }
+
+  function showAtcError(message) {
+    if (!atcError) return;
+    atcError.textContent = message;
+    atcError.hidden = !message;
+  }
+
+  function resetAtcButton() {
+    atcBtn.textContent = selectedAvailable ? 'Add to Cart' : 'Out of Stock';
+    atcBtn.disabled = !selectedAvailable;
+  }
+
+  // Enables Add to Cart / Buy It Now only for an in-stock variant, and keeps qty within stock.
+  function applyAvailability() {
+    resetAtcButton();
+    if (buyBtn) buyBtn.disabled = !selectedAvailable;
+    showAtcError('');
+    if (qty > qtyCap()) {
+      qty = qtyCap();
+      qtyVal.textContent = qty;
+    }
+  }
+
+  function qtyCap() {
+    return selectedStockMax === null ? Infinity : Math.max(1, selectedStockMax);
+  }
 
   variantCards.forEach(function(card) {
     card.addEventListener('click', function() {
       variantCards.forEach(function(c) { c.classList.remove('active'); });
       card.classList.add('active');
       selectedVariantId = parseInt(card.dataset.variantId);
+      selectedAvailable = card.dataset.available === 'true';
+      selectedStockMax = parseStockMax(card.dataset.stockMax);
+      applyAvailability();
       stockEl.textContent = card.dataset.stockText;
       stockEl.hidden = !card.dataset.stockText;
 
@@ -387,14 +436,16 @@ function handleSwipe() {
     if (qty > 1) { qty--; qtyVal.textContent = qty; }
   });
   document.getElementById('pm-qty-plus-m').addEventListener('click', function() {
-    qty++; qtyVal.textContent = qty;
+    if (qty < qtyCap()) { qty++; qtyVal.textContent = qty; }
   });
 
 // ── ADD TO CART ──
-document.getElementById('pm-atc-btn-m').addEventListener('click', async function () {
+atcBtn.addEventListener('click', async function () {
   const btn = this;
+  if (!selectedAvailable) return;
   btn.textContent = 'Adding...';
   btn.disabled = true;
+  showAtcError('');
 
   try {
     const response = await fetch('/cart/add.js', {
@@ -409,6 +460,11 @@ document.getElementById('pm-atc-btn-m').addEventListener('click', async function
     });
 
     const addedItem = await response.json();
+
+    if (!response.ok) {
+      showAtcError(addedItem.description || 'Could not add this item to your cart. Please try again.');
+      return;
+    }
 
     if (addedItem.sections?.['cart-drawer']) {
       const html = new DOMParser().parseFromString(
@@ -462,10 +518,10 @@ document.getElementById('pm-atc-btn-m').addEventListener('click', async function
 
   } catch (e) {
     console.error(e);
+    showAtcError('Could not add this item to your cart. Please try again.');
+  } finally {
+    resetAtcButton();
   }
-
-  btn.textContent = 'Add to Cart';
-  btn.disabled = false;
 });
 
   // ── BUY IT NOW ──
@@ -487,7 +543,8 @@ document.getElementById('pm-qty-minus-m').addEventListener('click', function() {
 document.getElementById('pm-qty-plus-m').addEventListener('click',  function() { syncGokwikForm(); });
 
 // ── BUY IT NOW — GoKwik with direct checkout fallback ──
-document.getElementById('pm-buy-btn').addEventListener('click', function() {
+if (buyBtn) buyBtn.addEventListener('click', function() {
+  if (!selectedAvailable) return;
   syncGokwikForm();
   if (typeof onBuyNowClick === 'function') {
     // GoKwik loaded — it handles the click via onclick attribute

@@ -350,16 +350,20 @@ For breadcrumbs
   margin-top: 2px;
 }
 
+.pm-variant-card:has(.pm-best-seller-tag) {
+  padding-bottom: 36px;
+}
+
 .pm-best-seller-tag {
     position: absolute;
     bottom: 0px;
     left: 50%;
     transform: translate(-50%);
     background: #FEEFE8;
-    color: #F3743C;
-    font-size: 10px;
+    color: #000000;
+    font-size: 14px;
     font-weight: 700;
-    padding: 2px 10px;
+    padding: 5px 8px;
     border-radius: 0 0 10px 10px;
     white-space: nowrap;
     width: 100%;
@@ -396,6 +400,21 @@ For breadcrumbs
 }
 .out-to-notify button:disabled{
   background-color: #13bba2;
+}
+/* Sold-out pack: still selectable to see its price, but cannot be bought */
+.pm-variant-card.is-sold-out { opacity: .55; }
+.pm-best-seller-tag.pm-best-seller-tag--soldout {
+  background: #fdecea;
+  color: #c0392b;
+}
+.pm-atc-btn:disabled,
+.pm-buy-btn:disabled { opacity: .5; cursor: not-allowed; }
+.pm-atc-btn:disabled:hover { background: transparent; color: var(--primary-web-color); }
+.pm-buy-btn:disabled:hover { background: var(--primary-web-color); }
+.pm-atc-error {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #c0392b;
 }
 /* ── ATC ROW ── */
 .pm-atc-row {

@@ -1,0 +1,16 @@
+{%- comment -%}
+  Variant dropdown for the product sticky bar.
+  Starts on the page's selected variant, and marks sold-out variants so they cannot be picked.
+{%- endcomment -%}
+<select class="psb-variant-select" aria-label="Select pack">
+  {%- for variant in product.variants -%}
+    <option
+      value="{{ variant.id }}"
+      data-available="{{ variant.available }}"
+      {% if variant.id == current_variant.id %}selected{% endif %}
+      {% unless variant.available %}disabled{% endunless %}
+    >
+      {{- variant.title -}}{%- unless variant.available %} (Sold out){% endunless -%}
+    </option>
+  {%- endfor -%}
+</select>

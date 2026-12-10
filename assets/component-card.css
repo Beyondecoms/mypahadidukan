@@ -225,6 +225,12 @@ cart-drawer-items { display: block; }
   flex-shrink: 0; padding: 14px 14px 16px;
   background: #fff; border-top: 2px solid #EDEDED;
 }
+/* Lines with more than is in stock (flagged in cart-drawer.liquid) */
+.nc-item--stock-issue .nc-item__img { opacity: .5; }
+.nc-stock-notice {
+  margin: 0 0 10px; padding: 8px 12px; border-radius: 8px;
+  background: #fdecea; color: #c0392b; font-size: 13px; line-height: 1.4;
+}
 .nc-footer__summary {
   display: flex; justify-content: space-between;
   align-items: center; margin-bottom: 10px;

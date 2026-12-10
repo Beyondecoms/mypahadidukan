@@ -159,6 +159,7 @@
         },
         "trust_icon_hpHGUe": {
           "type": "trust_icon",
+          "disabled": true,
           "settings": {
             "icon": "shopify://shop_images/sugar.png",
             "label": "No Added Sugar"
@@ -166,6 +167,7 @@
         },
         "trust_icon_zLKAYb": {
           "type": "trust_icon",
+          "disabled": true,
           "settings": {
             "icon": "shopify://shop_images/Leaves.png",
             "label": "No Preservatives 100% Natural"
@@ -173,6 +175,7 @@
         },
         "trust_icon_aUVeGG": {
           "type": "trust_icon",
+          "disabled": true,
           "settings": {
             "icon": "shopify://shop_images/Frame_2147227997.png",
             "label": "No Added Color"
