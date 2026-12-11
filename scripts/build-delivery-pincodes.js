@@ -1,34 +1,55 @@
 // Rebuilds assets/delivery-pincodes.json, the list the product page's pincode
 // check uses (snippets/delivery-pincode-check.liquid).
 //
-//   1. In the "Delivery Serviceable Pincodes" Google Sheet:
-//      File > Download > Comma Separated Values (.csv).
-//   2. node scripts/build-delivery-pincodes.js "path/to/downloaded.csv"
+//   1. Export the pincode serviceability CSV from Shiprocket
+//      (columns: pincode, district, state, serviceable, ...).
+//   2. node scripts/build-delivery-pincodes.js "path/to/export.csv"
 //   3. Commit the changed assets/delivery-pincodes.json.
 //
-// Only the first column (the pincode) is read; the other columns are ignored.
+// The pincode must be the first column. If the header has a "serviceable"
+// column, only rows marked "yes" are kept; other columns are ignored. A CSV
+// with no "serviceable" column (a plain list of pincodes) keeps every row.
 // The file format is described at the top of assets/delivery-pincode-check.js.
 
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const csvPath = process.argv[2];
 if (!csvPath) {
-  console.error('Usage: node scripts/build-delivery-pincodes.js <sheet.csv>');
+  console.error('Usage: node scripts/build-delivery-pincodes.js <export.csv>');
   process.exit(1);
 }
 
 const rows = readFileSync(csvPath, 'utf8').split(/\r?\n/).filter((line) => line.trim());
-const firstCell = (row) => row.split(',')[0].trim().replace(/^"|"$/g, '');
+const cells = (row) => row.split(',').map((cell) => cell.trim().replace(/^"|"$/g, ''));
 const isPincode = (value) => /^[1-9]\d{5}$/.test(value);
+const fail = (message) => {
+  console.error(message);
+  process.exit(1);
+};
 
-// Skip a header row ("Delivery Pincodes") if there is one.
-const dataRows = isPincode(firstCell(rows[0] ?? '')) ? rows : rows.slice(1);
+// Skip a header row if there is one, and find its "serviceable" column.
+const hasHeader = !isPincode(cells(rows[0] ?? '')[0]);
+const header = hasHeader ? cells(rows[0]).map((name) => name.toLowerCase()) : [];
+const serviceableColumn = header.indexOf('serviceable');
+const dataRows = hasHeader ? rows.slice(1) : rows;
+
 const pincodes = new Set();
+let notServiceable = 0;
 dataRows.forEach((row, index) => {
-  const pincode = firstCell(row);
-  if (!isPincode(pincode)) {
-    console.error(`Line ${index + 1 + rows.length - dataRows.length}: "${pincode}" is not a 6-digit pincode`);
-    process.exit(1);
+  const line = index + 1 + (hasHeader ? 1 : 0);
+  const values = cells(row);
+  const pincode = values[0];
+  if (!isPincode(pincode)) fail(`Line ${line}: "${pincode}" is not a 6-digit pincode`);
+
+  if (serviceableColumn !== -1) {
+    const serviceable = (values[serviceableColumn] ?? '').toLowerCase();
+    if (serviceable !== 'yes' && serviceable !== 'no') {
+      fail(`Line ${line}: serviceable is "${serviceable}", expected yes or no`);
+    }
+    if (serviceable === 'no') {
+      notServiceable++;
+      return;
+    }
   }
   pincodes.add(Number(pincode));
 });
@@ -58,4 +79,7 @@ const output = {
   ranges,
 };
 writeFileSync(new URL('../assets/delivery-pincodes.json', import.meta.url), JSON.stringify(output) + '\n');
-console.log(`Wrote ${sorted.length} pincodes (${runs.length} runs) to assets/delivery-pincodes.json`);
+console.log(
+  `Wrote ${sorted.length} pincodes (${runs.length} runs) to assets/delivery-pincodes.json` +
+    (serviceableColumn !== -1 ? `; skipped ${notServiceable} marked not serviceable` : '')
+);

@@ -3,7 +3,7 @@
   Markup: snippets/delivery-pincode-check.liquid
 
   Page speed: nothing is fetched on page load. The list of pincodes we deliver
-  to (assets/delivery-pincodes.json, about 9 KB gzipped) is fetched the first
+  to (assets/delivery-pincodes.json, about 8 KB gzipped) is fetched the first
   time a shopper focuses the pincode box; after that the browser caches it.
 
   List format: "ranges" is a comma-separated list of runs of consecutive
