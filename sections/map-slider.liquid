@@ -1,12 +1,3 @@
-{% comment %} /*for fast loading of image*/ {% endcomment %}
-{% for section in template.sections %}
-  {% for block in section.blocks %}
-    {% if block.type == 'region' and block.settings.map_image != blank %}
-      <link rel="preload" as="image" href="{{ block.settings.map_image | image_url: width: 1600 }}">
-    {% endif %}
-  {% endfor %}
-{% endfor %}
-{% comment %} /**/ {% endcomment %}
 {{ 'section-slider-map.css' | asset_url | stylesheet_tag }}
 
 <div class="sbr-section" style="background: {{ section.settings.bg_color }};">
@@ -29,182 +20,134 @@
     </div>
   {%- endif -%}
 
-  <div class="sbr-slider-wrap" id="sbr-slider-{{ section.id }}">
-    <!-- Slides -->
+  <shop-by-region-carousel class="sbr-slider-wrap">
+    {%- assign slide_count = 0 -%}
     {%- for block in section.blocks -%}
-      {%- assign visibility = block.settings.visibility | default: 'both' -%}
+      {%- unless block.settings.show_in_slider or request.design_mode -%}
+        {%- continue -%}
+      {%- endunless -%}
+      {%- assign region = block.settings -%}
       <div
-        class="sbr-slide sbr-slide--{{ visibility }}{% unless forloop.first %} sbr-slide--hidden{% endunless %}"
-        data-index="{{ forloop.index0 }}"
-        data-visibility="{{ visibility }}"
+        class="sbr-slide"
+        data-slide="{{ block.id }}"
+        {% if slide_count > 0 %}hidden{% endif %}
         {{ block.shopify_attributes }}
       >
-        <div class="sbr-map-side">
-
-          {%- if block.settings.map_image != blank -%}
-            <img
-              src="{{ block.settings.map_image | image_url: width: 1600 }}"
-              alt="{{ block.settings.region_name }} map"
-              class="sbr-map-img"
-              loading="eager"
-            >
-          {%- else -%}
-            <div class="sbr-map-placeholder">Upload a map image in this block's settings</div>
+        <figure class="sbr-map">
+          {%- if region.map_image != blank -%}
+            <picture class="sbr-map-picture">
+              {%- if region.map_image_mobile != blank -%}
+                <source media="(max-width: 600px)" srcset="{{ region.map_image_mobile | image_url: width: 714 }}">
+              {%- endif -%}
+              <img
+                src="{{ region.map_image | image_url: width: 1440 }}"
+                alt="{{ region.region_name | escape }} highlighted on the map of India"
+                width="{{ region.map_image.width }}"
+                height="{{ region.map_image.height }}"
+                class="sbr-map-img"
+              >
+            </picture>
+          {%- elsif request.design_mode -%}
+            <div class="sbr-map-placeholder">Upload a map that highlights this region.</div>
           {%- endif -%}
-
-          <!-- Info Card -->
-          <div
-            class="sbr-info-card"
-            style="--card-bg: {{ block.settings.card_bg_desktop | default: '#8B4513' }}; --card-bg-mobile: {{ block.settings.card_bg_mobile | default: '#1e3a2f' }}; background: var(--card-bg) !important;"
-          >
-            <div class="sbr-card-body" style="background: transparent !important;">
-
-              <div class="sbr-card-top">
-                <div class="sbr-card-title-wrap">
-                  <h3 class="sbr-panel-title">
-                    {{ block.settings.region_name }}
-                    {%- if block.settings.product_count != blank -%}
-                      <span class="sbr-panel-count">({{ block.settings.product_count }})</span>
-                    {%- endif -%}
-                  </h3>
-                </div>
-              {%- if block.settings.collection_link != blank -%}
-                <a
-                  href="{{ block.settings.collection_link }}{% if block.settings.collection_link contains '?' %}&{% else %}?{% endif %}tab={{ block.settings.region_name | handleize }}"
-                  class="sbr-panel-btn"
-                >
-                  {{ block.settings.button_label | default: 'Explore Now' }}
-                </a>
+          {%- if region.western_ghats_map_copy != blank or region.kerala_map_copy != blank -%}
+            <figcaption class="sbr-map-copy sbr-map-copy--variants">
+              {%- if region.western_ghats_map_copy != blank and region.map_copy_variant != 'kerala' -%}
+                <p>
+                  {%- if region.map_copy_variant == 'both' -%}<strong>Western Ghats</strong>{%- endif -%}
+                  {{ region.western_ghats_map_copy | escape }}
+                </p>
               {%- endif -%}
-              </div>
-
-              {%- if block.settings.description != blank -%}
-                <p class="sbr-panel-desc">{{ block.settings.description }}</p>
+              {%- if region.kerala_map_copy != blank and region.map_copy_variant != 'western_ghats' -%}
+                <p>
+                  {%- if region.map_copy_variant == 'both' -%}<strong>Kerala</strong>{%- endif -%}
+                  {{ region.kerala_map_copy | escape }}
+                </p>
               {%- endif -%}
+            </figcaption>
+          {%- elsif region.map_copy != blank -%}
+            <figcaption class="sbr-map-copy">{{ region.map_copy | escape }}</figcaption>
+          {%- endif -%}
+        </figure>
 
-              {%- if block.settings.tags != blank -%}
-                <div class="sbr-panel-tags">
-                  {%- assign tags = block.settings.tags | split: ',' -%}
-                  {%- for tag in tags -%}
-                    <span class="sbr-panel-tag">{{ tag | strip }}</span>
-                    {%- unless forloop.last -%}<span class="sbr-tag-sep">|</span>{%- endunless -%}
-                  {%- endfor -%}
-                </div>
+        <div
+          class="sbr-info-card"
+          style="--card-bg: {{ region.card_bg_desktop }}; --card-bg-mobile: {{ region.card_bg_mobile }};"
+        >
+          <div class="sbr-card-top">
+            <div class="sbr-card-title-wrap">
+              <h3 class="sbr-panel-title">{{ region.region_name | escape }}</h3>
+              {%- if region.product_count != blank -%}
+                <p class="sbr-panel-count">({{ region.product_count | escape }})</p>
               {%- endif -%}
-
             </div>
+            {%- if region.collection_link != blank -%}
+              <a href="{{ region.collection_link | escape }}" class="sbr-panel-btn">
+                {{ region.button_label | default: 'Explore Now' | escape }}
+              </a>
+            {%- endif -%}
           </div>
-
+          {%- if region.description != blank -%}
+            <p class="sbr-panel-desc">{{ region.description | escape }}</p>
+          {%- endif -%}
+          {%- if region.tags != blank -%}
+            <p class="sbr-panel-tags">{{ region.tags | escape }}</p>
+          {%- endif -%}
         </div>
       </div>
+      {%- assign slide_count = slide_count | plus: 1 -%}
     {%- endfor -%}
 
-    <!-- Arrows -->
-    <button class="sbr-arrow sbr-arrow--prev" id="sbr-prev-{{ section.id }}" aria-label="Previous">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M12.5 15L7.5 10L12.5 5" stroke="black" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </button>
-    <button class="sbr-arrow sbr-arrow--next" id="sbr-next-{{ section.id }}" aria-label="Next">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M7.5 15L12.5 10L7.5 5" stroke="black" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </button>
-
-    <!-- Dots -->
-    {%- if section.blocks.size > 1 -%}
-      <div class="sbr-dots" id="sbr-dots-{{ section.id }}">
-        {%- for block in section.blocks -%}
-          <button
-            class="sbr-dot{% if forloop.first %} active{% endif %}"
-            data-index="{{ forloop.index0 }}"
-            aria-label="Go to {{ block.settings.region_name }}"
-          ></button>
-        {%- endfor -%}
-      </div>
+    {%- if slide_count > 1 -%}
+      <button class="sbr-arrow sbr-arrow--prev" type="button" data-step="-1" aria-label="Previous region" hidden>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <button class="sbr-arrow sbr-arrow--next" type="button" data-step="1" aria-label="Next region" hidden>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <span class="visually-hidden" role="status"></span>
     {%- endif -%}
-
-  </div>
+  </shop-by-region-carousel>
 </div>
 
-<script>
-(function () {
-  var sliderId = 'sbr-slider-{{ section.id }}';
-  var prevBtn  = document.getElementById('sbr-prev-{{ section.id }}');
-  var nextBtn  = document.getElementById('sbr-next-{{ section.id }}');
-  var dotsWrap = document.getElementById('sbr-dots-{{ section.id }}');
-  var allSlides = Array.from(document.querySelectorAll('#' + sliderId + ' > .sbr-slide'));
-  var dots     = dotsWrap ? Array.from(dotsWrap.querySelectorAll('.sbr-dot')) : [];
-  var current  = 0;
+{% javascript %}
+  if (!customElements.get('shop-by-region-carousel')) {
+    customElements.define('shop-by-region-carousel', class extends HTMLElement {
+      connectedCallback() {
+        this.slides = Array.from(this.querySelectorAll('[data-slide]'));
+        this.current = this.slides.findIndex((slide) => !slide.hidden);
+        this.status = this.querySelector('[role="status"]');
+        this.querySelectorAll('[data-step]').forEach((button) => { button.hidden = false; });
+        this.addEventListener('click', this);
+        this.addEventListener('shopify:block:select', this);
+      }
 
-  function getVisibleSlides() {
-    return allSlides.filter(function(slide) {
-      var v = slide.dataset.visibility || 'both';
-      var isMobile = window.innerWidth <= 600;
-      if (v === 'desktop' && isMobile) return false;
-      if (v === 'mobile' && !isMobile) return false;
-      return true;
+      handleEvent(event) {
+        if (event.type === 'shopify:block:select') {
+          const index = this.slides.indexOf(event.target.closest('[data-slide]'));
+          if (index >= 0) this.show(index);
+          return;
+        }
+
+        const button = event.target.closest('[data-step]');
+        if (button) {
+          this.show((this.current + Number(button.dataset.step) + this.slides.length) % this.slides.length);
+        }
+      }
+
+      show(index) {
+        this.slides[this.current].hidden = true;
+        this.current = index;
+        this.slides[index].hidden = false;
+        if (this.status) this.status.textContent = this.slides[index].querySelector('h3').textContent;
+      }
     });
   }
-
-  function goTo(idx) {
-    var visible = getVisibleSlides();
-    if (!visible.length) return;
-
-    visible[current] && visible[current].classList.add('sbr-slide--hidden');
-    if (dots[current]) dots[current].classList.remove('active');
-
-    current = (idx + visible.length) % visible.length;
-
-    visible[current].classList.remove('sbr-slide--hidden');
-    if (dots[current]) dots[current].classList.add('active');
-  }
-
-  function init() {
-    var visible = getVisibleSlides();
-    allSlides.forEach(function(s) { s.classList.add('sbr-slide--hidden'); });
-    if (visible[0]) visible[0].classList.remove('sbr-slide--hidden');
-    current = 0;
-    if (dots[0]) {
-      dots.forEach(function(d) { d.classList.remove('active'); });
-      dots[0].classList.add('active');
-    }
-  }
-
-  if (prevBtn) prevBtn.addEventListener('click', function () { goTo(current - 1); });
-  if (nextBtn) nextBtn.addEventListener('click', function () { goTo(current + 1); });
-
-  dots.forEach(function (dot) {
-    dot.addEventListener('click', function () {
-      goTo(parseInt(dot.dataset.index, 10));
-    });
-  });
-
-  init();
-  window.addEventListener('resize', init);
-})();
-
-function goTo(idx) {
-  var visible = getVisibleSlides();
-  if (!visible.length) return;
-
-  visible[current] && visible[current].classList.add('sbr-slide--hidden');
-  if (dots[current]) dots[current].classList.remove('active');
-
-  current = (idx + visible.length) % visible.length;
-
-  visible[current].classList.remove('sbr-slide--hidden');
-  if (dots[current]) dots[current].classList.add('active');
-
-  // ── Re-trigger card animation ──
-  var card = visible[current].querySelector('.sbr-info-card');
-  if (card) {
-    card.style.animation = 'none';
-    card.offsetHeight; /* force reflow */
-    card.style.animation = '';
-  }
-}
-</script>
+{% endjavascript %}
 
 {% schema %}
 {
@@ -231,44 +174,66 @@ function goTo(idx) {
       "name": "Region",
       "settings": [
         {
-          "type": "select",
-          "id": "visibility",
-          "label": "Show On",
-          "default": "both",
-          "options": [
-            { "value": "both",    "label": "Desktop + Mobile" },
-            { "value": "desktop", "label": "Desktop Only" },
-            { "value": "mobile",  "label": "Mobile Only" }
-          ]
+          "type": "checkbox",
+          "id": "show_in_slider",
+          "label": "Show in carousel",
+          "default": true
         },
         {
           "type": "image_picker",
           "id": "map_image",
-          "label": "Map image (with pin already marked on it)"
+          "label": "Map with region highlighted"
+        },
+        {
+          "type": "image_picker",
+          "id": "map_image_mobile",
+          "label": "Mobile crop of the same highlighted region"
         },
         {
           "type": "text",
           "id": "region_name",
-          "label": "Region name",
-          "default": "Ladakh"
+          "label": "Region name"
         },
         {
           "type": "text",
           "id": "product_count",
-          "label": "Product count",
-          "default": "30+ Products"
+          "label": "Map factoid (e.g. altitude)"
         },
         {
           "type": "textarea",
           "id": "description",
-          "label": "Description",
-          "default": "We source directly from the hills, bringing authentic products straight from local artisans to you."
+          "label": "Description"
+        },
+        {
+          "type": "textarea",
+          "id": "map_copy",
+          "label": "Map copy"
+        },
+        {
+          "type": "textarea",
+          "id": "western_ghats_map_copy",
+          "label": "Map copy for Western Ghats"
+        },
+        {
+          "type": "textarea",
+          "id": "kerala_map_copy",
+          "label": "Map copy for Kerala"
+        },
+        {
+          "type": "select",
+          "id": "map_copy_variant",
+          "label": "Kerala/Western Ghats map copy to display",
+          "default": "both",
+          "options": [
+            { "value": "both", "label": "Both variants" },
+            { "value": "western_ghats", "label": "Western Ghats" },
+            { "value": "kerala", "label": "Kerala" }
+          ]
         },
         {
           "type": "text",
           "id": "tags",
-          "label": "Tags (comma separated)",
-          "default": "Authentic, Pure, Wholesome"
+          "label": "Descriptors"
         },
         {
           "type": "url",
@@ -298,75 +263,7 @@ function goTo(idx) {
   ],
   "presets": [
     {
-      "name": "Shop By Region",
-      "blocks": [
-        {
-          "type": "region",
-          "settings": {
-            "region_name": "Ladakh",
-            "product_count": "30+ Products",
-            "description": "We source directly from the hills, bringing authentic products straight from local artisans to you.",
-            "tags": "Authentic, Pure, Wholesome",
-            "button_label": "Explore Now",
-            "visibility": "both"
-          }
-        },
-        {
-          "type": "region",
-          "settings": {
-            "region_name": "Jammu & Kashmir",
-            "product_count": "20+ Products",
-            "description": "Premium saffron and dry fruits sourced from the Kashmir valley.",
-            "tags": "Saffron, Dry Fruits, Premium",
-            "button_label": "Explore Now",
-            "visibility": "both"
-          }
-        },
-        {
-          "type": "region",
-          "settings": {
-            "region_name": "Himachal Pradesh",
-            "product_count": "25+ Products",
-            "description": "Fresh mountain produce from the valleys of Himachal.",
-            "tags": "Fresh, Natural, Mountain",
-            "button_label": "Explore Now",
-            "visibility": "both"
-          }
-        },
-        {
-          "type": "region",
-          "settings": {
-            "region_name": "Uttarakhand",
-            "product_count": "15+ Products",
-            "description": "Organic herbs and spices from the Himalayan foothills.",
-            "tags": "Organic, Herbs, Spices",
-            "button_label": "Explore Now",
-            "visibility": "both"
-          }
-        },
-        {
-          "type": "region",
-          "settings": {
-            "region_name": "Meghalaya",
-            "product_count": "10+ Products",
-            "description": "Exotic produce from the wettest region of India.",
-            "tags": "Exotic, Forest, Pure",
-            "button_label": "Explore Now",
-            "visibility": "both"
-          }
-        },
-        {
-          "type": "region",
-          "settings": {
-            "region_name": "Nagaland",
-            "product_count": "10+ Products",
-            "description": "Traditional tribal foods and spices from Nagaland.",
-            "tags": "Tribal, Spicy, Traditional",
-            "button_label": "Explore Now",
-            "visibility": "both"
-          }
-        }
-      ]
+      "name": "Shop By Region"
     }
   ]
 }

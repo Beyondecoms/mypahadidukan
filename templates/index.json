@@ -246,139 +246,10 @@
     "map_slider_pBYB94": {
       "type": "map-slider",
       "blocks": {
-        "region_yqxmaw": {
-          "type": "region",
-          "name": "Ladakh mb",
-          "settings": {
-            "visibility": "mobile",
-            "map_image": "shopify://shop_images/Ladakh_e7391e7c-e185-40d9-b582-ccd0a23a59b7.png",
-            "region_name": "Ladakh",
-            "product_count": "11,500 ft",
-            "description": "India’s coldest desert, where shilajit seeps from the rock and apricots dry in the sun.\n\nChuli apricots, dried the old way; seabuckthorn, so tart it stings the back of your tongue.",
-            "tags": "Sundried • Mineral-rich • Wild",
-            "collection_link": "shopify://collections/ladakh",
-            "button_label": "Explore Now",
-            "card_bg_desktop": "#8b4513",
-            "card_bg_mobile": "#1e3a2f"
-          }
-        },
-        "region_xeRp6q": {
-          "type": "region",
-          "name": "Jammu & Kashmir mb",
-          "settings": {
-            "visibility": "mobile",
-            "map_image": "shopify://shop_images/JNK_1bfb2046-02b7-4905-ae4f-a6cf2e21dd38.png",
-            "region_name": "Jammu & Kashmir",
-            "product_count": "6,070 ft",
-            "description": "Almonds from Kashmir's orchards, saffron from its fields, chilli powder red enough to stain your hands.\nWhere saffron, kahwa, and cold-weather harvests have fed kitchens for generations.",
-            "tags": "Fiery • Nutty • Bittersweet",
-            "collection_link": "shopify://collections/kashmir",
-            "button_label": "Explore Now",
-            "card_bg_desktop": "#025b4e",
-            "card_bg_mobile": "#1e3a2f"
-          }
-        },
-        "region_LdC8yn": {
-          "type": "region",
-          "name": "Himachal Pradesh mb",
-          "settings": {
-            "visibility": "mobile",
-            "map_image": "shopify://shop_images/HP_27a2ffbf-9970-4ad9-9996-0fc24eeb5aac.png",
-            "region_name": "Himachal Pradesh",
-            "product_count": "9,413 ft",
-            "description": "Apples, apricots, plums picked first, then jammed, jarred, and spooned into honey right after.\nRajma on the stove, jam on the shelf, honey somewhere within reach. Himachal, basically.",
-            "tags": "Amber • Fruity • Iron-rich",
-            "collection_link": "shopify://collections/himachal-pradesh",
-            "button_label": "Explore Now",
-            "card_bg_desktop": "#8b4513",
-            "card_bg_mobile": "#1e3a2f"
-          }
-        },
-        "region_RiY6RJ": {
-          "type": "region",
-          "name": "Uttarkhand mb",
-          "settings": {
-            "visibility": "mobile",
-            "map_image": "shopify://shop_images/UTT.png",
-            "region_name": "Uttarkhand",
-            "product_count": "6,896 ft",
-            "description": "Nobody planted this - buransh flowers, wild millets, forest honey; all of it just grew.\nBuransh, red rice, horsegram, lion's mane. One state, oddly good at everything.",
-            "tags": "Calming • Floral • Herbal",
-            "collection_link": "shopify://collections/best-selling",
-            "button_label": "Explore Now",
-            "card_bg_desktop": "#025b4e",
-            "card_bg_mobile": "#1e3a2f"
-          }
-        },
-        "region_jEqqVp": {
-          "type": "region",
-          "name": "Sikkim mb",
-          "settings": {
-            "visibility": "mobile",
-            "map_image": "shopify://shop_images/SK.png",
-            "region_name": "Bhutan",
-            "product_count": "12,415 ft",
-            "description": "One black cardamom pod from here, and suddenly the pot smells like someone's coming home.\nEverything Sikkim grows, it grows patiently. The black cardamom is proof you can taste.",
-            "tags": "Woodsmoked • Earthy • Nostalgic",
-            "collection_link": "shopify://collections/sikkim",
-            "button_label": "Explore Now",
-            "card_bg_desktop": "#8b4513",
-            "card_bg_mobile": "#1e3a2f"
-          }
-        },
-        "region_QqAWkR": {
-          "type": "region",
-          "name": "Nagaland mb",
-          "settings": {
-            "visibility": "mobile",
-            "map_image": "shopify://shop_images/NL.png",
-            "region_name": "Nagaland",
-            "product_count": "6,000 ft",
-            "description": "Putka honey is sour, runny, and unlike any honey you've had. That's the point.\nPutka honey for those who like surprises, wild cherry and apple honey for those who don't.",
-            "tags": "Sour • Silky • Dense",
-            "collection_link": "shopify://collections/nagaland",
-            "button_label": "Explore Now",
-            "card_bg_desktop": "#8b4513",
-            "card_bg_mobile": "#1e3a2f"
-          }
-        },
-        "region_e9rAeM": {
-          "type": "region",
-          "name": "Meghalaya mb",
-          "settings": {
-            "visibility": "mobile",
-            "map_image": "shopify://shop_images/ML.png",
-            "region_name": "Meghalaya",
-            "product_count": "4,900 ft",
-            "description": "Lakadong turmeric, Ing Makhir ginger, Cassia cinnamon, Pippali pepper - four spices that don't do subtle.\nYour turmeric is 3% curcumin. Lakadong starts at 12. Your ginger? Ing Makhir outdoes it entirely.",
-            "tags": "Zingy • Anti-inflammatory • Pungent",
-            "collection_link": "shopify://collections/bhutan",
-            "button_label": "Explore Now",
-            "card_bg_desktop": "#025b4e",
-            "card_bg_mobile": "#1e3a2f"
-          }
-        },
-        "region_6RWRB6": {
-          "type": "region",
-          "name": "western ghat mb",
-          "settings": {
-            "visibility": "mobile",
-            "map_image": "shopify://shop_images/W_GHATS.png",
-            "region_name": "Western Ghats",
-            "product_count": "3,000 ft",
-            "description": "India's oldest forest has been perfecting jasmine since before the Himalayas existed.\n150 million years of forest, distilled into jasmine, rose, and wild basil.",
-            "tags": "Hydrating • Flower-pressed • Artisanal",
-            "collection_link": "shopify://collections/western-ghats",
-            "button_label": "Explore Now",
-            "card_bg_desktop": "#8b4513",
-            "card_bg_mobile": "#1e3a2f"
-          }
-        },
         "region_nnt8kd": {
           "type": "region",
           "name": "Ladakh",
           "settings": {
-            "visibility": "desktop",
             "map_image": "shopify://shop_images/Ladakh_c71f617c-51ee-41db-a4eb-b8b4128a8847.jpg",
             "region_name": "Ladakh",
             "product_count": "11,500 ft",
@@ -387,14 +258,15 @@
             "collection_link": "shopify://collections/ladakh",
             "button_label": "Explore Now",
             "card_bg_desktop": "#8b4513",
-            "card_bg_mobile": "#1e3a2f"
+            "card_bg_mobile": "#1e3a2f",
+            "map_image_mobile": "shopify://shop_images/Ladakh_e7391e7c-e185-40d9-b582-ccd0a23a59b7.png",
+            "map_copy": "Barren peaks, frozen rivers, air too thin to soften the sun."
           }
         },
         "region_QFr8Db": {
           "type": "region",
           "name": "Jammu & Kashmir",
           "settings": {
-            "visibility": "desktop",
             "map_image": "shopify://shop_images/JNK.jpg",
             "region_name": "Jammu & Kashmir",
             "product_count": "6,070 ft",
@@ -403,14 +275,15 @@
             "collection_link": "shopify://collections/kashmir",
             "button_label": "Explore Now",
             "card_bg_desktop": "#025b4e",
-            "card_bg_mobile": "#1e3a2f"
+            "card_bg_mobile": "#1e3a2f",
+            "map_image_mobile": "shopify://shop_images/JNK_1bfb2046-02b7-4905-ae4f-a6cf2e21dd38.png",
+            "map_copy": "Understand Jammu & Kashmir through what it grows, brews, and cooks."
           }
         },
         "region_JHb9G7": {
           "type": "region",
           "name": "Himachal Pradesh",
           "settings": {
-            "visibility": "desktop",
             "map_image": "shopify://shop_images/HP.jpg",
             "region_name": "Himachal Pradesh",
             "product_count": "9,413 ft",
@@ -419,14 +292,15 @@
             "collection_link": "shopify://collections/himachal-pradesh",
             "button_label": "Explore Now",
             "card_bg_desktop": "#8b4513",
-            "card_bg_mobile": "#1e3a2f"
+            "card_bg_mobile": "#1e3a2f",
+            "map_image_mobile": "shopify://shop_images/HP_27a2ffbf-9970-4ad9-9996-0fc24eeb5aac.png",
+            "map_copy": "Where entire hillsides are shaped like staircases for fruit."
           }
         },
         "region_QKwQTH": {
           "type": "region",
           "name": "Uttarakhand",
           "settings": {
-            "visibility": "desktop",
             "map_image": "shopify://shop_images/UTT.jpg",
             "region_name": "Uttarakhand",
             "product_count": "6,896 ft",
@@ -435,14 +309,15 @@
             "collection_link": "shopify://collections/uttarakhand",
             "button_label": "Explore Now",
             "card_bg_desktop": "#025b4e",
-            "card_bg_mobile": "#1e3a2f"
+            "card_bg_mobile": "#1e3a2f",
+            "map_image_mobile": "shopify://shop_images/UTT.png",
+            "map_copy": "Somewhere in these mountains, the Ganga takes its first breath."
           }
         },
         "region_CQ7DcF": {
           "type": "region",
-          "name": "Sikkim ",
+          "name": "Sikkim",
           "settings": {
-            "visibility": "desktop",
             "map_image": "shopify://shop_images/SK.jpg",
             "region_name": "Sikkim",
             "product_count": "12,415 ft",
@@ -451,14 +326,15 @@
             "collection_link": "shopify://collections/sikkim",
             "button_label": "Explore Now",
             "card_bg_desktop": "#8b4513",
-            "card_bg_mobile": "#1e3a2f"
+            "card_bg_mobile": "#1e3a2f",
+            "map_image_mobile": "shopify://shop_images/SK.png",
+            "map_copy": "First fully organic state on Earth. No asterisk needed."
           }
         },
         "region_HWPNLh": {
           "type": "region",
           "name": "Meghalaya",
           "settings": {
-            "visibility": "desktop",
             "map_image": "shopify://shop_images/ML_1.jpg",
             "region_name": "Meghalaya",
             "product_count": "4,900 ft",
@@ -467,14 +343,15 @@
             "collection_link": "shopify://collections/meghalaya",
             "button_label": "Explore Now",
             "card_bg_desktop": "#025b4e",
-            "card_bg_mobile": "#1e3a2f"
+            "card_bg_mobile": "#1e3a2f",
+            "map_image_mobile": "shopify://shop_images/ML.png",
+            "map_copy": "Ri Khasi, Ri Pnar, Ri Garo (land of the Khasi, Pnar, and Garo)."
           }
         },
         "region_EL9eUa": {
           "type": "region",
           "name": "Nagaland",
           "settings": {
-            "visibility": "desktop",
             "map_image": "shopify://shop_images/NL.jpg",
             "region_name": "Nagaland",
             "product_count": "6,000 ft",
@@ -483,35 +360,33 @@
             "collection_link": "shopify://collections/nagaland",
             "button_label": "Explore Now",
             "card_bg_desktop": "#8b4513",
-            "card_bg_mobile": "#1e3a2f"
+            "card_bg_mobile": "#1e3a2f",
+            "map_image_mobile": "shopify://shop_images/NL.png",
+            "map_copy": "Seventeen tribes, and a food culture the rest of India barely knows."
           }
         },
         "region_jEVtqd": {
           "type": "region",
-          "name": "Kerala",
+          "name": "Kerala/Western Ghats",
           "settings": {
-            "visibility": "desktop",
             "map_image": "shopify://shop_images/W_GHATS.jpg",
-            "region_name": "Western Ghats",
+            "region_name": "Kerala/Western Ghats",
             "product_count": "3,000 ft",
             "description": "India's oldest forest has been perfecting jasmine since before the Himalayas existed.\n150 million years of forest, distilled into jasmine, rose, and wild basil.",
             "tags": "Hydrating • Flower-pressed • Artisanal",
+            "western_ghats_map_copy": "The wall that catches the monsoon for all of South India.\nOne of the eight hottest biodiversity hotspots on earth.",
+            "kerala_map_copy": "God's Own Country. Stand in the rain, and you'll agree.\nForty-four rivers, nine hundred kilometres of water, one state.",
+            "map_copy_variant": "both",
             "collection_link": "shopify://collections/western-ghats",
             "button_label": "Explore Now",
             "card_bg_desktop": "#025b4e",
-            "card_bg_mobile": "#1e3a2f"
+            "card_bg_mobile": "#1e3a2f",
+            "map_image_mobile": "shopify://shop_images/W_GHATS.png",
+            "show_in_slider": true
           }
         }
       },
       "block_order": [
-        "region_yqxmaw",
-        "region_xeRp6q",
-        "region_LdC8yn",
-        "region_RiY6RJ",
-        "region_jEqqVp",
-        "region_QqAWkR",
-        "region_e9rAeM",
-        "region_6RWRB6",
         "region_nnt8kd",
         "region_QFr8Db",
         "region_JHb9G7",
