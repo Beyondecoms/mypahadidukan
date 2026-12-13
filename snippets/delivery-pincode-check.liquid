@@ -1,7 +1,8 @@
 {%- comment -%}
   Pincode delivery check, shown under Buy It Now on the product page.
-  Shows "Delivers to <pincode> in <DELIVERY_TIME>" (set in the script) only for
-  pincodes Shiprocket marks serviceable (assets/delivery-pincodes.json). Any
+  Shows "Delivers to <pincode> in <min>–<max> days" only for pincodes Shiprocket
+  marks serviceable (assets/delivery-pincodes.json). The days are Shiprocket's
+  min_days and max_days for that pincode plus one (EXTRA_DAYS in the script). Any
   other pincode is told we don't deliver there, so a mistyped pincode never
   gets a delivery time.
 
