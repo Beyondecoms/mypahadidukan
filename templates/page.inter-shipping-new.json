@@ -138,7 +138,7 @@
         "image_row_BreGaP": {
           "type": "image_row",
           "settings": {
-            "image_1": "shopify://shop_images/international_1.jpg",
+            "image_1": "shopify://shop_images/Screenshot_2026-12-14_at_3.55.40_PM_65a45c7e-c3a3-4d4f-b5eb-7c947230ae25.png",
             "image_1_alt": "Select the international shipping option at the top of checkout.",
             "image_2": "shopify://shop_images/steps_international_orders_1.jpg",
             "image_2_alt": "Fill in the contact and delivery form, then scroll to payment.",
@@ -185,7 +185,7 @@
         "image_row_3TPBUD": {
           "type": "image_row",
           "settings": {
-            "image_1": "shopify://shop_images/international_1.jpg",
+            "image_1": "shopify://shop_images/Screenshot_2026-12-14_at_3.55.40_PM_65a45c7e-c3a3-4d4f-b5eb-7c947230ae25.png",
             "image_1_alt": "Select the international shipping option at the top of checkout.",
             "image_2": "shopify://shop_images/steps_international_orders_2.jpg",
             "image_2_alt": "Select Cashfree Payment and click Pay Now.",
@@ -197,7 +197,7 @@
           "type": "footer_text",
           "settings": {
             "bold_text": "Alternatively, you can make a direct transfer and save on extra Paypal charges",
-            "light_text": "Select Bank Transfer at checkout and share your transaction ID or a payment screenshot within 48 hours of placing your order. You can send it via <a href=\"https://api.whatsapp.com/send/?phone=918428611319&amp;text&amp;type=phone_number&amp;app_absent=0\" target=\"_blank\" rel=\"noopener\">WhatsApp</a> or email <a href=\"mailto:orders@mypahadidukan.com\">orders@mypahadidukan.com</a>."
+            "light_text": "Select Bank Transfer at checkout and share your transaction ID or a payment screenshot within 48 hours of placing your order. You can send it via <a href=\"https://api.whatsapp.com/send/?phone=918428611319&text&type=phone_number&app_absent=0\" target=\"_blank\" rel=\"noopener\">WhatsApp</a> or email <a href=\"mailto:support@mypahadidukan.com\">support@mypahadidukan.com</a>."
           }
         }
       },
