@@ -47,6 +47,7 @@
           "settings": {
             "title": "Himachal Pradesh",
             "image": "shopify:\/\/shop_images\/b40f3ed07a5fc07a74bb70106165e3d887a5b1cd_1.png",
+            "image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0746\/0952\/5042\/files\/HIMACHAL.png?v=1797308839",
             "collection": "himachal-pradesh"
           }
         },
@@ -55,6 +56,7 @@
           "settings": {
             "title": "Uttrakhand",
             "image": "shopify:\/\/shop_images\/147663201bcf6597a8abbb2fe63a42895f7113f3.png",
+            "image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0746\/0952\/5042\/files\/UK.png?v=1797308839",
             "collection": "uttarakhand"
           }
         },
@@ -63,6 +65,7 @@
           "settings": {
             "title": "Jammu & Kashmir",
             "image": "shopify:\/\/shop_images\/2c4cb26bfb9ee6353974aa78ac01297ae1769632.png",
+            "image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0746\/0952\/5042\/files\/KASHMIR.png?v=1797308839",
             "collection": "kashmir"
           }
         },
@@ -71,6 +74,7 @@
           "settings": {
             "title": "Sikkim",
             "image": "shopify:\/\/shop_images\/c6a3098c171d71a88b080e919d2eace878478002.png",
+            "image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0746\/0952\/5042\/files\/SIKKIM.png?v=1797308839",
             "collection": "sikkim"
           }
         },
@@ -79,6 +83,7 @@
           "settings": {
             "title": "Nagaland",
             "image": "shopify:\/\/shop_images\/53983801b69b0b1147cfbf70491b3596e8d9526f.png",
+            "image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0746\/0952\/5042\/files\/NAGALAND.png?v=1797308839",
             "collection": "nagaland"
           }
         },
@@ -87,6 +92,7 @@
           "settings": {
             "title": "Meghlaya",
             "image": "shopify:\/\/shop_images\/3c2295ffd765250750faee0c56b8273f5b4dc39d.png",
+            "image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0746\/0952\/5042\/files\/MEGHALAYA.png?v=1797308839",
             "collection": "meghalaya"
           }
         },
@@ -95,7 +101,35 @@
           "settings": {
             "title": "Ladakh",
             "image": "shopify:\/\/shop_images\/b5f55731262eaeff186b0cfb0c609671ffda281f_1_cfb30d6b-4a3c-4ee8-953d-ee449cf4243c.png",
+            "image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0746\/0952\/5042\/files\/LADAKH_aab6f0a6-016c-41cf-ab89-2586a96366c2.png?v=1797308839",
             "collection": "ladakh"
+          }
+        },
+        "collection_tab_bhutan": {
+          "type": "collection_tab",
+          "settings": {
+            "title": "Bhutan",
+            "image": "",
+            "image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0746\/0952\/5042\/files\/BHUTAN.png?v=1797308839",
+            "collection": "bhutan"
+          }
+        },
+        "collection_tab_western_ghats": {
+          "type": "collection_tab",
+          "settings": {
+            "title": "Western Ghats",
+            "image": "",
+            "image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0746\/0952\/5042\/files\/WESTERN_GHATS.png?v=1797308839",
+            "collection": "western-ghats"
+          }
+        },
+        "collection_tab_darjeeling": {
+          "type": "collection_tab",
+          "settings": {
+            "title": "Darjeeling",
+            "image": "",
+            "image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0746\/0952\/5042\/files\/Darjeeling.png?v=1797308840",
+            "collection": "darjeeling"
           }
         }
       },
@@ -106,7 +140,10 @@
         "collection_tab_i9DeJy",
         "collection_tab_wXLCkj",
         "collection_tab_U7WUJL",
-        "collection_tab_WgDF49"
+        "collection_tab_WgDF49",
+        "collection_tab_bhutan",
+        "collection_tab_western_ghats",
+        "collection_tab_darjeeling"
       ],
       "settings": {}
     },
