@@ -3,8 +3,11 @@
 /* ── Drawer shell ── */
 .nc-drawer {
   position: fixed; inset: 0; z-index: 9999; pointer-events: none;
-  display: none !important;
+  visibility: hidden; transition: visibility 0s 0.35s;
 }
+.nc-drawer.is-open { visibility: visible; transition-delay: 0s; }
+/* Never show two carts: hide this one if the YourToken app's drawer is on the page. */
+body:has(#yt-cart-shell-drawer) .nc-drawer { display: none !important; }
 .nc-overlay {
   position: absolute; inset: 0;
   background: rgba(0,0,0,0.45);

@@ -12,7 +12,8 @@
 {%- assign total_original = 0 -%}
 {%- for item in cart.items -%}
   {%- assign item_orig = item.variant.compare_at_price | default: item.original_price -%}
-  {%- assign total_original = total_original | plus: item_orig | times: item.quantity -%}
+  {%- assign item_orig_total = item_orig | times: item.quantity -%}
+  {%- assign total_original = total_original | plus: item_orig_total -%}
 {%- endfor -%}
 {%- assign total_discount = total_original | minus: cart.total_price -%}
 
@@ -22,6 +23,18 @@
 {%- endcomment -%}
 {%- assign cart_has_stock_issue = false -%}
 
+{%- comment -%}
+  India uses the YourToken app's cart, so this drawer isn't loaded there at all.
+  YourToken doesn't load for other countries yet; until it does, this drawer is their cart,
+  with Shopify's checkout instead of GoKwik. The styles and scripts above, and the header
+  cart count in the script below, are needed in every country.
+{%- endcomment -%}
+{%- assign use_fallback_cart = false -%}
+{%- if localization.country.iso_code != 'IN' -%}
+  {%- assign use_fallback_cart = true -%}
+{%- endif -%}
+
+{%- if use_fallback_cart -%}
 <div class="nc-drawer" id="nc-cart-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Shopping cart">
 
   <div class="nc-overlay" id="nc-overlay"></div>
@@ -321,10 +334,11 @@
                 {{ cart.total_price | money }}
               </span>
             </div>
-            {% comment %} <button type="button" class="nc-btn nc-btn--primary shopifycheckoutbtn" id="nc-checkout-btn" onclick="window.location.href='/checkout'">
-              Place Order
-            </button> {% endcomment %}
-             {% render 'gokwik-checkout' %}
+            {%- comment -%}
+              No "shopifycheckoutbtn" class: gokwik.liquid hides that class for visitors located in India,
+              whatever country they picked.
+            {%- endcomment -%}
+            <a href="/checkout" class="nc-btn nc-btn--primary">{{ 'sections.cart.checkout' | t }}</a>
           {%- endif -%}
         </div>
 
@@ -352,11 +366,13 @@
   ];
   window.ncCartBannerUrl = {{ settings.cart_banner_image | img_url: 'master' | json }};
 </script>
+{%- endif -%}
 
 <script>
 (function () {
   'use strict';
 
+  {%- if use_fallback_cart %}
   /* ────────────────────────────────────────────────────────────────────
      PATCH CartDrawerItems AFTER cart.js defines it.
      Fixes three issues:
@@ -473,6 +489,7 @@
     }
   });
   document.addEventListener('cart:open', openDrawer);
+  {%- endif %}
 
   /* ──────────────────────────────────────────────────────────────────
      PubSub listener — fires AFTER the theme's CartItems has already
@@ -554,6 +571,7 @@ if (!registerCartUpdateListener()) {
     return '₹' + (cents / 100).toLocaleString('en-IN', { maximumFractionDigits: 0 });
   }
 
+  {%- if use_fallback_cart %}
   /* ── FBT add-to-cart ── */
   document.addEventListener('click', function (e) {
     var btn = e.target.closest('.nc-fbt__add-btn');
@@ -661,5 +679,6 @@ if (!registerCartUpdateListener()) {
         .catch(function () {});
     }).observe(drawerContent, { childList: true, subtree: true });
   }
+  {%- endif %}
 }());
 </script>
