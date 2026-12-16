@@ -3,6 +3,37 @@
 <section class="collection-tabs">
   <div class="tabs-wrapper">
 
+    {%- liquid
+      assign banner_desktop = collection.metafields.custom.collection_banner_desktop.value | default: collection.metafields.custom.collection_banner_desktop
+      assign banner_mobile = collection.metafields.custom.collection_banner_mobile.value | default: collection.metafields.custom.collection_banner_mobile
+      assign banner_alt = collection.title | escape
+    -%}
+    {%- if banner_desktop != blank or banner_mobile != blank -%}
+      <div class="collection-custom-banner">
+        {%- if banner_desktop != blank -%}
+          {{ banner_desktop | image_url: width: 1800 | image_tag:
+            loading: 'eager',
+            fetchpriority: 'high',
+            alt: banner_alt,
+            class: 'collection-custom-banner__img collection-custom-banner__img--desktop',
+            widths: '750, 1100, 1400, 1800',
+            sizes: '(min-width: 750px) min(1400px, calc(100vw - 80px)), 100vw'
+          }}
+        {%- endif -%}
+        {%- assign mobile_img = banner_mobile | default: banner_desktop -%}
+        {%- if mobile_img != blank -%}
+          {{ mobile_img | image_url: width: 1000 | image_tag:
+            loading: 'eager',
+            fetchpriority: 'high',
+            alt: banner_alt,
+            class: 'collection-custom-banner__img collection-custom-banner__img--mobile',
+            widths: '375, 550, 750, 1000',
+            sizes: '100vw'
+          }}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
     <!-- Tabs Header -->
     {% render 'collection-tabs-header', section: section %}
 
