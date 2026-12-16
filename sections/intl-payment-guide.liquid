@@ -1,0 +1,285 @@
+{{ 'section-intl-shipping.css' | asset_url | stylesheet_tag }}
+
+{%- assign htag = section.settings.heading_tag | default: 'h2' -%}
+<div class="intl intl-guide" id="intl-guide-{{ section.id }}" style="--intl-bg: {{ section.settings.bg_color }};">
+  <div class="intl-wrap">
+    <div class="intl-guide__head">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="intl-eyebrow">{% render 'intl-mountain' %}<span>{{ section.settings.eyebrow }}</span></p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <{{ htag }} class="intl-h">{{ section.settings.heading }}</{{ htag }}>
+      {%- endif -%}
+      {%- if section.settings.intro != blank -%}
+        <div class="intl-guide__intro intl-copytext">{{ section.settings.intro }}</div>
+      {%- endif -%}
+    </div>
+
+    <div class="intl-tabs" role="tablist" aria-label="{{ section.settings.tabs_label | escape }}">
+      {%- assign first_method = true -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'method' -%}
+          {%- assign anchor = block.settings.anchor | default: block.id | remove: '#' | handleize -%}
+          <button
+            type="button"
+            class="intl-tab"
+            role="tab"
+            id="intl-tab-{{ block.id }}"
+            aria-controls="intl-panel-{{ block.id }}"
+            aria-selected="{% if first_method %}true{% else %}false{% endif %}"
+            tabindex="{% if first_method %}0{% else %}-1{% endif %}"
+            data-anchor="{{ anchor }}"
+            data-block-id="{{ block.id }}"
+          >{{ block.settings.label }}</button>
+          {%- assign first_method = false -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    {%- assign first_method = true -%}
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'method' -%}
+        <div
+          class="intl-panel"
+          role="tabpanel"
+          id="intl-panel-{{ block.id }}"
+          aria-labelledby="intl-tab-{{ block.id }}"
+          tabindex="0"
+          {% unless first_method %}hidden{% endunless %}
+          {{ block.shopify_attributes }}
+        >
+          {%- if block.settings.intro != blank -%}
+            <div class="intl-panel__intro intl-copytext">{{ block.settings.intro }}</div>
+          {%- endif -%}
+
+          {%- assign step_count = 0 -%}
+          {%- capture steps -%}
+            {%- for i in (1..3) -%}
+              {%- assign img_key = 'image_' | append: i -%}
+              {%- assign cap_key = 'caption_' | append: i -%}
+              {%- assign img = block.settings[img_key] -%}
+              {%- assign cap = block.settings[cap_key] -%}
+              {%- if img != blank or cap != blank -%}
+                {%- assign step_count = step_count | plus: 1 -%}
+                <li class="intl-step">
+                  <span class="intl-step__num" aria-hidden="true">{{ step_count }}</span>
+                  {%- if img != blank -%}
+                    <button
+                      type="button"
+                      class="intl-step__zoom"
+                      data-full="{{ img | image_url: width: 1600 }}"
+                      data-caption="{{ cap | escape }}"
+                      aria-label="{{ section.settings.zoom_label | escape }}: {{ cap | escape }}"
+                    >
+                      <span class="intl-step__screen">
+                        {{ img | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300, 450, 600, 900', sizes: '(min-width: 750px) 30vw, 82vw', alt: cap }}
+                      </span>
+                      <span class="intl-step__zoom-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                      </span>
+                    </button>
+                  {%- endif -%}
+                  <p class="intl-step__caption"><span class="intl-sr">{{ section.settings.step_label }} {{ step_count }}: </span>{{ cap }}</p>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endcapture -%}
+          {%- if step_count > 0 -%}
+            <ol class="intl-steps" role="list">{{ steps }}</ol>
+          {%- endif -%}
+
+          {%- if block.settings.show_bank -%}
+            <div class="intl-bank">
+              {%- if block.settings.bank_title != blank -%}
+                <h3 class="intl-bank__title">{{ block.settings.bank_title }}</h3>
+              {%- endif -%}
+              <dl class="intl-bank__list">
+                {%- for field in section.blocks -%}
+                  {%- if field.type == 'bank_field' -%}
+                    <div class="intl-bank__row" {{ field.shopify_attributes }}>
+                      <dt>{{ field.settings.label }}</dt>
+                      <dd>
+                        <span class="intl-bank__value">{{ field.settings.value }}</span>
+                        {%- if field.settings.copyable and field.settings.value != blank -%}
+                          <button type="button" class="intl-copy" data-copy="{{ field.settings.value | escape }}" aria-label="{{ section.settings.copy_label | escape }} {{ field.settings.label | escape }}">{{ section.settings.copy_label }}</button>
+                        {%- endif -%}
+                      </dd>
+                    </div>
+                  {%- endif -%}
+                {%- endfor -%}
+              </dl>
+            </div>
+          {%- endif -%}
+
+          {%- if block.settings.note != blank -%}
+            <div class="intl-note intl-copytext">{{ block.settings.note }}</div>
+          {%- endif -%}
+        </div>
+        {%- assign first_method = false -%}
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- if section.settings.footnote != blank -%}
+      <div class="intl-guide__foot intl-copytext">{{ section.settings.footnote }}</div>
+    {%- endif -%}
+    <p class="intl-sr" aria-live="polite" data-intl-live></p>
+
+    <dialog class="intl-lightbox" data-intl-lightbox aria-label="{{ section.settings.zoom_label | escape }}">
+      <img src="" alt="" data-intl-lightbox-img>
+      <div class="intl-lightbox__bar">
+        <span data-intl-lightbox-caption></span>
+        <button type="button" class="intl-lightbox__close" data-intl-lightbox-close>{{ section.settings.close_label }}</button>
+      </div>
+    </dialog>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById('intl-guide-{{ section.id }}');
+    if (!root) return;
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+    var panels = Array.prototype.slice.call(root.querySelectorAll('[role="tabpanel"]'));
+    var live = root.querySelector('[data-intl-live]');
+    var copiedLabel = {{ section.settings.copied_label | json }};
+
+    function activate(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+      });
+      panels.forEach(function (p) {
+        p.hidden = p.id !== tab.getAttribute('aria-controls');
+      });
+      if (focus) tab.focus();
+      var list = tab.parentNode;
+      list.scrollLeft = tab.offsetLeft - list.offsetLeft - 20;
+    }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { activate(tab); });
+      tab.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+        if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (e.key === 'Home') next = tabs[0];
+        if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) { e.preventDefault(); activate(next, true); }
+      });
+    });
+
+    function openFromHash(hash, scroll) {
+      if (!hash || hash.length < 2) return false;
+      var key = hash.slice(1);
+      var match = tabs.filter(function (t) { return t.dataset.anchor === key; })[0];
+      if (!match) return false;
+      activate(match);
+      if (scroll) root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return true;
+    }
+
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest ? e.target.closest('a[href*="#"]') : null;
+      if (!link || link.pathname !== window.location.pathname) return;
+      if (openFromHash(link.hash, true)) {
+        e.preventDefault();
+        if (window.history.replaceState) window.history.replaceState(null, '', link.hash);
+      }
+    });
+    window.addEventListener('hashchange', function () { openFromHash(window.location.hash, true); });
+    openFromHash(window.location.hash, true);
+
+    root.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.intl-copy') : null;
+      if (!btn || !navigator.clipboard) return;
+      var original = btn.getAttribute('data-label') || btn.textContent;
+      btn.setAttribute('data-label', original);
+      navigator.clipboard.writeText(btn.getAttribute('data-copy')).then(function () {
+        btn.textContent = copiedLabel;
+        btn.classList.add('is-copied');
+        if (live) live.textContent = copiedLabel;
+        setTimeout(function () {
+          btn.textContent = original;
+          btn.classList.remove('is-copied');
+        }, 2000);
+      });
+    });
+
+    var box = root.querySelector('[data-intl-lightbox]');
+    if (box && typeof box.showModal === 'function') {
+      var boxImg = box.querySelector('[data-intl-lightbox-img]');
+      var boxCap = box.querySelector('[data-intl-lightbox-caption]');
+      root.addEventListener('click', function (e) {
+        var zoom = e.target.closest ? e.target.closest('.intl-step__zoom') : null;
+        if (!zoom) return;
+        boxImg.src = zoom.getAttribute('data-full');
+        boxImg.alt = zoom.getAttribute('data-caption');
+        boxCap.textContent = zoom.getAttribute('data-caption');
+        box.showModal();
+      });
+      box.querySelector('[data-intl-lightbox-close]').addEventListener('click', function () { box.close(); });
+      box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+    }
+
+    document.addEventListener('shopify:block:select', function (e) {
+      var match = tabs.filter(function (t) { return t.dataset.blockId === e.detail.blockId; })[0];
+      if (match) activate(match);
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Intl payment guide",
+  "tag": "section",
+  "class": "intl-section-outer",
+  "settings": [
+    { "type": "color", "id": "bg_color", "label": "Background color", "default": "#ffffff" },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "How to pay" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Checkout, step by step" },
+    { "type": "select", "id": "heading_tag", "label": "Heading level", "options": [ { "value": "h1", "label": "H1 (page title)" }, { "value": "h2", "label": "H2" } ], "default": "h2" },
+    { "type": "richtext", "id": "intro", "label": "Intro text" },
+    { "type": "richtext", "id": "footnote", "label": "Footnote" },
+    { "type": "header", "content": "Labels" },
+    { "type": "text", "id": "tabs_label", "label": "Tabs label (screen readers)", "default": "Payment methods" },
+    { "type": "text", "id": "step_label", "label": "Step word (screen readers)", "default": "Step" },
+    { "type": "text", "id": "zoom_label", "label": "Enlarge screenshot label", "default": "Enlarge screenshot" },
+    { "type": "text", "id": "close_label", "label": "Close button label", "default": "Close" },
+    { "type": "text", "id": "copy_label", "label": "Copy button label", "default": "Copy" },
+    { "type": "text", "id": "copied_label", "label": "Copied confirmation", "default": "Copied" }
+  ],
+  "blocks": [
+    {
+      "type": "method",
+      "name": "Payment method tab",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Tab label", "default": "Card" },
+        { "type": "text", "id": "anchor", "label": "Link anchor", "info": "Links to #this-anchor open this tab, e.g. pay-card", "default": "pay-card" },
+        { "type": "richtext", "id": "intro", "label": "Intro text" },
+        { "type": "image_picker", "id": "image_1", "label": "Step 1 image" },
+        { "type": "text", "id": "caption_1", "label": "Step 1 text" },
+        { "type": "image_picker", "id": "image_2", "label": "Step 2 image" },
+        { "type": "text", "id": "caption_2", "label": "Step 2 text" },
+        { "type": "image_picker", "id": "image_3", "label": "Step 3 image" },
+        { "type": "text", "id": "caption_3", "label": "Step 3 text" },
+        { "type": "checkbox", "id": "show_bank", "label": "Show bank details in this tab", "default": false },
+        { "type": "text", "id": "bank_title", "label": "Bank details title", "default": "Bank details" },
+        { "type": "richtext", "id": "note", "label": "Note" }
+      ]
+    },
+    {
+      "type": "bank_field",
+      "name": "Bank detail",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Account no." },
+        { "type": "text", "id": "value", "label": "Value" },
+        { "type": "checkbox", "id": "copyable", "label": "Show copy button", "default": true }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Intl payment guide", "blocks": [ { "type": "method" } ] }
+  ]
+}
+{% endschema %}

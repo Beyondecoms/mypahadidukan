@@ -1,0 +1,74 @@
+{{ 'section-intl-shipping.css' | asset_url | stylesheet_tag }}
+
+<div class="intl intl-hero" style="--intl-bg: {{ section.settings.bg_color }};">
+  <div class="intl-wrap">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="intl-eyebrow">{% render 'intl-mountain' %}<span>{{ section.settings.eyebrow }}</span></p>
+    {%- endif -%}
+
+    <h1 class="intl-h intl-hero__title">
+      {{- section.settings.heading -}}
+      {%- if section.settings.heading_accent != blank %} <em>{{ section.settings.heading_accent }}</em>{%- endif -%}
+    </h1>
+
+    {%- if section.settings.body != blank -%}
+      <div class="intl-hero__body intl-copytext">{{ section.settings.body }}</div>
+    {%- endif -%}
+
+    {%- if section.settings.primary_label != blank or section.settings.secondary_label != blank -%}
+      <div class="intl-ctas">
+        {%- if section.settings.primary_label != blank -%}
+          <a class="intl-btn intl-btn--primary" href="{{ section.settings.primary_link | default: '#pay-card' | escape }}">{{ section.settings.primary_label }}</a>
+        {%- endif -%}
+        {%- if section.settings.secondary_label != blank -%}
+          <a class="intl-btn intl-btn--secondary" href="{{ section.settings.secondary_link | default: '#pay-bank' | escape }}">{{ section.settings.secondary_label }}</a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <ul class="intl-stats" role="list">
+        {%- for block in section.blocks -%}
+          <li class="intl-stat" {{ block.shopify_attributes }}>
+            <span class="intl-stat__value">{{ block.settings.value }}</span>
+            <span class="intl-stat__label">{{ block.settings.label }}</span>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Intl shipping hero",
+  "tag": "section",
+  "class": "intl-section-outer",
+  "max_blocks": 3,
+  "settings": [
+    { "type": "color", "id": "bg_color", "label": "Background color", "default": "#fbf8f2" },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "International orders" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "From the Himalayas" },
+    { "type": "text", "id": "heading_accent", "label": "Heading accent (italic)", "default": "to your door" },
+    { "type": "richtext", "id": "body", "label": "Text", "default": "<p>We ship lab-tested Himalayan goods to 70+ countries.</p>" },
+    { "type": "header", "content": "Buttons" },
+    { "type": "text", "id": "primary_label", "label": "Primary button label", "default": "Pay by card" },
+    { "type": "text", "id": "primary_link", "label": "Primary button link", "info": "A page URL, or a payment tab anchor such as #pay-card", "default": "#pay-card" },
+    { "type": "text", "id": "secondary_label", "label": "Secondary button label", "default": "Pay by bank transfer" },
+    { "type": "text", "id": "secondary_link", "label": "Secondary button link", "info": "A page URL, or a payment tab anchor such as #pay-bank", "default": "#pay-bank" }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Quick fact",
+      "settings": [
+        { "type": "text", "id": "value", "label": "Value", "default": "70+" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Countries" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Intl shipping hero", "blocks": [ { "type": "stat" } ] }
+  ]
+}
+{% endschema %}
