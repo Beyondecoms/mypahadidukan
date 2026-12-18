@@ -922,6 +922,17 @@ if (buyBtn) buyBtn.addEventListener('click', function() {
 })();
 </script>
 
+{%- comment -%}
+  Product schema for Google: one Offer per variant (price, currency, stock, ?variant= URL).
+  Google Shopping checks feed prices against it, so keep it server-rendered and keep it
+  in this section; it was lost once when the section was rewritten.
+  Its @id (/products/<handle>#product) is the one Judge.me's review schema uses, so the
+  two describe the same product.
+{%- endcomment -%}
+<script type="application/ld+json">
+  {{ product | structured_data }}
+</script>
+
 {% schema %}
 {
   "name": "Product Main",

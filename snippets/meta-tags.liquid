@@ -27,7 +27,22 @@
 {%- endif -%}
 
 {%- if request.page_type == 'product' -%}
-  <meta property="og:price:amount" content="{{ product.price | money_without_currency | strip_html }}">
+  {%- comment -%}
+    Price of the variant in the URL (?variant=), not product.price (the cheapest variant).
+    Google Shopping checks the feed price against this tag. Built from the price in
+    minor units so it is a plain number: no thousands separator, and no rounding by
+    the shop's money format (₹449.50 stays 449.50). Whole amounts print without decimals.
+  {%- endcomment -%}
+  {%- liquid
+    assign og_variant = product.selected_or_first_available_variant
+    assign og_price = og_variant.price | divided_by: 100
+    assign og_price_minor = og_variant.price | modulo: 100
+    if og_price_minor > 0
+      assign og_price_minor = og_price_minor | prepend: '0' | slice: -2, 2
+      assign og_price = og_price | append: '.' | append: og_price_minor
+    endif
+  -%}
+  <meta property="og:price:amount" content="{{ og_price }}">
   <meta property="og:price:currency" content="{{ cart.currency.iso_code }}">
 {%- endif -%}
 
