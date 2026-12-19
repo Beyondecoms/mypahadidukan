@@ -8,7 +8,11 @@
         data-collection-handle="{{ tab_collection.handle }}"
       >
         <div class="tab-image">
-          <img src="{{ block.settings.image | img_url: '200x' }}" alt="{{ block.settings.title }}">
+          {%- if block.settings.image_url != blank -%}
+            <img src="{{ block.settings.image_url }}" alt="{{ block.settings.title }}">
+          {%- else -%}
+            <img src="{{ block.settings.image | img_url: '200x' }}" alt="{{ block.settings.title }}">
+          {%- endif -%}
         </div>
         <div class="tab-title">
           {{ block.settings.title }}

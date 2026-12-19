@@ -2,6 +2,39 @@
   /* ===== BASE ===== */
   .tabs-wrapper { width: 100%; }
 
+  .collection-custom-banner {
+    width: 100%;
+    max-width: 1400px;
+    margin: 20px auto 0;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .collection-custom-banner__img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .collection-custom-banner__img--mobile {
+    display: none;
+  }
+
+  @media screen and (max-width: 749px) {
+    .collection-custom-banner {
+      margin: 14px 0 0;
+      border-radius: 0;
+    }
+
+    .collection-custom-banner__img--desktop {
+      display: none;
+    }
+
+    .collection-custom-banner__img--mobile {
+      display: block;
+    }
+  }
+
   .collection-tabs {
     padding: 0px 40px 30px;
     background: #FFEEB7;

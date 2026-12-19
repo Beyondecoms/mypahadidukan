@@ -384,6 +384,24 @@
             "map_image_mobile": "shopify://shop_images/W_GHATS.png",
             "show_in_slider": true
           }
+        },
+        "region_bhutan": {
+          "type": "region",
+          "name": "Bhutan",
+          "settings": {
+            "map_image": "shopify://shop_images/BHT_DESKTOP.png",
+            "map_image_mobile": "shopify://shop_images/BHT_MOBILE.png",
+            "region_name": "Bhutan",
+            "product_count": "Content to be updated",
+            "description": "Bhutan content coming soon.",
+            "tags": "Content to be updated",
+            "map_copy": "Bhutan content coming soon.",
+            "collection_link": "",
+            "button_label": "Explore Now",
+            "card_bg_desktop": "#8b4513",
+            "card_bg_mobile": "#1e3a2f",
+            "show_in_slider": true
+          }
         }
       },
       "block_order": [
@@ -394,7 +412,8 @@
         "region_CQ7DcF",
         "region_HWPNLh",
         "region_EL9eUa",
-        "region_jEVtqd"
+        "region_jEVtqd",
+        "region_bhutan"
       ],
       "name": "Shop By Region",
       "settings": {

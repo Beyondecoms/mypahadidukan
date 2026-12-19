@@ -69,6 +69,9 @@
   object-position: left center;
 }
 
+/* Keep Bhutan's wider artwork fully visible in the existing map frame. */
+.sbr-map-img[src*="/BHT_DESKTOP.png"] { object-fit: contain; }
+
 .sbr-map-placeholder {
   display: grid;
   min-height: 260px;

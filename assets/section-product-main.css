@@ -467,6 +467,29 @@ For breadcrumbs
     transition: background .2s, color .2s;
 }
 
+/* Share the desktop row with Notify me without squeezing the stock label. */
+.pm-atc-row > .pm-atc-btn:disabled {
+  white-space: nowrap;
+  min-width: max-content;
+  padding-inline: 12px;
+}
+
+.pm-atc-row > .pm-atc-btn:disabled + .nm-portal {
+  flex: 1 1 0;
+  min-width: max-content;
+}
+
+@media (min-width: 769px) and (max-width: 920px) {
+  .pm-atc-row:has(> .pm-atc-btn:disabled + .nm-portal) {
+    gap: 6px;
+  }
+
+  .pm-atc-row > .pm-atc-btn:disabled:has(+ .nm-portal) {
+    padding-inline: 6px;
+    font-size: 14px;
+  }
+}
+
 .pm-atc-btn:hover {
   background: var(--primary-web-color);
   color: #fff;
