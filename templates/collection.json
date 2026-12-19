@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /*
  * ------------------------------------------------------------
  * IMPORTANT: The contents of this file are auto-generated.
@@ -281,3 +282,288 @@
     "Seo_content"
   ]
 }
+=======
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "banner": {
+      "type": "main-collection-banner",
+      "disabled": true,
+      "settings": {
+        "show_collection_description": true,
+        "show_collection_image": false,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "disabled": true,
+      "settings": {
+        "products_per_page": 16,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-1",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "none",
+        "enable_filtering": true,
+        "filter_type": "drawer",
+        "enable_sorting": true,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "main": {
+      "type": "collection-tabs-showcase",
+      "blocks": {
+        "collection_tab_KAJLTW": {
+          "type": "collection_tab",
+          "settings": {
+            "title": "Himachal Pradesh",
+            "image": "shopify:\/\/shop_images\/b40f3ed07a5fc07a74bb70106165e3d887a5b1cd_1.png",
+            "image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0746\/0952\/5042\/files\/HIMACHAL.png?v=1797308839",
+            "collection": "himachal-pradesh"
+          }
+        },
+        "collection_tab_JLdFj6": {
+          "type": "collection_tab",
+          "settings": {
+            "title": "Uttrakhand",
+            "image": "shopify:\/\/shop_images\/147663201bcf6597a8abbb2fe63a42895f7113f3.png",
+            "image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0746\/0952\/5042\/files\/UK.png?v=1797308839",
+            "collection": "uttarakhand"
+          }
+        },
+        "collection_tab_kmwynG": {
+          "type": "collection_tab",
+          "settings": {
+            "title": "Jammu & Kashmir",
+            "image": "shopify:\/\/shop_images\/2c4cb26bfb9ee6353974aa78ac01297ae1769632.png",
+            "image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0746\/0952\/5042\/files\/KASHMIR.png?v=1797308839",
+            "collection": "kashmir"
+          }
+        },
+        "collection_tab_i9DeJy": {
+          "type": "collection_tab",
+          "settings": {
+            "title": "Sikkim",
+            "image": "shopify:\/\/shop_images\/c6a3098c171d71a88b080e919d2eace878478002.png",
+            "image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0746\/0952\/5042\/files\/SIKKIM.png?v=1797308839",
+            "collection": "sikkim"
+          }
+        },
+        "collection_tab_wXLCkj": {
+          "type": "collection_tab",
+          "settings": {
+            "title": "Nagaland",
+            "image": "shopify:\/\/shop_images\/53983801b69b0b1147cfbf70491b3596e8d9526f.png",
+            "image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0746\/0952\/5042\/files\/NAGALAND.png?v=1797308839",
+            "collection": "nagaland"
+          }
+        },
+        "collection_tab_U7WUJL": {
+          "type": "collection_tab",
+          "settings": {
+            "title": "Meghlaya",
+            "image": "shopify:\/\/shop_images\/3c2295ffd765250750faee0c56b8273f5b4dc39d.png",
+            "image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0746\/0952\/5042\/files\/MEGHALAYA.png?v=1797308839",
+            "collection": "meghalaya"
+          }
+        },
+        "collection_tab_WgDF49": {
+          "type": "collection_tab",
+          "settings": {
+            "title": "Ladakh",
+            "image": "shopify:\/\/shop_images\/b5f55731262eaeff186b0cfb0c609671ffda281f_1_cfb30d6b-4a3c-4ee8-953d-ee449cf4243c.png",
+            "image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0746\/0952\/5042\/files\/LADAKH_aab6f0a6-016c-41cf-ab89-2586a96366c2.png?v=1797308839",
+            "collection": "ladakh"
+          }
+        },
+        "collection_tab_bhutan": {
+          "type": "collection_tab",
+          "settings": {
+            "title": "Bhutan",
+            "image": "",
+            "image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0746\/0952\/5042\/files\/BHUTAN.png?v=1797308839",
+            "collection": "bhutan"
+          }
+        },
+        "collection_tab_western_ghats": {
+          "type": "collection_tab",
+          "settings": {
+            "title": "Western Ghats",
+            "image": "",
+            "image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0746\/0952\/5042\/files\/WESTERN_GHATS.png?v=1797308839",
+            "collection": "western-ghats"
+          }
+        },
+        "collection_tab_darjeeling": {
+          "type": "collection_tab",
+          "settings": {
+            "title": "Darjeeling",
+            "image": "",
+            "image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0746\/0952\/5042\/files\/Darjeeling.png?v=1797308840",
+            "collection": "darjeeling"
+          }
+        }
+      },
+      "block_order": [
+        "collection_tab_KAJLTW",
+        "collection_tab_JLdFj6",
+        "collection_tab_kmwynG",
+        "collection_tab_i9DeJy",
+        "collection_tab_wXLCkj",
+        "collection_tab_U7WUJL",
+        "collection_tab_WgDF49",
+        "collection_tab_bhutan",
+        "collection_tab_western_ghats",
+        "collection_tab_darjeeling"
+      ],
+      "settings": {}
+    },
+    "related_item": {
+      "type": "related-items",
+      "blocks": {
+        "item_4ByrJe": {
+          "type": "item",
+          "settings": {
+            "item_name": "Best Sellers",
+            "item_link": "shopify:\/\/collections\/best-selling"
+          }
+        },
+        "item_JWGjTD": {
+          "type": "item",
+          "settings": {
+            "item_name": "Dried Fruits",
+            "item_link": "shopify:\/\/collections\/dry-fruits"
+          }
+        },
+        "item_nkVQBL": {
+          "type": "item",
+          "settings": {
+            "item_name": "Black Friday",
+            "item_link": "shopify:\/\/collections\/black-friday"
+          }
+        },
+        "item_AVW3qN": {
+          "type": "item",
+          "settings": {
+            "item_name": "Shop All",
+            "item_link": "shopify:\/\/collections\/all-products"
+          }
+        }
+      },
+      "block_order": [
+        "item_4ByrJe",
+        "item_JWGjTD",
+        "item_nkVQBL",
+        "item_AVW3qN"
+      ],
+      "settings": {}
+    },
+    "collection_bottom_description": {
+      "type": "collection-bottom-description",
+      "settings": {
+        "bg_color": "#ffffff",
+        "padding_top": 36,
+        "padding_bottom": 48
+      }
+    },
+    "watch_and_buy_qGrPcA": {
+      "type": "watch-and-buy",
+      "blocks": {
+        "reelcart_video_carousel_LXaXkd": {
+          "type": "shopify:\/\/apps\/reelcart\/blocks\/video-carousel\/8f2b089e-2cd0-45ca-b34e-c8bf9d0cf450",
+          "settings": {
+            "selected_campaign_title": "Homepage MPD",
+            "is_collection_carousel": false,
+            "section_bg": "rgba(0,0,0,0)",
+            "title_color": "#6c7278",
+            "title_bg": "rgba(0,0,0,0)",
+            "section_title": "",
+            "section_subtitle": "",
+            "horizontal_alignment": "center",
+            "card_details": "product-info",
+            "show_scroll_arrows": true,
+            "show_view_count": true,
+            "video_card_width": 280,
+            "video_card_width_mobile": 200,
+            "video_card_height": 460,
+            "video_card_height_mobile": 330,
+            "desktop_show_image": true,
+            "desktop_show_title": true,
+            "desktop_show_price": true,
+            "phone_show_image": true,
+            "phone_show_title": false,
+            "phone_show_price": false,
+            "caption_text_alignment": "left",
+            "caption_fontsize": 12,
+            "caption_padding": 20,
+            "caption_color_background": "linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(0, 0, 0, 0.69) 100%)",
+            "username_visibility": false
+          }
+        }
+      },
+      "block_order": [
+        "reelcart_video_carousel_LXaXkd"
+      ],
+      "name": "Watch & Buy",
+      "settings": {
+        "section_style": "wab-section",
+        "title": "Watch & Buy",
+        "title_color": "#333333",
+        "bg_color": "#ffffff"
+      }
+    },
+    "collection_faq": {
+      "type": "collection-faq",
+      "settings": {
+        "title": "Frequently Asked Questions",
+        "bg_color": "#ffffff",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "Seo_content": {
+      "type": "Seo-content",
+      "disabled": true,
+      "settings": {
+        "heading": "SEO Content",
+        "subheading1": "An Ayurvedic Company Where Tradition Meets Innovation",
+        "paragraph1": "Established in 1976, Ayurchem manufactures Ayurvedic medicines based on the traditional wisdom of Ayurveda...",
+        "subheading2": "Behind Every Success Is A Great Team",
+        "paragraph2": "As a reputed Ayurvedic company, we have a team of highly skilled and dedicated Ayurvedic doctors...",
+        "subheading3": "An Ayurvedic Company Where Tradition Meets Innovation",
+        "paragraph3": "Established in 1976, Ayurchem manufactures Ayurvedic medicines based on the traditional wisdom of Ayurveda...",
+        "subheading4": "Behind Every Success Is A Great Team",
+        "paragraph4": "As a reputed Ayurvedic company, we have a team of highly skilled and dedicated Ayurvedic doctors...",
+        "subheading5": "An Ayurvedic Company Where Tradition Meets Innovation",
+        "paragraph5": "Established in 1976, Ayurchem manufactures Ayurvedic medicines based on the traditional wisdom of Ayurveda...",
+        "subheading6": "Behind Every Success Is A Great Team",
+        "paragraph6": "As a reputed Ayurvedic company, we have a team of highly skilled and dedicated Ayurvedic doctors..."
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "product-grid",
+    "main",
+    "related_item",
+    "collection_bottom_description",
+    "watch_and_buy_qGrPcA",
+    "collection_faq",
+    "Seo_content"
+  ]
+}
+>>>>>>> 81ef9e9ae5da82a5dbb77edd2f1435f553a4a150
