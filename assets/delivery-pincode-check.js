@@ -18,8 +18,8 @@
   Rebuild the file with scripts/build-delivery-pincodes.js.
 */
 (function () {
-  // Added to Shiprocket's min and max days before they are shown.
-  var EXTRA_DAYS = 1;
+  // Fixed delivery timeline shown for all serviceable pincodes.
+  var DELIVERY_TIMELINE = '7–15 days';
   // Must match DAY_CODES in scripts/build-delivery-pincodes.js.
   var DAY_CODES = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
   var pincodesPromise = null;
@@ -57,13 +57,6 @@
       previousEnd = end;
     });
     return pincodes;
-  }
-
-  function deliveryTime(days) {
-    var min = days[0] + EXTRA_DAYS;
-    var max = days[1] + EXTRA_DAYS;
-    if (min === max) return max + (max === 1 ? ' day' : ' days');
-    return min + '–' + max + ' days';
   }
 
   function setUp(root) {
@@ -110,9 +103,8 @@
       loadPincodes(url).then(
         function (pincodes) {
           if (check !== latestCheck) return;
-          var days = pincodes.get(Number(pincode));
-          if (days) {
-            show('ok', 'Delivers to ' + pincode + ' in ' + deliveryTime(days));
+          if (pincodes.has(Number(pincode))) {
+            show('ok', 'Delivers to ' + pincode + ' in ' + DELIVERY_TIMELINE);
           } else {
             show('error', "Sorry, we don't deliver to " + pincode + ' yet');
           }

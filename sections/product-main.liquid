@@ -121,12 +121,12 @@
                     <div style="justify-content: space-between; display: flex; align-items: center;">
                       <div class="pm-variant-disc">{{ v_disc }}% off
                       </div>
-                      {%- if variant.id == current_variant.id -%}
+                      <span class="pm-variant-check"{% unless variant.id == current_variant.id %} hidden{% endunless %}>
                         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <rect width="20" height="20" rx="10" fill="#048E79"/>
                         <path d="M5.71191 9.83165L8.73712 12.8569L14.4514 7.14258" stroke="white" stroke-width="0.9" stroke-linecap="round"/>
                         </svg>
-                      {%- endif -%}
+                      </span>
                     </div>
                   {%- endif -%}
                   {% assign title_parts = variant.title | split: '(' %}
@@ -482,6 +482,17 @@
       selectedVariantId = parseInt(card.dataset.variantId);
       selectedAvailable = card.dataset.available === 'true';
       selectedStockMax = parseStockMax(card.dataset.stockMax);
+      var selectedKey = 'pm:selected-variant:{{ product.id }}';
+      try {
+        localStorage.setItem(selectedKey, String(selectedVariantId));
+        var url = new URL(window.location.href);
+        url.searchParams.set('variant', selectedVariantId);
+        window.history.replaceState(window.history.state, '', url.toString());
+      } catch (e) {}
+      variantCards.forEach(function(c) {
+        var check = c.querySelector('.pm-variant-check');
+        if (check) check.hidden = c === card ? false : true;
+      });
       applyAvailability();
       stockEl.textContent = card.dataset.stockText;
       stockEl.hidden = !card.dataset.stockText;
@@ -515,6 +526,18 @@
       }
     });
   });
+
+  // Restore a pack selected before refresh. The URL wins when both exist.
+  (function restoreSelectedVariant() {
+    var selectedId = new URLSearchParams(window.location.search).get('variant');
+    if (!selectedId) {
+      try { selectedId = localStorage.getItem('pm:selected-variant:{{ product.id }}'); } catch (e) {}
+    }
+    var savedCard = selectedId && variantCards.find(function(card) {
+      return card.dataset.variantId === String(selectedId);
+    });
+    if (savedCard && !savedCard.classList.contains('active')) savedCard.click();
+  })();
     // ── ACCORDIONS ──
   sectionEl.querySelectorAll('.pm-accordion-btn').forEach(function(btn) {
     btn.addEventListener('click', function() {
