@@ -382,6 +382,22 @@ For breadcrumbs
     line-height: 1.5;
     margin-bottom: 20px;
 }
+/* ── ADDED SHIPPING ── */
+.pm-added-shipping {
+    background: #f0f9f7;
+    border: 1px solid #cce7e1;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 14px;
+    color: #025b4e;
+    font-weight: 500;
+    font-family: var(--font-family-normal);
+    line-height: 1.5;
+    margin-bottom: 16px;
+}
+.pm-added-shipping p {
+    margin: 0;
+}
 /*---Out of stock*/
 .out-to-notify{
     display: flex;

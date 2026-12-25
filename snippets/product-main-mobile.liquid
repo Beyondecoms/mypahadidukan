@@ -180,6 +180,7 @@
           {%- if disclaimer != blank -%}
             <div class="pm-disclaimer">{{ disclaimer | escape | newline_to_br }}</div>
           {%- endif -%}
+          {%- render 'product-added-shipping', product: product -%}
           <!-- Quantity + ATC -->
           <div class="pm-atc-row">
             {%- render 'product-amazon-button', vendor: product.vendor, section_id: section.id, placement: 'mobile' -%}

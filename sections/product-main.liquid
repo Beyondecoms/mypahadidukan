@@ -171,6 +171,7 @@
         {%- if disclaimer != blank -%}
           <div class="pm-disclaimer">{{ disclaimer | escape | newline_to_br }}</div>
         {%- endif -%}
+        {%- render 'product-added-shipping', product: product -%}
         {%- if product.available -%}
           <div class="add-to-buy">
               <!-- Quantity + ATC -->

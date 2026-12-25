@@ -1,0 +1,15 @@
+{%- comment -%}
+  Renders the product's custom.added_shipping metafield above Add to Cart
+  when populated (e.g. Himalayan Haat / Pahari Haat products).
+{%- endcomment -%}
+{%- assign added_shipping_meta = product.metafields.custom.added_shipping -%}
+{%- if added_shipping_meta != blank -%}
+  {%- if added_shipping_meta.type == 'rich_text_field' or added_shipping_meta.type == 'money' -%}
+    <div class="pm-added-shipping">{{ added_shipping_meta | metafield_tag }}</div>
+  {%- else -%}
+    {%- assign added_shipping_text = added_shipping_meta.value | default: added_shipping_meta | strip -%}
+    {%- if added_shipping_text != blank -%}
+      <div class="pm-added-shipping">{{ added_shipping_text | escape | newline_to_br }}</div>
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}
