@@ -183,16 +183,15 @@
           {%- render 'product-added-shipping', product: product -%}
           <!-- Quantity + ATC -->
           <div class="pm-atc-row">
-            {%- render 'product-amazon-button', vendor: product.vendor, section_id: section.id, placement: 'mobile' -%}
             <div class="pm-qty">
               <button class="pm-qty-btn" id="pm-qty-minus-m">−</button>
               <span class="pm-qty-val" id="pm-qty-val-m">1</span>
               <button class="pm-qty-btn" id="pm-qty-plus-m">+</button>
             </div>
+            <button class="pm-atc-btn" id="pm-atc-btn-m"{% unless current_variant.available %} disabled{% endunless %}>
+              {%- if current_variant.available -%}Add to Cart{%- else -%}Out of Stock{%- endif -%}
+            </button>
           </div>
-          <button class="pm-atc-btn" id="pm-atc-btn-m"{% unless current_variant.available %} disabled{% endunless %}>
-            {%- if current_variant.available -%}Add to Cart{%- else -%}Out of Stock{%- endif -%}
-          </button>
           <p class="pm-atc-error" id="pm-atc-error-m" role="alert" hidden></p>
           <!-- Buy It Now -->
               <div class="pm-buy-row">
@@ -211,6 +210,7 @@
                 >
                   Buy It Now
                 </button>
+                {%- render 'product-amazon-button', vendor: product.vendor, section_id: section.id, placement: 'mobile' -%}
               </div>
 
           {%- if product.available -%}

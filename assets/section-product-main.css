@@ -1350,11 +1350,19 @@ For breadcrumbs
    }
    .pm-atc-row{
     display: flex;
-    justify-content: space-around;
+    align-items: center;
+   }
+   .pm-atc-row .pm-atc-btn {
+    flex: 1;
+    width: auto;
+    margin-bottom: 0;
    }
    .pm-qty{
-        width: 50%;
-    justify-content: space-around;
+    width: auto;
+    flex-shrink: 0;
+   }
+   .pm-qty-btn {
+    height: 48px;
    }
   .pm-thumb { width: 60px; height: 60px; }
 }
