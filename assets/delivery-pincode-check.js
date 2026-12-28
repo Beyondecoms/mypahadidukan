@@ -19,7 +19,7 @@
 */
 (function () {
   // Fixed delivery timeline shown for all serviceable pincodes.
-  var DELIVERY_TIMELINE = '7–15 days';
+  var DELIVERY_TIMELINE = '3–7 days';
   // Must match DAY_CODES in scripts/build-delivery-pincodes.js.
   var DAY_CODES = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
   var pincodesPromise = null;
