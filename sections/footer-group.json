@@ -51,6 +51,8 @@
         "logo_width": 140,
         "brand_description": "Discover authentic products rooted in the mountains.",
         "brand_disclaimer": "--The products listed on this website are not intended to diagnose, treat, cure, or prevent any disease.--",
+        "fssai_logo": "shopify://shop_images/fssai-logo-png_seeklogo-304263_1.png",
+        "fssai_text": "Lic. No. 10823007000112",
         "newsletter_enable": true,
         "newsletter_heading": "Subscribe to our emails",
         "newsletter_placeholder": "Example@gmail.com",

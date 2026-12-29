@@ -1,0 +1,14 @@
+{%- comment -%}
+  FSSAI logo and licence number, shown under the footer brand description.
+  Edited in the theme editor: Footer > FSSAI licence.
+{%- endcomment -%}
+{%- if section.settings.fssai_logo != blank or section.settings.fssai_text != blank -%}
+  <div class="footer__fssai">
+    {%- if section.settings.fssai_logo != blank -%}
+      {{- section.settings.fssai_logo | image_url: width: 240 | image_tag: alt: 'FSSAI', class: 'footer__fssai-logo', loading: 'lazy', widths: '80, 160, 240', sizes: '76px' -}}
+    {%- endif -%}
+    {%- if section.settings.fssai_text != blank -%}
+      <p class="footer__fssai-text">{{ section.settings.fssai_text | escape }}</p>
+    {%- endif -%}
+  </div>
+{%- endif -%}

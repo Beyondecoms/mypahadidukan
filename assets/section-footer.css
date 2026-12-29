@@ -518,3 +518,36 @@
     gap: 16px;
   }
 }
+
+/* ── FSSAI LICENCE ── */
+.footer__fssai {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer__fssai-logo {
+  display: block;
+  flex-shrink: 0;
+  width: 76px;
+  height: 40px;
+  padding: 3px 5px;
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.footer__fssai-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.35;
+  font-weight: 500;
+  color: #fff;
+}
+
+@media (max-width: 749px) {
+  .footer__mobile-brand .footer__fssai {
+    margin-top: 6px;
+  }
+}

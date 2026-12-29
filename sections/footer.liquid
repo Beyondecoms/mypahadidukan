@@ -91,6 +91,9 @@
           <p class="footer__brand-desc">{{ section.settings.brand_description }}</p>
         {%- endif -%}
 
+        <!-- FSSAI licence -->
+        {% render 'footer__fssai' %}
+
         <!-- Newsletter -->
         {%- if section.settings.newsletter_enable -%}
           <div class="footer__newsletter-wrap">
@@ -355,6 +358,20 @@
       "id": "brand_disclaimer",
       "label": "Disclaimer above footer",
       "default": "--The products listed on this website are not intended to diagnose, treat, cure, or prevent any disease.--"
+    },
+    {
+      "type": "header",
+      "content": "FSSAI licence"
+    },
+    {
+      "type": "image_picker",
+      "id": "fssai_logo",
+      "label": "FSSAI logo"
+    },
+    {
+      "type": "text",
+      "id": "fssai_text",
+      "label": "FSSAI licence text"
     },
     {
       "type": "header",

@@ -22,6 +22,7 @@
           {%- if section.settings.brand_description != blank -%}
             <p class="footer__brand-desc footer__brand-desc--mobile">{{ section.settings.brand_description }}</p>
           {%- endif -%}
+          {% render 'footer__fssai' %}
         </div>
       </div>
 
